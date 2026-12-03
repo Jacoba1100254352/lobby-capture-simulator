@@ -1286,17 +1286,35 @@ def sam_contract_awards_records_from_export_file(path: Path) -> list[dict[str, o
 
 
 def sam_contract_awards_records_from_zip(path: Path) -> list[dict[str, object]]:
-    with zipfile.ZipFile(BytesIO(path.read_bytes())) as archive:
-        candidate_names = [
-            name for name in archive.namelist()
-            if not name.endswith("/") and Path(name).suffix.lower() in {".csv", ".json", ".txt"}
-        ]
-        for name in candidate_names:
-            text = archive.read(name).decode("utf-8", errors="replace")
-            records = sam_contract_awards_records_from_csv_or_message(text)
-            if records:
-                return records
-    return []
+    records: list[dict[str, object]] = []
+    with zipfile.ZipFile(path) as archive:
+        for member in archive.infolist():
+            suffix = Path(member.filename).suffix.lower()
+            if member.is_dir() or suffix not in {".csv", ".json", ".txt"}:
+                continue
+            try:
+                with archive.open(member) as stream:
+                    text = stream.read().decode("utf-8-sig").strip()
+                if text.startswith(("{", "[")):
+                    member_records = sam_contract_awards_records_from_csv_or_message(text)
+                    if any(sam_contract_awards_has_identity(row) for row in member_records):
+                        records.extend(member_records)
+                else:
+                    fields = csv.DictReader(StringIO(text)).fieldnames or []
+                    header = sam_contract_awards_csv_record_aliases(dict.fromkeys(fields, "present"))
+                    if sam_contract_awards_has_identity(header):
+                        records.extend(sam_contract_awards_records_from_csv_or_message(text))
+            except (UnicodeError, ValueError, csv.Error, zipfile.BadZipFile) as error:
+                raise SystemExit(f"Cannot read SAM Contract Awards export member {member.filename}: {error}") from error
+    return records
+
+
+def sam_contract_awards_has_identity(record: dict[str, object]) -> bool:
+    return bool(first_text(
+        record, "contractId.piid", "awardDetails.contractId.piid", "piid", "PIID",
+        "contractAwardId", "Contract Award ID", "Contract ID",
+        "awardId", "Award ID", "generated_internal_id", "contractAwardUniqueId", "Contract Award Unique ID",
+    ))
 
 
 def sam_contract_awards_csv_record_aliases(row: dict[str, object]) -> dict[str, object]:
