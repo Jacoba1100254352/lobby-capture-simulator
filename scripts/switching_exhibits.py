@@ -253,7 +253,7 @@ def generate(check=False, render=False):
                "Monte Carlo intervals. Negative values indicate fewer captures.")
     save(OUT/"figure.tex", "\n".join([r"\begin{figure*}[!htbp]", r"\centering",
         r"\includegraphics[width=0.97\linewidth]{exhibits/Figure_1_reform_effects.pdf}",
-        r"\caption{"+caption+r"}\label{fig:reform}", r"\end{figure*}", ""]), check)
+        r"\caption{"+mathtext(caption)+r"}\label{fig:reform}", r"\end{figure*}", ""]), check)
     save(OUT/"exhibits.json", json.dumps(dict(tables=TABLES, figure=dict(alt=alt, caption=caption)),
                                        indent=2, ensure_ascii=False)+"\n", check)
     header = "cell,generated,eligible,captured,reforms,enacted,captureAmongEligible,capturePerGenerated,enactmentAmongReforms"

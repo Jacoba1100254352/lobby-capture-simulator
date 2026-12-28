@@ -18,3 +18,7 @@ The [comparison](../../reports/procurement-bridge-sensitivity.json) uses origina
 ## Level versus change
 
 The parameter map asks how much open bidding improves after a reform. The old validation joined both award and bulk action ratios under one key. Its 0.1098 was the bulk frequency of one known offer across all actions including missing counts. That number passed a 0.10 to 0.25 range. The corrected 47/137 level is 0.3431 and fails the numerical comparison. Neither cross-sectional statistic measures a within-population change. The audit now reports a P1 source gap under either numerical outcome. The range stays frozen. The bulk conditional rate has a distinct key and remains blank when the reported-offer denominator is unavailable. A dated comparable pre/post design is needed for this particular benchmark.
+
+## Physical removal check
+
+After `make paired-switching`, run `make verify-zero-procurement`. The replay copies only non-award calibration CSVs into an empty directory, repeats all 98 zero-weight conditions and compares every byte to the corresponding rows of the hashed experiment. The [verification record](../../reports/switching/without-awards.json) covers 3,920 pilot rows and 58,800 fresh rows. All 62,720 match. The other 12 conditions deliberately vary the award input. Their comparison appears in the [supplement](../../paper/exhibits/procurement.tex).

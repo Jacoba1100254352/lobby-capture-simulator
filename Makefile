@@ -84,7 +84,10 @@ contest-contract: campaign mechanism-comparison sensitivity ablation interaction
 	python3 scripts/check-contest-contract.py
 	python3 scripts/verify-procurement-bridge.py
 
-.PHONY: paired-switching verify-switching threshold-trace switching-exhibits
+.PHONY: paired-switching verify-switching threshold-trace switching-exhibits verify-zero-procurement
+verify-zero-procurement: compile
+	python3 scripts/verify-zero-procurement.py
+
 switching-exhibits: verify-switching
 	python3 scripts/check-threshold-trace.py
 	python3 scripts/switching_exhibits.py --render
@@ -251,7 +254,7 @@ first-wave-manual-adjudication-plan: candidate-source-leakage-audit
 snapshot-2024-env:
 	python3 scripts/create-2024-env-snapshot.py
 
-tables: claim-source-dependency-audit first-wave-causal-protocols
+tables: switching-exhibits claim-source-dependency-audit first-wave-causal-protocols
 	python3 scripts/generate-paper-tables.py
 
 figures: claim-boundary-audit

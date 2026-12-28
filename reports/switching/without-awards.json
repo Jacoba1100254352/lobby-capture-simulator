@@ -1,0 +1,20 @@
+{
+  "cells": 98,
+  "fresh": {
+    "identicalRows": 58800,
+    "runs": 600,
+    "seed": 20261228,
+    "sha256": "680d5a7c68f5a3b96fb6cf96d1e8b32c58810d7b0e29328775e49fb7739e712e"
+  },
+  "omitted": "usaspending-*",
+  "originalHashes": {
+    "fresh.csv": "bb56d703be02fcca36ef163117d8ba27d5a3b1fd482135226a022dd082dd3cb9",
+    "pilot.csv": "4d9d8291d5ff95d406f52d3b93791cc3ab8713a25b4469dbc6327f4fb276b0f8"
+  },
+  "pilot": {
+    "identicalRows": 3920,
+    "runs": 40,
+    "seed": 542,
+    "sha256": "5ab3c4180f1fed24328d0d2177b2e393616890e858634a3a9ec2ab4861e7bb2b"
+  }
+}
