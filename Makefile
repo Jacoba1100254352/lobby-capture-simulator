@@ -83,8 +83,10 @@ portfolio: compile
 
 .PHONY: contest-contract
 contest-contract: campaign mechanism-comparison sensitivity ablation interactions portfolio
-	$(JAVA) -cp out/classes lobbycapture.reporting.RunAccounting > reports/contest-runs.csv
-	python3 scripts/check-contest-contract.py
+	@set -e; ledger=$$(mktemp reports/.contest-runs.XXXXXX); trap 'rm -f "$$ledger"' EXIT; \
+	$(JAVA) -cp out/classes lobbycapture.reporting.RunAccounting > "$$ledger" && \
+	python3 scripts/check-contest-contract.py --runs "$$ledger" && \
+	chmod 644 "$$ledger" && mv "$$ledger" reports/contest-runs.csv
 	python3 scripts/verify-procurement-bridge.py
 
 .PHONY: replication-archive claim-evidence

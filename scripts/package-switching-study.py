@@ -43,6 +43,27 @@ def put(root, path, content):
     p.write_bytes(content)
 
 
+def verify_snapshot(out, revision):
+    """Reject a partial or mixed-vintage copy even while another report build is active."""
+    derived = {"reports/switching/manifest.json", "provenance/revisions.json", "provenance/input-versions.csv",
+               "data/calibration/first-wave/substitution-estimation-panel.csv"}
+    aliases = {"README.md": "docs/research/replication-README.md",
+               "provenance/original-manifest.json": "reports/switching/manifest.json"}
+    remaining = {}
+    for path in out.rglob("*"):
+        name = path.relative_to(out).as_posix()
+        if not path.is_file() or name in derived or name.startswith(("data/snapshots/", "out/switching/", "history/")):
+            continue
+        remaining[aliases.get(name, name)] = path
+    with tarfile.open(fileobj=io.BytesIO(git("archive", revision, "--", *sorted(remaining)))) as t:
+        for member in t.getmembers():
+            if member.isfile():
+                if t.extractfile(member).read() != remaining.pop(member.name).read_bytes():
+                    raise ValueError("Uncommitted or incomplete archive copy: "+member.name)
+    if remaining:
+        raise ValueError("Missing versioned source: "+str(sorted(remaining)))
+
+
 def build(out):
     primary = Path("reports/switching/manifest.json")
     manifest = json.loads((ROOT/primary).read_text())
@@ -115,12 +136,15 @@ def build(out):
     components = [*paths, "scripts/package-switching-study.py", "scripts/review_inputs.py", "docs/research/replication-README.md",
                   *("scripts/"+name for name in SCRIPTS), "reports/article-claim-evidence.csv", "data/replication",
                   "reports/threshold-trace.csv", "reports/switching", "reports/contest-composition.csv",
+                  "reports/contest-runs.csv", "data/calibration/first-wave/substitution-estimation-panel.csv",
+                  "docs/comment-response-document-pilot.md", "data/snapshots/2024-env/normalized",
                   "reports/contest-contract-hashes.json", "reports/procurement-bridge-sensitivity.json"]
     pinned["archiveSources"] = git("log", "-1", "--format=%H", "--", *components).decode().strip()
     if git("status", "--porcelain", "--", *components):
         raise ValueError("Commit article sources and exhibits before packaging")
     put(out, "provenance/revisions.json", (json.dumps(pinned, sort_keys=True, indent=2)+"\n").encode())
     copy(ROOT/"docs/research/replication-README.md", out/"README.md")
+    verify_snapshot(out, pinned["archiveSources"])
     sums = [f"{sha(p)}  {p.relative_to(out)}\n" for p in sorted(out.rglob("*")) if p.is_file()]
     put(out, "SHA256SUMS", "".join(sums).encode())
 

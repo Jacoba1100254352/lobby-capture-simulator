@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check both contracts from counts, including downstream score dependencies."""
+import argparse
 import csv
 import hashlib
 import json
@@ -64,9 +65,9 @@ def verify(row):
     return generated, eligible, captures, reforms, enacted
 
 
-def run_records():
+def run_records(path):
     groups = defaultdict(list)
-    with (REPORTS / "contest-runs.csv").open() as source:
+    with path.open() as source:
         for r in csv.DictReader(source):
             n, e, c, f, a = (int(r[k]) for k in ("generated", "eligible", "captured", "reform", "enacted"))
             if n != e + f or not 0 <= c <= e or not 0 <= a <= f:
@@ -99,7 +100,9 @@ def verify_runs(records, row, counts, index):
 
 
 def main():
-    groups = run_records()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--runs", type=Path, default=REPORTS / "contest-runs.csv")
+    groups = run_records(parser.parse_args().runs)
     results = []
     file_hashes = {}
     for item in (FROZEN / "SHA256SUMS").read_text().splitlines():
