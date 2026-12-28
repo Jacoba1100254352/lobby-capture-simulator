@@ -4,15 +4,12 @@ package lobbycapture.metrics;
 public record ScenarioReport(
 		String scenarioKey,
 		String scenarioName,
-		int totalContests,
-		int capturedContests,
-		int antiCaptureReforms,
-		int enactedAntiCaptureReforms,
-		double captureRate,
-		double antiCaptureSuccessRate,
-		double observedCaptureRate,
+		ContestCounts counts,
+		int runsWithEligibleContests,
+		int runsWithReforms,
+		double capturePerGeneratedSeedStdDev,
+		double enactmentSeedStdDev,
 		double hiddenCaptureIndex,
-		double totalInfluenceDistortion,
 		double substitutionRisk,
 		double averageCaptureIndex,
 		double averagePublicInterestScore,
@@ -106,12 +103,30 @@ public record ScenarioReport(
 		double switchDisclosureCost
 )
 {
+	public int totalContests() { return counts.generated(); }
+	public int capturedContests() { return counts.captured(); }
+	public int antiCaptureReforms() { return counts.reforms(); }
+	public int enactedAntiCaptureReforms() { return counts.enacted(); }
+	public int eligibleContests() { return counts.eligible(); }
+	public double captureRate() { return counts.captureAmongEligible(); }
+	public double observedCaptureRate() { return captureRate(); }
+	public double capturePerGeneratedContest() { return counts.capturePerGenerated(); }
+	public double antiCaptureSuccessRate() { return counts.enactmentAmongReforms(); }
+
+	/** V2 combines pooled terms before clamping. The capture term uses eligible cases. */
+	public double totalInfluenceDistortion() {
+		return Math.min(1.0, Math.max(0.0, distortionRawComponentSum()));
+	}
+
 	public double captureControlScore() {
-		return MetricDefinition.average(
-				MetricDefinition.lowerIsBetter(observedCaptureRate),
+		if (eligibleContests() == 0) {
+			return Double.NaN;
+		}
+		double common = MetricDefinition.average(
+				MetricDefinition.lowerIsBetter(captureRate()),
 				MetricDefinition.lowerIsBetter(averageCaptureIndex),
 				MetricDefinition.lowerIsBetter(hiddenCaptureIndex),
-				MetricDefinition.lowerIsBetter(totalInfluenceDistortion),
+				MetricDefinition.lowerIsBetter(totalInfluenceDistortion()),
 				MetricDefinition.lowerIsBetter(substitutionRisk),
 				MetricDefinition.lowerIsBetter(privateGainRatio / 5.0),
 				MetricDefinition.lowerIsBetter(publicPreferenceDistortion),
@@ -125,14 +140,21 @@ public record ScenarioReport(
 				crossVenueDetectionIndex,
 				regulatorAttentionIndex,
 				watchdogFocusIndex,
-				enforcementCapacityIndex,
-				antiCaptureSuccessRate * MetricDefinition.lowerIsBetter(substitutionRisk)
+				enforcementCapacityIndex
 		);
+		// In a scenario without reform opportunities there are only 18 applicable terms.
+		if (antiCaptureReforms() == 0) {
+			return common;
+		}
+		return (18.0 * common + antiCaptureSuccessRate() * MetricDefinition.lowerIsBetter(substitutionRisk)) / 19.0;
 	}
 	
 	public double distortionMinimizationScore() {
+		if (eligibleContests() == 0) {
+			return Double.NaN;
+		}
 		return MetricDefinition.average(
-				MetricDefinition.lowerIsBetter(totalInfluenceDistortion),
+				MetricDefinition.lowerIsBetter(totalInfluenceDistortion()),
 				MetricDefinition.lowerIsBetter(substitutionRisk),
 				MetricDefinition.lowerIsBetter(hiddenCaptureIndex),
 				MetricDefinition.lowerIsBetter(networkOpacityIndex),
@@ -146,7 +168,7 @@ public record ScenarioReport(
 	public double designLoss() {
 		return Math.max(
 				0.0,
-				(0.30 * totalInfluenceDistortion)
+				(0.30 * totalInfluenceDistortion())
 						+ (0.20 * hiddenCaptureIndex)
 						+ (0.16 * substitutionRisk)
 						+ (0.10 * administrativeCostIndex)
@@ -159,7 +181,7 @@ public record ScenarioReport(
 	}
 
 	public double distortionObservedComponent() {
-		return (0.16 * observedCaptureRate) + (0.16 * averageCaptureIndex);
+		return (0.16 * captureRate()) + (0.16 * averageCaptureIndex);
 	}
 
 	public double distortionHiddenSubstitutionComponent() {
@@ -195,8 +217,11 @@ public record ScenarioReport(
 	}
 
 	public double distortionEqualWeightDiagnostic() {
+		if (eligibleContests() == 0) {
+			return Double.NaN;
+		}
 		return MetricDefinition.average(
-				observedCaptureRate,
+				captureRate(),
 				hiddenCaptureIndex,
 				averagePolicyDistortion,
 				procurementBiasIndex,
@@ -225,7 +250,7 @@ public record ScenarioReport(
 	public double designLossBurdenHeavy() {
 		return Math.max(
 				0.0,
-				(0.28 * totalInfluenceDistortion)
+				(0.28 * totalInfluenceDistortion())
 						+ (0.18 * hiddenCaptureIndex)
 						+ (0.14 * substitutionRisk)
 						+ (0.20 * administrativeCostIndex)
@@ -265,6 +290,9 @@ public record ScenarioReport(
 	}
 	
 	public double directionalScore() {
+		if (eligibleContests() == 0) {
+			return Double.NaN;
+		}
 		return MetricDefinition.average(captureControlScore(), representationScore(), reformFeasibilityScore(), distortionMinimizationScore());
 	}
 }

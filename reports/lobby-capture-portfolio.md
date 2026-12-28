@@ -7,18 +7,18 @@
 
 ## Scenario Summary
 
-| Scenario | Total distortion | Observed capture | Capture Wilson diag. | Hidden capture | Substitution risk | Hidden influence | Intermediary share | Defensive spend | Comment flood | Enforcement capacity | Admin cost |
+| Scenario | Total distortion | Capture among eligible | Eligible Wilson diag. | Hidden capture | Substitution risk | Hidden influence | Intermediary share | Defensive spend | Comment flood | Enforcement capacity | Admin cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Portfolio: full anti-substitution portfolio | 0.1445 | 0.0445 | [0.0370, 0.0534] | 0.0651 | 0.1496 | 0.1211 | 0.1348 | 0.5268 | 0.2161 | 0.5440 | 0.5573 |
-| Portfolio: civil-liberties-constrained portfolio | 0.2009 | 0.2200 | [0.2040, 0.2368] | 0.0820 | 0.1753 | 0.1620 | 0.1364 | 0.4654 | 0.2224 | 0.4656 | 0.4224 |
-| Portfolio: procurement hardening stack | 0.2264 | 0.3098 | [0.2918, 0.3284] | 0.0848 | 0.1798 | 0.1667 | 0.1471 | 0.4633 | 0.2312 | 0.5300 | 0.5476 |
-| Portfolio: high-deterrence enforcement stack | 0.2461 | 0.3539 | [0.3352, 0.3730] | 0.1031 | 0.2061 | 0.2235 | 0.1377 | 0.4696 | 0.2291 | 0.6404 | 0.5945 |
-| Portfolio: balanced compliance core | 0.2495 | 0.4200 | [0.4006, 0.4397] | 0.0854 | 0.1791 | 0.1572 | 0.1033 | 0.4614 | 0.2399 | 0.4804 | 0.4089 |
-| Portfolio: rulemaking integrity stack | 0.2641 | 0.4241 | [0.4046, 0.4438] | 0.1098 | 0.2178 | 0.2272 | 0.1410 | 0.4475 | 0.2123 | 0.4270 | 0.4810 |
-| Portfolio: countervailing representation stack | 0.2645 | 0.4478 | [0.4282, 0.4675] | 0.0977 | 0.2055 | 0.1837 | 0.1584 | 0.4327 | 0.2212 | 0.3413 | 0.3937 |
-| Portfolio: transparency-first baseline | 0.2878 | 0.5898 | [0.5702, 0.6091] | 0.0850 | 0.1711 | 0.1392 | 0.0859 | 0.4974 | 0.2620 | 0.2716 | 0.2675 |
-| Portfolio: full anti-substitution under high evasion | 0.2899 | 0.4363 | [0.4168, 0.4560] | 0.1691 | 0.2947 | 0.4268 | 0.1338 | 0.4503 | 0.2127 | 0.5831 | 0.5774 |
-| Portfolio: electoral substitution shield | 0.2927 | 0.5551 | [0.5354, 0.5747] | 0.1039 | 0.2070 | 0.2028 | 0.0911 | 0.4160 | 0.2516 | 0.4319 | 0.4517 |
+| Portfolio: full anti-substitution portfolio | 0.1476 | 0.0641 | [0.0534, 0.0767] | 0.0651 | 0.1496 | 0.1211 | 0.1348 | 0.5268 | 0.2161 | 0.5440 | 0.5573 |
+| Portfolio: civil-liberties-constrained portfolio | 0.2141 | 0.3025 | [0.2816, 0.3242] | 0.0820 | 0.1753 | 0.1620 | 0.1364 | 0.4654 | 0.2224 | 0.4656 | 0.4224 |
+| Portfolio: procurement hardening stack | 0.2460 | 0.4320 | [0.4090, 0.4553] | 0.0848 | 0.1798 | 0.1667 | 0.1471 | 0.4633 | 0.2312 | 0.5300 | 0.5476 |
+| Portfolio: high-deterrence enforcement stack | 0.2698 | 0.5020 | [0.4785, 0.5256] | 0.1031 | 0.2061 | 0.2235 | 0.1377 | 0.4696 | 0.2291 | 0.6404 | 0.5945 |
+| Portfolio: balanced compliance core | 0.2776 | 0.5958 | [0.5725, 0.6187] | 0.0854 | 0.1791 | 0.1572 | 0.1033 | 0.4614 | 0.2399 | 0.4804 | 0.4089 |
+| Portfolio: countervailing representation stack | 0.2926 | 0.6236 | [0.6008, 0.6460] | 0.0977 | 0.2055 | 0.1837 | 0.1584 | 0.4327 | 0.2212 | 0.3413 | 0.3937 |
+| Portfolio: rulemaking integrity stack | 0.2927 | 0.6027 | [0.5794, 0.6255] | 0.1098 | 0.2178 | 0.2272 | 0.1410 | 0.4475 | 0.2123 | 0.4270 | 0.4810 |
+| Portfolio: full anti-substitution under high evasion | 0.3189 | 0.6176 | [0.5944, 0.6402] | 0.1691 | 0.2947 | 0.4268 | 0.1338 | 0.4503 | 0.2127 | 0.5831 | 0.5774 |
+| Portfolio: transparency-first baseline | 0.3248 | 0.8210 | [0.8024, 0.8382] | 0.0850 | 0.1711 | 0.1392 | 0.0859 | 0.4974 | 0.2620 | 0.2716 | 0.2675 |
+| Portfolio: electoral substitution shield | 0.3279 | 0.7749 | [0.7548, 0.7939] | 0.1039 | 0.2070 | 0.2028 | 0.0911 | 0.4160 | 0.2516 | 0.4319 | 0.4517 |
 
 ## Influence-Network Readout
 
@@ -42,13 +42,13 @@ The design loss below minimizes total influence distortion first, then hidden ca
 
 | Rank | Portfolio | Design loss | Total dist. | Hidden cap. | Risk | Admin | Network opacity | Venue det. | Participation | Speech risk |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | Portfolio: full anti-substitution portfolio | 0.1182 | 0.1445 | 0.0651 | 0.1496 | 0.5573 | 0.2445 | 0.8216 | 0.7184 | 0.2179 |
-| 2 | Portfolio: civil-liberties-constrained portfolio | 0.1328 | 0.2009 | 0.0820 | 0.1753 | 0.4224 | 0.3118 | 0.7050 | 0.5862 | 0.0910 |
-| 3 | Portfolio: transparency-first baseline | 0.1630 | 0.2878 | 0.0850 | 0.1711 | 0.2675 | 0.3319 | 0.5790 | 0.1930 | 0.0851 |
-| 4 | Portfolio: balanced compliance core | 0.1746 | 0.2495 | 0.0854 | 0.1791 | 0.4089 | 0.3803 | 0.6430 | 0.2984 | 0.1747 |
-| 5 | Portfolio: procurement hardening stack | 0.1756 | 0.2264 | 0.0848 | 0.1798 | 0.5476 | 0.3713 | 0.6786 | 0.3884 | 0.1615 |
-| 6 | Portfolio: countervailing representation stack | 0.1786 | 0.2645 | 0.0977 | 0.2055 | 0.3937 | 0.4743 | 0.4210 | 0.6876 | 0.0660 |
-| 7 | Portfolio: electoral substitution shield | 0.1937 | 0.2927 | 0.1039 | 0.2070 | 0.4517 | 0.4426 | 0.6164 | 0.5112 | 0.1282 |
-| 8 | Portfolio: rulemaking integrity stack | 0.2023 | 0.2641 | 0.1098 | 0.2178 | 0.4810 | 0.4298 | 0.5620 | 0.4850 | 0.1740 |
-| 9 | Portfolio: high-deterrence enforcement stack | 0.2072 | 0.2461 | 0.1031 | 0.2061 | 0.5945 | 0.3901 | 0.7314 | 0.3228 | 0.2696 |
-| 10 | Portfolio: full anti-substitution under high evasion | 0.2161 | 0.2899 | 0.1691 | 0.2947 | 0.5774 | 0.3326 | 0.8216 | 0.7184 | 0.2179 |
+| 1 | Portfolio: full anti-substitution portfolio | 0.1192 | 0.1476 | 0.0651 | 0.1496 | 0.5573 | 0.2445 | 0.8216 | 0.7184 | 0.2179 |
+| 2 | Portfolio: civil-liberties-constrained portfolio | 0.1367 | 0.2141 | 0.0820 | 0.1753 | 0.4224 | 0.3118 | 0.7050 | 0.5862 | 0.0910 |
+| 3 | Portfolio: transparency-first baseline | 0.1741 | 0.3248 | 0.0850 | 0.1711 | 0.2675 | 0.3319 | 0.5790 | 0.1930 | 0.0851 |
+| 4 | Portfolio: procurement hardening stack | 0.1815 | 0.2460 | 0.0848 | 0.1798 | 0.5476 | 0.3713 | 0.6786 | 0.3884 | 0.1615 |
+| 5 | Portfolio: balanced compliance core | 0.1830 | 0.2776 | 0.0854 | 0.1791 | 0.4089 | 0.3803 | 0.6430 | 0.2984 | 0.1747 |
+| 6 | Portfolio: countervailing representation stack | 0.1870 | 0.2926 | 0.0977 | 0.2055 | 0.3937 | 0.4743 | 0.4210 | 0.6876 | 0.0660 |
+| 7 | Portfolio: electoral substitution shield | 0.2043 | 0.3279 | 0.1039 | 0.2070 | 0.4517 | 0.4426 | 0.6164 | 0.5112 | 0.1282 |
+| 8 | Portfolio: rulemaking integrity stack | 0.2109 | 0.2927 | 0.1098 | 0.2178 | 0.4810 | 0.4298 | 0.5620 | 0.4850 | 0.1740 |
+| 9 | Portfolio: high-deterrence enforcement stack | 0.2143 | 0.2698 | 0.1031 | 0.2061 | 0.5945 | 0.3901 | 0.7314 | 0.3228 | 0.2696 |
+| 10 | Portfolio: full anti-substitution under high evasion | 0.2248 | 0.3189 | 0.1691 | 0.2947 | 0.5774 | 0.3326 | 0.8216 | 0.7184 | 0.2179 |

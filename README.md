@@ -1,5 +1,7 @@
 # Lobby Capture Simulator
 
+The [version 2 outcome contract](docs/research/export-contract-v2.md) separates capture among eligible contests, capture per generated contest and enactment among reform contests. The [paired experiment](docs/research/switching-design.md) tests what the historical package comparisons leave unresolved.
+
 Standalone Java simulation focused on lobbying, money in politics, regulatory capture, and anti-capture reforms.
 
 This repository implements the Lobby Capture Simulator described in `PROJECT_PLAN.md`. It treats lobby organizations as strategic budget allocators across influence channels, then resolves outcomes in legislative, rulemaking, election, procurement, litigation, enforcement, and public-information arenas.

@@ -45,12 +45,12 @@ public final class MechanismComparisonRunner
 	private static String markdown(List<ScenarioReport> reports, ReportProvenance provenance) {
 		StringBuilder builder = new StringBuilder();
 		builder.append("# Mechanism Comparison\n\n");
-		builder.append("This report compares low-, moderate-, and strong-reform families under three model modes: a visible single-channel baseline, a multi-channel model with substitution disabled, and a multi-channel substitution model.\n\n");
+		builder.append("Historical package contrasts change seeds and realized case mixes. The multichannel comparisons also change adaptive feedback and, in the low and moderate families, evasion freedom. This report compares low-, moderate-, and strong-reform families under three model modes: a visible single-channel baseline, a multi-channel model with substitution disabled, and a multi-channel substitution model.\n\n");
 		builder.append("- Generated at: `").append(provenance.generatedAt()).append("`\n");
 		builder.append("- Seed: `").append(provenance.seed()).append("`\n");
 		builder.append("- Runs: `").append(provenance.runs()).append("`\n");
 		builder.append("- Contests per run: `").append(provenance.contestsPerRun()).append("`\n\n");
-		builder.append("| Family | Model mode | Capture | Capture SD | Hidden influence | Hidden SD | Hidden capture | Total distortion | Distortion SD | Substitution risk |\n");
+		builder.append("| Family | Model mode | Capture among eligible | Run SD | Hidden influence | Hidden SD | Hidden capture | Total distortion | Distortion SD | Substitution risk |\n");
 		builder.append("| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n");
 		for (ScenarioReport report : reports) {
 			builder.append("| ").append(family(report))

@@ -14,6 +14,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.function.BiConsumer;
 
 
 public final class Simulator
@@ -75,6 +76,11 @@ public final class Simulator
 	}
 	
 	public ScenarioReport run(Scenario scenario, int runs, int contestsPerRun, long seed) {
+		return run(scenario, runs, contestsPerRun, seed, null);
+	}
+
+	public ScenarioReport run(Scenario scenario, int runs, int contestsPerRun, long seed,
+			BiConsumer<Integer, ScenarioReport> runObserver) {
 		MetricsAccumulator metrics = new MetricsAccumulator();
 		for (int run = 0; run < runs; run++) {
 			MetricsAccumulator runMetrics = new MetricsAccumulator();
@@ -90,6 +96,9 @@ public final class Simulator
 				world.clock().advance();
 			}
 			metrics.recordRun(runMetrics);
+			if (runObserver != null) {
+				runObserver.accept(run, runMetrics.toReport(scenario.key(), scenario.name()));
+			}
 		}
 		return metrics.toReport(scenario.key(), scenario.name());
 	}

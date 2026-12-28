@@ -107,13 +107,13 @@ public final class MarkdownReportWriter
 		builder.append("- Contests per run: `").append(provenance.contestsPerRun()).append("`\n\n");
 		
 		builder.append("## Scenario Summary\n\n");
-		builder.append("| Scenario | Total distortion | Observed capture | Capture Wilson diag. | Hidden capture | Substitution risk | Hidden influence | Intermediary share | Defensive spend | Comment flood | Enforcement capacity | Admin cost |\n");
+		builder.append("| Scenario | Total distortion | Capture among eligible | Eligible Wilson diag. | Hidden capture | Substitution risk | Hidden influence | Intermediary share | Defensive spend | Comment flood | Enforcement capacity | Admin cost |\n");
 		builder.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n");
 		for (ScenarioReport report : reports.stream().sorted(Comparator.comparing(ScenarioReport::totalInfluenceDistortion)).toList()) {
 			builder.append("| ").append(report.scenarioName())
 			       .append(" | ").append(CsvReportWriter.format(report.totalInfluenceDistortion()))
 			       .append(" | ").append(CsvReportWriter.format(report.observedCaptureRate()))
-			       .append(" | ").append(CsvReportWriter.formatWilsonInterval(report.capturedContests(), report.totalContests()))
+			       .append(" | ").append(CsvReportWriter.formatWilsonInterval(report.capturedContests(), report.eligibleContests()))
 			       .append(" | ").append(CsvReportWriter.format(report.hiddenCaptureIndex()))
 			       .append(" | ").append(CsvReportWriter.format(report.substitutionRisk()))
 			       .append(" | ").append(CsvReportWriter.format(report.hiddenInfluenceShare()))

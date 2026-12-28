@@ -10,6 +10,7 @@ public final class SimulatorTests
 	}
 	
 	public static void main(String[] args) throws IOException {
+		ContestAccountingTest.run();
 		AdaptationTest.run();
 		CalibrationLoaderTest.run();
 		SmokeTest.run();

@@ -36,6 +36,12 @@ public final class ReportManifestWriter
 		StringBuilder builder = new StringBuilder();
 		builder.append("{\n");
 		append(builder, "report", baseName, true);
+		append(builder, "contractVersion", "2", false, true);
+		append(builder, "captureEstimand", "pooled captured / eligible non-reform contests", true);
+		append(builder, "captureFrequency", "pooled captured / all generated contests", true);
+		append(builder, "enactmentEstimand", "pooled enacted / reform contests", true);
+		append(builder, "undefined", "empty CSV cell for zero denominator or fewer than two runs for sample SD", true);
+		append(builder, "intervals", "descriptive Wilson diagnostics only, runs are independent units", true);
 		append(builder, "generatedAt", provenance.generatedAt().toString(), true);
 		append(builder, "seed", Long.toString(provenance.seed()), false, true);
 		append(builder, "runs", Integer.toString(provenance.runs()), false, true);

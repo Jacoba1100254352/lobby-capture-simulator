@@ -1,5 +1,11 @@
 {
   "report": "lobby-capture-campaign",
+  "contractVersion": 2,
+  "captureEstimand": "pooled captured / eligible non-reform contests",
+  "captureFrequency": "pooled captured / all generated contests",
+  "enactmentEstimand": "pooled enacted / reform contests",
+  "undefined": "empty CSV cell for zero denominator or fewer than two runs for sample SD",
+  "intervals": "descriptive Wilson diagnostics only, runs are independent units",
   "generatedAt": "2026-05-05T00:00:00Z",
   "seed": 42,
   "runs": 40,

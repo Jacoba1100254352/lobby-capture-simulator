@@ -102,7 +102,7 @@ public final class AblationRunner
 		}
 		
 		builder.append("\n## Full Snapshot\n\n");
-		builder.append("| Scenario | Total distortion | Observed capture | Hidden capture | Anti-capture success | Comment authenticity | Template saturation | Admin cost |\n");
+		builder.append("| Scenario | Total distortion | Capture among eligible | Hidden capture | Enactment among reforms | Comment authenticity | Template saturation | Admin cost |\n");
 		builder.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n");
 		for (ScenarioReport report : reports) {
 			builder.append("| ").append(report.scenarioName())

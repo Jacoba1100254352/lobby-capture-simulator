@@ -31,6 +31,8 @@ dist/
 scripts/__pycache__/
 *.pyc
 reports/*.csv
+!reports/contest-composition.csv
+!reports/contest-runs.csv
 reports/*.md
 !reports/empirical-expansion-audit.csv
 !reports/empirical-expansion-audit.md

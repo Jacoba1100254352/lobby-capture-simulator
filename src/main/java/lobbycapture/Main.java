@@ -75,6 +75,10 @@ public final class Main
 		System.out.println("name=" + report.scenarioName());
 		System.out.println("totalContests=" + report.totalContests());
 		System.out.println("capturedContests=" + report.capturedContests());
+		System.out.println("eligibleContests=" + report.eligibleContests());
+		System.out.println("captureAmongEligible=" + format(report.captureRate()));
+		System.out.println("capturePerGeneratedContest=" + format(report.capturePerGeneratedContest()));
+		System.out.println("reformContests=" + report.antiCaptureReforms());
 		System.out.println("observedCaptureRate=" + format(report.observedCaptureRate()));
 		System.out.println("hiddenCaptureIndex=" + format(report.hiddenCaptureIndex()));
 		System.out.println("totalInfluenceDistortion=" + format(report.totalInfluenceDistortion()));
@@ -140,7 +144,7 @@ public final class Main
 	}
 	
 	private static String format(double value) {
-		return String.format(Locale.US, "%.4f", value);
+		return Double.isNaN(value) ? "undefined" : String.format(Locale.US, "%.4f", value);
 	}
 	
 	private record Options(

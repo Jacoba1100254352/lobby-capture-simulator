@@ -15,6 +15,8 @@ import java.util.List;
 
 public final class MetricsAccumulator
 {
+	private final List<Double> runCaptureFrequencies = new ArrayList<>();
+	private final List<Double> runEnactmentRates = new ArrayList<>();
 	private final List<Double> runCaptureRates = new ArrayList<>();
 	private final List<Double> runHiddenInfluenceShares = new ArrayList<>();
 	private final List<Double> runTotalInfluenceDistortions = new ArrayList<>();
@@ -39,7 +41,6 @@ public final class MetricsAccumulator
 	private double truePublicBenefitSum;
 	private double policyDistortionSum;
 	private double hiddenCaptureIndexSum;
-	private double totalInfluenceDistortionSum;
 	private double substitutionRiskSum;
 	private double regulatoryDriftSum;
 	private double enforcementForbearanceSum;
@@ -143,37 +144,6 @@ public final class MetricsAccumulator
 				1.0
 		);
 		return Values.clamp(hiddenCarrier * (0.34 + (0.66 * capturePressure)), 0.0, 1.0);
-	}
-	
-	private static double totalInfluenceDistortion(
-			ContestOutcome outcome,
-			double hiddenCaptureIndex,
-			double commentFloodingIndex,
-			double technicalRulemakingDistortion,
-			double networkOpacity,
-			double intermediaryCentrality,
-			double procurementNetworkExposure,
-			double venueShiftNetworkLoad
-	) {
-		return Values.clamp(
-				(0.16 * (outcome.captured() ? 1.0 : 0.0))
-						+ (0.16 * outcome.captureIndex())
-						+ (0.15 * hiddenCaptureIndex)
-						+ (0.12 * outcome.policyDistortion())
-						+ (0.09 * outcome.influenceResult().hiddenInfluenceShare())
-						+ (0.08 * outcome.influenceResult().influencePreservationRate())
-						+ (0.07 * outcome.procurementBias())
-						+ (0.06 * outcome.enforcementForbearance())
-						+ (0.05 * commentFloodingIndex)
-						+ (0.04 * technicalRulemakingDistortion)
-						+ (0.04 * networkOpacity)
-						+ (0.03 * intermediaryCentrality)
-						+ (0.03 * procurementNetworkExposure)
-						+ (0.03 * venueShiftNetworkLoad)
-						+ (0.02 * outcome.administrativeCost()),
-				0.0,
-				1.0
-		);
 	}
 	
 	private static double substitutionRisk(
@@ -337,7 +307,7 @@ public final class MetricsAccumulator
 	
 	private static double stdDev(List<Double> values) {
 		if (values.size() < 2) {
-			return 0.0;
+			return Double.NaN;
 		}
 		double average = values.stream().mapToDouble(Double::doubleValue).average().orElse(0.0);
 		double variance = values.stream()
@@ -429,9 +399,13 @@ public final class MetricsAccumulator
 	}
 	
 	public void add(ContestOutcome outcome, WorldState world) {
-		totalContests++;
 		ReformRegime reform = world.reformRegime();
 		PolicyContest contest = outcome.contest();
+		if ((contest.antiCaptureReform() && outcome.captured())
+				|| (!contest.antiCaptureReform() && outcome.antiCaptureReformEnacted())) {
+			throw new IllegalArgumentException("Outcome outside its eligible contest population");
+		}
+		totalContests++;
 		if (outcome.captured()) {
 			capturedContests++;
 		}
@@ -530,16 +504,6 @@ public final class MetricsAccumulator
 		venueShiftNetworkLoadSum += network.venueShiftNetworkLoad();
 		networkLegibilitySum += network.networkLegibilityIndex();
 		hiddenCaptureIndexSum += hiddenCaptureIndex;
-		totalInfluenceDistortionSum += totalInfluenceDistortion(
-				outcome,
-				hiddenCaptureIndex,
-				commentFloodingIndex,
-				technicalRulemakingDistortion,
-				network.networkOpacityIndex(),
-				network.intermediaryCentrality(),
-				network.procurementNetworkExposure(),
-				network.venueShiftNetworkLoad()
-		);
 		substitutionRiskSum += substitutionRisk(outcome, hiddenCaptureIndex, totalSpend, network.networkOpacityIndex(), network.venueShiftNetworkLoad());
 		channelSwitchSum += outcome.influenceResult().channelSwitches();
 		evasionShiftSum += outcome.influenceResult().evasionShifts();
@@ -577,9 +541,16 @@ public final class MetricsAccumulator
 		if (runMetrics.totalContests == 0) {
 			return;
 		}
-		runCaptureRates.add(runMetrics.captureRateValue());
-		runHiddenInfluenceShares.add(runMetrics.hiddenInfluenceShareValue());
-		runTotalInfluenceDistortions.add(runMetrics.totalInfluenceDistortionValue());
+		ScenarioReport report = runMetrics.toReport("", "");
+		runCaptureFrequencies.add(report.capturePerGeneratedContest());
+		if (report.eligibleContests() > 0) {
+			runCaptureRates.add(report.captureRate());
+			runTotalInfluenceDistortions.add(report.totalInfluenceDistortion());
+		}
+		if (report.antiCaptureReforms() > 0) {
+			runEnactmentRates.add(report.antiCaptureSuccessRate());
+		}
+		runHiddenInfluenceShares.add(report.hiddenInfluenceShare());
 	}
 	
 	public ScenarioReport toReport(String scenarioKey, String scenarioName) {
@@ -588,15 +559,12 @@ public final class MetricsAccumulator
 		return new ScenarioReport(
 				scenarioKey,
 				scenarioName,
-				totalContests,
-				capturedContests,
-				antiCaptureReforms,
-				enactedAntiCaptureReforms,
-				ratio(capturedContests, totalContests),
-				ratio(enactedAntiCaptureReforms, antiCaptureReforms),
-				ratio(capturedContests, totalContests),
+				new ContestCounts(totalContests, capturedContests, antiCaptureReforms, enactedAntiCaptureReforms),
+				runCaptureRates.size(),
+				runEnactmentRates.size(),
+				stdDev(runCaptureFrequencies),
+				stdDev(runEnactmentRates),
 				hiddenCaptureIndexSum / total,
-				totalInfluenceDistortionSum / total,
 				substitutionRiskSum / total,
 				captureIndexSum / total,
 				publicInterestSum / total,
@@ -689,17 +657,5 @@ public final class MetricsAccumulator
 				switchScoreEnforcementCostHeavySum / total,
 				switchDisclosureCostSum / total
 		);
-	}
-	
-	private double captureRateValue() {
-		return ratio(capturedContests, totalContests);
-	}
-	
-	private double hiddenInfluenceShareValue() {
-		return totalContests == 0 ? 0.0 : hiddenInfluenceSum / totalContests;
-	}
-	
-	private double totalInfluenceDistortionValue() {
-		return totalContests == 0 ? 0.0 : totalInfluenceDistortionSum / totalContests;
 	}
 }

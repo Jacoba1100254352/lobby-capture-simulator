@@ -1,0 +1,26 @@
+{
+  "lobby-capture-ablation.csv": {
+    "legacy": "bb7c598f857446d91bb8eed0c16dd3a717f940600b9ae789836a46cbbe70b6d2",
+    "current": "b666d16d39795cdc9fff7f25ecdbcb71ba87f69b7079bd2f37b19aa50bafdf18"
+  },
+  "lobby-capture-campaign.csv": {
+    "legacy": "1e517d7f62dc73953a3eed18413481f77938fed8072503c8291e388b577a1e73",
+    "current": "b2a016d792beaf1df0f2e82c627a6f63fc265d04e12157cea724d5dfca920587"
+  },
+  "lobby-capture-interactions.csv": {
+    "legacy": "f21419e829bf33f67baec523b27b678aa48f0b5b12673e17737882e7ed591181",
+    "current": "19e2db616bde83e0e353c0a605e10bae3b15c6c95f2cff63f8185e14f3ce5da2"
+  },
+  "lobby-capture-mechanism-comparison.csv": {
+    "legacy": "107bc723fb5d4e24de8992c646b50d06ff991cc316cce265a349d50605e8c040",
+    "current": "f60515c9afc5a7bf64b7fe1d8fadb7d606286b14da36581fa48703944eae7d47"
+  },
+  "lobby-capture-portfolio.csv": {
+    "legacy": "01e5eacfa814642c24ac4d735ccf8517f2aafc36bedc8e4ab98a826f2f20a304",
+    "current": "ebbc8a36f8b54674f2a40db730de7f1f311d4f95285ae82782a05c8db813e680"
+  },
+  "lobby-capture-sensitivity.csv": {
+    "legacy": "3f03211ed25ff6ec4a510fb2f1797bc4402b931a65f64b85dcef79f77eb26b70",
+    "current": "1914b96be72aaa6e612e6524851986b368ed74a87484b8475c40f6bf0d81686d"
+  }
+}

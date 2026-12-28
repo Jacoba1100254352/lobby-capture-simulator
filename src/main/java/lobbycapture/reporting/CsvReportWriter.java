@@ -14,17 +14,20 @@ public final class CsvReportWriter
 	}
 	
 	static String format(double value) {
-		return String.format(Locale.US, "%.4f", value);
+		return Double.isNaN(value) ? "" : String.format(Locale.US, "%.4f", value);
 	}
 	
 	static String formatWilsonInterval(int successes, int trials) {
+		if (trials == 0) {
+			return "undefined";
+		}
 		double[] interval = wilsonInterval(successes, trials);
 		return "[" + format(interval[0]) + ", " + format(interval[1]) + "]";
 	}
 	
 	private static double[] wilsonInterval(int successes, int trials) {
 		if (trials <= 0) {
-			return new double[] {0.0, 0.0};
+			return new double[] {Double.NaN, Double.NaN};
 		}
 		double z = 1.959963984540054;
 		double n = trials;
@@ -40,9 +43,10 @@ public final class CsvReportWriter
 	
 	public String write(List<ScenarioReport> reports, ReportProvenance provenance) {
 		StringBuilder builder = new StringBuilder();
-		builder.append("generatedAt,seed,runs,contestsPerRun,scenarioKey,scenarioName,totalContests,capturedContests,antiCaptureReforms,enactedAntiCaptureReforms,directionalScore,captureControl,representation,reformFeasibility,captureRate,captureRateLower95,captureRateUpper95,antiCaptureSuccess,antiCaptureSuccessLower95,antiCaptureSuccessUpper95,observedCaptureRate,hiddenCaptureIndex,totalInfluenceDistortion,substitutionRisk,designLoss,distortionObservedComponent,distortionHiddenSubstitutionComponent,distortionInformationProcurementComponent,distortionNetworkVenueComponent,distortionProcessBurdenComponent,distortionRawComponentSum,distortionEqualWeightDiagnostic,distortionHiddenDiscountedDiagnostic,designLossBurdenHeavy,captureRateSeedStdDev,hiddenInfluenceSeedStdDev,totalInfluenceDistortionSeedStdDev,avgCaptureIndex,avgPublicInterest,publicPreferenceDistortion,privateGainRatio,lobbySpendPerContest,clientFundingPerContest,donorInfluenceGini,averageDisclosureLag,lobbyingDisclosureLag,campaignDisclosureLag,defensiveReformSpendShare,captureReturnOnSpend,publicBenefitPerInfluenceDollar,visibleLobbyingSpendShare,directAccessShare,agendaAccessShare,informationDistortionShare,publicCampaignShare,litigationThreatShare,campaignFinanceShare,darkMoneyShare,revolvingDoorShare,intermediaryShare,defensiveChannelShare,detectionRate,reportingErrorDetectionRate,campaignSanctionIncidence,sanctionRate,enforcementCapacityIndex,policyDistortion,regulatoryDrift,enforcementForbearance,procurementBias,darkMoneyTraceability,darkMoneyDirectVisibility,largeDonorDependence,voucherParticipation,voucherResidentParticipation,publicFinancingShare,publicFinancingCandidateUptake,revolvingDoorInfluence,commentRecordDistortion,commentAuthenticity,templateCommentSaturation,commentUniqueInformationShare,commentReviewBurden,commentProceduralAckRate,commentSubstantiveUptake,commentCompressionRate,commentFloodingIndex,technicalClaimCredibility,technicalRulemakingDistortion,channelSwitchRate,evasionShiftRate,evasionPenaltyRate,substitutionPressure,influencePreservationRate,hiddenInfluenceShare,netTransparencyGain,messengerSubstitutionRate,venueSubstitutionRate,clientFundingAdaptation,regulatorAttentionIndex,regulatorQueueBacklog,watchdogFocusIndex,watchdogBudgetConcentration,adaptationSpeed,reformDecayPressure,legitimateAdvocacyChill,constitutionalChallengeDelay,administrativeCost,networkOpacityIndex,donorNetworkConcentration,intermediaryCentrality,officialAccessCentrality,procurementNetworkExposure,revolvingDoorBridgeIndex,commentNetworkLoad,venueShiftNetworkLoad,networkLegibilityIndex,crossVenueDetectionIndex,participationProtectionIndex,speechRestrictionRisk,switchScoreEqualWeight,switchScoreAnonymityHeavy,switchScoreEnforcementCostHeavy,switchDisclosureCost\n");
+		builder.append("generatedAt,seed,runs,contestsPerRun,scenarioKey,scenarioName,totalContests,capturedContests,antiCaptureReforms,enactedAntiCaptureReforms,directionalScore,captureControl,representation,reformFeasibility,captureRate,captureRateLower95,captureRateUpper95,antiCaptureSuccess,antiCaptureSuccessLower95,antiCaptureSuccessUpper95,observedCaptureRate,hiddenCaptureIndex,totalInfluenceDistortion,substitutionRisk,designLoss,distortionObservedComponent,distortionHiddenSubstitutionComponent,distortionInformationProcurementComponent,distortionNetworkVenueComponent,distortionProcessBurdenComponent,distortionRawComponentSum,distortionEqualWeightDiagnostic,distortionHiddenDiscountedDiagnostic,designLossBurdenHeavy,captureRateSeedStdDev,hiddenInfluenceSeedStdDev,totalInfluenceDistortionSeedStdDev,avgCaptureIndex,avgPublicInterest,publicPreferenceDistortion,privateGainRatio,lobbySpendPerContest,clientFundingPerContest,donorInfluenceGini,averageDisclosureLag,lobbyingDisclosureLag,campaignDisclosureLag,defensiveReformSpendShare,captureReturnOnSpend,publicBenefitPerInfluenceDollar,visibleLobbyingSpendShare,directAccessShare,agendaAccessShare,informationDistortionShare,publicCampaignShare,litigationThreatShare,campaignFinanceShare,darkMoneyShare,revolvingDoorShare,intermediaryShare,defensiveChannelShare,detectionRate,reportingErrorDetectionRate,campaignSanctionIncidence,sanctionRate,enforcementCapacityIndex,policyDistortion,regulatoryDrift,enforcementForbearance,procurementBias,darkMoneyTraceability,darkMoneyDirectVisibility,largeDonorDependence,voucherParticipation,voucherResidentParticipation,publicFinancingShare,publicFinancingCandidateUptake,revolvingDoorInfluence,commentRecordDistortion,commentAuthenticity,templateCommentSaturation,commentUniqueInformationShare,commentReviewBurden,commentProceduralAckRate,commentSubstantiveUptake,commentCompressionRate,commentFloodingIndex,technicalClaimCredibility,technicalRulemakingDistortion,channelSwitchRate,evasionShiftRate,evasionPenaltyRate,substitutionPressure,influencePreservationRate,hiddenInfluenceShare,netTransparencyGain,messengerSubstitutionRate,venueSubstitutionRate,clientFundingAdaptation,regulatorAttentionIndex,regulatorQueueBacklog,watchdogFocusIndex,watchdogBudgetConcentration,adaptationSpeed,reformDecayPressure,legitimateAdvocacyChill,constitutionalChallengeDelay,administrativeCost,networkOpacityIndex,donorNetworkConcentration,intermediaryCentrality,officialAccessCentrality,procurementNetworkExposure,revolvingDoorBridgeIndex,commentNetworkLoad,venueShiftNetworkLoad,networkLegibilityIndex,crossVenueDetectionIndex,participationProtectionIndex,speechRestrictionRisk,switchScoreEqualWeight,switchScoreAnonymityHeavy,switchScoreEnforcementCostHeavy,switchDisclosureCost,contractVersion,eligibleContests,reformShare,captureAmongEligible,capturePerGeneratedContest,capturePerGeneratedLower95,capturePerGeneratedUpper95,enactmentAmongReforms,runsWithEligibleContests,runsWithReforms,capturePerGeneratedSeedStdDev,enactmentSeedStdDev,distortionMinimizationScore\n");
 		for (ScenarioReport report : reports) {
-			double[] captureInterval = wilsonInterval(report.capturedContests(), report.totalContests());
+			double[] captureInterval = wilsonInterval(report.capturedContests(), report.eligibleContests());
+			double[] generatedInterval = wilsonInterval(report.capturedContests(), report.totalContests());
 			double[] antiCaptureInterval = wilsonInterval(report.enactedAntiCaptureReforms(), report.antiCaptureReforms());
 			builder.append(provenance.generatedAt()).append(',')
 			       .append(provenance.seed()).append(',')
@@ -167,7 +171,19 @@ public final class CsvReportWriter
 			       .append(format(report.switchScoreEqualWeight())).append(',')
 			       .append(format(report.switchScoreAnonymityHeavy())).append(',')
 			       .append(format(report.switchScoreEnforcementCostHeavy())).append(',')
-			       .append(format(report.switchDisclosureCost())).append('\n');
+			       .append(format(report.switchDisclosureCost())).append(",2,")
+			       .append(report.eligibleContests()).append(',')
+			       .append(format(report.counts().reformShare())).append(',')
+			       .append(format(report.captureRate())).append(',')
+			       .append(format(report.capturePerGeneratedContest())).append(',')
+			       .append(format(generatedInterval[0])).append(',')
+			       .append(format(generatedInterval[1])).append(',')
+			       .append(format(report.antiCaptureSuccessRate())).append(',')
+			       .append(report.runsWithEligibleContests()).append(',')
+			       .append(report.runsWithReforms()).append(',')
+			       .append(format(report.capturePerGeneratedSeedStdDev())).append(',')
+			       .append(format(report.enactmentSeedStdDev())).append(',')
+			       .append(format(report.distortionMinimizationScore())).append('\n');
 		}
 		return builder.toString();
 	}
