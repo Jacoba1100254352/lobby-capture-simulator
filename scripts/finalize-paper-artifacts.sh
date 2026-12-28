@@ -51,7 +51,7 @@ run_rendered_artifact_reports() {
     paper-build \
     paper-wiley-build \
     paper-supplement-build \
-    paper-word-count \
+    paper-named-word-count \
     paper-layout-audit \
     paper-structure-audit \
     latex-log-audit

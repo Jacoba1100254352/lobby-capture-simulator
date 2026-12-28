@@ -94,7 +94,8 @@ def select_rows(
         baseline = indexed[baseline_key]
         selected = [row for row in rows if row["scenarioKey"] != baseline_key]
         sort_source = str(table_config.get("sortSource", "captureRate"))
-        selected.sort(key=lambda row: float(row[sort_source]) - float(baseline[sort_source]), reverse=True)
+        selected.sort(key=lambda row: (float(row[sort_source]) - float(baseline[sort_source])
+                                        if row.get(sort_source) and baseline.get(sort_source) else float("-inf")), reverse=True)
         return selected, baseline
     if row_mode == "substitution-warning-top":
         statuses = set(table_config.get("statuses", [
@@ -106,7 +107,8 @@ def select_rows(
         ]))
         selected = [row for row in filter_selected_rows(rows, table_config) if row.get("status") in statuses]
         sort_source = str(table_config.get("sortSource", "warningScore"))
-        selected.sort(key=lambda row: (status_rank(row.get("status", "")), float(row.get(sort_source, "0") or "0")), reverse=True)
+        selected = [row for row in selected if value_for(row, sort_source)]
+        selected.sort(key=lambda row: (status_rank(row.get("status", "")), float(value_for(row, sort_source))), reverse=True)
         limit = int(table_config.get("limit", len(selected)))
         return selected[:limit], None
     raise SystemExit(f"Unknown rowMode for {table_config['output']}: {row_mode}")
@@ -118,7 +120,7 @@ def filter_selected_rows(rows: list[dict[str, str]], table_config: dict[str, obj
     if exclude_reports:
         selected = [row for row in selected if row.get("report") not in exclude_reports]
     if bool(table_config.get("requireObservedImprovement", False)):
-        selected = [row for row in selected if float(row.get("observedCaptureDelta", "0") or "0") < -0.02]
+        selected = [row for row in selected if row.get("observedCaptureDelta") and float(row["observedCaptureDelta"]) < -0.02]
     return selected
 
 
@@ -128,6 +130,8 @@ def render_cell(column: dict[str, object], row: dict[str, str], baseline: dict[s
     cell_format = str(column.get("format", "text"))
     if cell_format == "label":
         return dict(column.get("labels", {})).get(raw_value, raw_value)
+    if cell_format != "text" and not raw_value:
+        return "n/a"
     if cell_format == "float4":
         return f4(raw_value)
     if cell_format == "float3":
@@ -135,14 +139,20 @@ def render_cell(column: dict[str, object], row: dict[str, str], baseline: dict[s
     if cell_format == "float3ci":
         lower = str(column["lowerSource"])
         upper = str(column["upperSource"])
+        if not row.get(lower) or not row.get(upper):
+            return "n/a"
         return f"{float(row[source]):.3f} [{float(row[lower]):.3f}, {float(row[upper]):.3f}]"
     if cell_format == "count-ratio":
         denominator_source = str(column["denominatorSource"])
+        if not row.get(denominator_source) or not float(row[denominator_source]):
+            return "n/a"
         return f"{int(float(raw_value))}/{int(float(row[denominator_source]))}"
     if cell_format == "delta4":
         if baseline is None:
             raise SystemExit(f"Column {column['header']} requires a baseline row.")
         baseline_source = str(column.get("baselineSource", source))
+        if not baseline.get(baseline_source):
+            return "n/a"
         return f"{float(row[source]) - float(baseline[baseline_source]):.4f}"
     if cell_format == "signed4":
         value = float(raw_value)
@@ -154,6 +164,9 @@ def value_for(row: dict[str, str], source: str) -> str:
     if source in row:
         return row[source]
     if source == "warningScore":
+        if not all(row.get(k) for k in ("observedCaptureDelta", "hiddenInfluenceDelta", "hiddenCaptureDelta",
+                                        "totalInfluenceDistortionDelta", "substitutionRiskDelta")):
+            return ""
         values = [
             max(0.0, -float(row.get("observedCaptureDelta", "0") or "0")),
             max(0.0, float(row.get("hiddenInfluenceDelta", "0") or "0")),
@@ -163,6 +176,10 @@ def value_for(row: dict[str, str], source: str) -> str:
         ]
         return f"{sum(values):.4f}"
     if source == "designLoss":
+        if not all(row.get(k) for k in ("totalInfluenceDistortion", "hiddenCaptureIndex", "substitutionRisk",
+                                        "administrativeCost", "networkOpacityIndex", "legitimateAdvocacyChill",
+                                        "speechRestrictionRisk", "crossVenueDetectionIndex", "participationProtectionIndex")):
+            return ""
         values = [
             0.30 * float(row.get("totalInfluenceDistortion", "0") or "0"),
             0.20 * float(row.get("hiddenCaptureIndex", "0") or "0"),

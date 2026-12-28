@@ -283,8 +283,8 @@ def limitations_row() -> dict[str, str]:
     targets = read_csv(REPORTS / "causal-calibration-targets.csv")
     blocking = [row for row in targets if row.get("blocksPolicySimulation") == "yes"]
     body = read_text(ROOT / "paper" / "sections" / "reggov-body.tex")
-    has_limitations = "Limitations and Future Validation" in body
-    has_open_targets = "Ten generated causal-calibration targets remain open" in body
+    has_limitations = ("Implications for evaluating reform" in body and "no general ranking of reforms" in body)
+    has_open_targets = ("independent variation in prior exposure" in body and "no empirical basis in these runs" in body)
     status = "automated_support_present" if has_limitations and has_open_targets and blocking else "manual_review_required"
     return evidence_row(
         EXPECTED_ITEMS[7],

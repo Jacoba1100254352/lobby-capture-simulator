@@ -190,6 +190,8 @@ def final_journal_submission_gate() -> dict[str, str]:
     release_metadata_present = release_metadata_present_in_archival_files()
     readthrough = final_human_readthrough_state()
     author_page = live_author_page_refresh_state()
+    if author_page["ready"] and (current_release_date() or date.min) < date(2026, 12, 28):
+        author_page.update(ready=False, evidence="Recorded page check predates this article.")
     human_signoff = readthrough["complete"]
     author_page_ready = author_page["ready"]
     status = "ready" if archive_doi and human_signoff and author_page_ready else "manual_required"

@@ -4,7 +4,7 @@
       "output": "mechanism_comparison.tex",
       "source": "lobby-capture-mechanism-comparison.csv",
       "label": "tab:mechanism-comparison",
-      "caption": "Model-mode comparison across low-, moderate-, and strong-reform families. The rows separate a visible single-channel baseline, a multi-channel model with substitution disabled, and the substitution-enabled model.",
+      "caption": "Historical package comparison by reform regime. Across rows the channel set, adaptation, evasion freedom, seeds or realized contests can differ. C/E is capture among eligible contests.",
       "size": "scriptsize",
       "environment": "inline-table",
       "width": "\\textwidth",
@@ -54,8 +54,8 @@
           }
         },
         {
-          "header": "Cap.",
-          "source": "observedCaptureRate",
+          "header": "C/E",
+          "source": "captureAmongEligible",
           "format": "float3"
         },
         {
@@ -128,12 +128,12 @@
           }
         },
         {
-          "header": "Capture",
-          "source": "observedCaptureRate",
+          "header": "C/E",
+          "source": "captureAmongEligible",
           "format": "float3"
         },
         {
-          "header": "Cap. SD",
+          "header": "C/E SD",
           "source": "captureRateSeedStdDev",
           "format": "float3"
         },
@@ -203,8 +203,8 @@
           }
         },
         {
-          "header": "Capture",
-          "source": "observedCaptureRate",
+          "header": "C/E",
+          "source": "captureAmongEligible",
           "format": "float3"
         },
         {
@@ -424,7 +424,7 @@
       "output": "sensitivity_snapshot.tex",
       "source": "lobby-capture-sensitivity.csv",
       "label": "tab:sensitivity",
-      "caption": "Selected sensitivity sweep rows. Rows report capture, total distortion, hidden capture, substitution risk, and run-level standard deviations.",
+      "caption": "Selected sensitivity sweep rows. Rows report capture among eligible contests, total distortion, hidden capture, substitution risk, and run-level standard deviations.",
       "size": "footnotesize",
       "environment": "inline-table",
       "width": "\\textwidth",
@@ -453,12 +453,12 @@
           }
         },
         {
-          "header": "Capture",
-          "source": "observedCaptureRate",
+          "header": "C/E",
+          "source": "captureAmongEligible",
           "format": "float3"
         },
         {
-          "header": "Cap. SD",
+          "header": "C/E SD",
           "source": "captureRateSeedStdDev",
           "format": "float3"
         },
@@ -565,7 +565,7 @@
           "format": "float3"
         },
         {
-          "header": "Cap. delta",
+          "header": "C/E delta",
           "source": "observedCaptureDelta",
           "format": "signed4"
         },
@@ -661,7 +661,7 @@
           "format": "float3"
         },
         {
-          "header": "Cap. delta",
+          "header": "C/E delta",
           "source": "observedCaptureDelta",
           "format": "signed4"
         },
@@ -845,8 +845,8 @@
           "format": "delta4"
         },
         {
-          "header": "Capture change",
-          "source": "observedCaptureRate",
+          "header": "C/E change",
+          "source": "captureAmongEligible",
           "format": "delta4"
         },
         {
@@ -870,7 +870,7 @@
       "output": "portfolio_snapshot.tex",
       "source": "lobby-capture-portfolio.csv",
       "label": "tab:portfolio",
-      "caption": "Portfolio screen. Rows are candidate design bundles; columns report design loss, capture, total distortion, hidden capture, substitution risk, cross-venue detection, network opacity, legitimate-advocacy chill, and administrative burden.",
+      "caption": "Portfolio screen. Rows are candidate design bundles; columns report design loss, capture among eligible contests, total distortion, hidden capture, substitution risk, cross-venue detection, network opacity, legitimate-advocacy chill, and administrative burden.",
       "size": "scriptsize",
       "environment": "inline-table",
       "width": "\\textwidth",
@@ -903,8 +903,8 @@
           }
         },
         {
-          "header": "Capture",
-          "source": "observedCaptureRate",
+          "header": "C/E",
+          "source": "captureAmongEligible",
           "format": "float3"
         },
         {
@@ -953,7 +953,7 @@
       "output": "interaction_snapshot.tex",
       "source": "lobby-capture-interactions.csv",
       "label": "tab:interactions",
-      "caption": "Selected reform-interaction rows. The table reports run-level capture and total-distortion diagnostics.",
+      "caption": "Selected reform-interaction rows. The table reports pooled eligible capture, distortion and run-level standard deviations.",
       "size": "scriptsize",
       "environment": "inline-table",
       "width": "\\textwidth",
@@ -976,12 +976,12 @@
           }
         },
         {
-          "header": "Capture",
-          "source": "observedCaptureRate",
+          "header": "C/E",
+          "source": "captureAmongEligible",
           "format": "float3"
         },
         {
-          "header": "Cap. SD",
+          "header": "C/E SD",
           "source": "captureRateSeedStdDev",
           "format": "float3"
         },

@@ -158,7 +158,7 @@ def write_model_architecture(figure_dir: Path) -> None:
         ("Lobby organizations", 500, 235, "Budgets,\nskills,\nstrategy memory"),
         ("Influence channels", 930, 235, "Access, finance,\ncomments,\nintermediaries"),
         ("Institutional arenas", 1360, 235, "Elections,\nrulemaking,\nprocurement"),
-        ("Outcomes and metrics", 1360, 535, "Observed capture,\nhidden capture,\ntotal distortion"),
+        ("Outcomes and metrics", 1360, 535, "Eligible capture,\nhidden capture,\ntotal distortion"),
     ]
     for title, x, y, detail in boxes:
         body.append(rect(x, y, 370, 170, "#f7f7f7", "arch-box"))
@@ -266,16 +266,22 @@ def write_evasion_sensitivity(indexed: dict[str, dict[str, str]], report: Path, 
         y_label="Share / distortion",
     )
 
-    hidden_points = []
-    distortion_points = []
+    series = [([], [])]
     for key, raw_x in EVASION_ROWS:
         row = indexed[key]
         x_value = float(raw_x)
-        hidden_points.append(plot.point(x_value, as_float(row["hiddenInfluenceShare"]), 0.9, 0.5))
-        distortion_points.append(plot.point(x_value, as_float(row["totalInfluenceDistortion"]), 0.9, 0.5))
+        if not row.get("hiddenInfluenceShare") or not row.get("totalInfluenceDistortion"):
+            series.append(([], []))
+            continue
+        series[-1][0].append(plot.point(x_value, as_float(row["hiddenInfluenceShare"]), 0.9, 0.5))
+        series[-1][1].append(plot.point(x_value, as_float(row["totalInfluenceDistortion"]), 0.9, 0.5))
 
-    body.append(polyline(hidden_points, "series-primary"))
-    body.append(polyline(distortion_points, "series-secondary"))
+    for hidden, distortion in series:
+        if len(hidden) > 1:
+            body.append(polyline(hidden, "series-primary"))
+            body.append(polyline(distortion, "series-secondary"))
+    hidden_points = [p for group, _ in series for p in group]
+    distortion_points = [p for _, group in series for p in group]
     for x, y in hidden_points:
         body.append(rect(x - 12, y - 12, 24, 24, "#111111", "point"))
     for x, y in distortion_points:
@@ -313,10 +319,10 @@ def write_interaction_tradeoffs(indexed: dict[str, dict[str, str]], report: Path
         subtitle="Hidden influence versus total distortion",
         x_label="Hidden influence",
         y_label="Total influence distortion",
-        x_max=0.4,
+        x_max=0.50,
         y_min=0.0,
         y_max=0.45,
-        x_ticks=(0.0, 0.1, 0.2, 0.3, 0.4),
+        x_ticks=(0.0, 0.1, 0.2, 0.3, 0.4, 0.5),
         y_ticks=(0.0, 0.1, 0.2, 0.3, 0.4),
         points=[
             ScatterPoint(
@@ -326,6 +332,7 @@ def write_interaction_tradeoffs(indexed: dict[str, dict[str, str]], report: Path
                 emphasis=False,
             )
             for key, label in INTERACTION_ROWS.items()
+            if indexed[key].get("hiddenInfluenceShare") and indexed[key].get("totalInfluenceDistortion")
         ],
     )
     write_svg_and_pdf(
@@ -349,6 +356,8 @@ def write_scenario_tradeoffs(indexed: dict[str, dict[str, str]], report: Path, f
     require_rows(indexed, list(SCENARIO_TRADEOFF_ROWS))
     points = []
     for key, label in SCENARIO_TRADEOFF_ROWS.items():
+        if not indexed[key].get("observedCaptureRate") or not indexed[key].get("totalInfluenceDistortion"):
+            continue
         points.append(
             ScatterPoint(
                 label=label,
@@ -359,8 +368,8 @@ def write_scenario_tradeoffs(indexed: dict[str, dict[str, str]], report: Path, f
         )
     body = scatter_body(
         title="Scenario tradeoff view",
-        subtitle="Observed capture versus total distortion",
-        x_label="Capture rate",
+        subtitle="Eligible capture versus total distortion",
+        x_label="Capture among eligible contests (C/E)",
         y_label="Total influence distortion",
         x_min=-0.02,
         x_max=1.0,
@@ -373,16 +382,16 @@ def write_scenario_tradeoffs(indexed: dict[str, dict[str, str]], report: Path, f
         figure_dir,
         "Figure_4_scenario_tradeoffs",
         "Scenario tradeoff view",
-        "Scatter plot comparing observed capture rates against total influence distortion across selected scenarios.",
+        "Scatter plot comparing eligible capture rates against total influence distortion across selected scenarios.",
         body,
     )
     write_wrapper(
         figure_dir / "scenario_tradeoffs.tex",
         "Figure_4_scenario_tradeoffs.pdf",
         report,
-        "Scenario tradeoff between observed capture and total influence distortion across selected campaign scenarios.",
+        "Scenario tradeoff between eligible capture and total influence distortion across selected campaign scenarios.",
         "fig:scenario-tradeoffs",
-        extra="x=capture rate; y=Total influence distortion",
+        extra="x=capture among eligible contests (C/E); y=Total influence distortion",
         width="0.68\\linewidth",
         floating=False,
     )
@@ -398,28 +407,27 @@ def write_substitution_warning_map(rows: list[dict[str, str]], report: Path, fig
             "visible_channel_warning",
         }
         and row.get("report") != "lobby-capture-mechanism-comparison.csv"
+        and row.get("observedCaptureDelta") and row.get("totalInfluenceDistortionDelta") and row.get("warningScore")
     ]
     flagged.sort(key=lambda row: float(row.get("warningScore", "0") or "0"), reverse=True)
     selected = flagged[:10]
-    if not selected:
-        selected = rows[:1]
     plot = Plot(left=260, top=170, width=1230, height=720)
     body: list[str] = []
-    body.extend(title_block("Apparent success and substitution warnings", "Observed capture change versus total-distortion change"))
+    body.extend(title_block("Apparent success and substitution warnings", "Eligible capture change versus total-distortion change"))
     zero_x = plot.left + scale_range(0.0, -1.0, 0.25) * plot.width
-    zero_y = plot.bottom - scale_range(0.0, -0.20, 0.30) * plot.height
+    zero_y = plot.bottom - scale_range(0.0, -0.30, 0.30) * plot.height
     body.append(rect(plot.left, plot.top, zero_x - plot.left, zero_y - plot.top, "#f2f2f2", "warning-zone"))
     draw_axes(
         body,
         plot,
         x_ticks=(-1.0, -0.75, -0.5, -0.25, 0.0, 0.25),
-        y_ticks=(-0.2, -0.1, 0.0, 0.1, 0.2, 0.3),
+        y_ticks=(-0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3),
         x_max=0.25,
         y_max=0.30,
-        x_label="Observed capture change vs. comparison",
+        x_label="Eligible capture change vs. comparison",
         y_label="Total distortion change vs. comparison",
         x_min=-1.0,
-        y_min=-0.20,
+        y_min=-0.30,
     )
     body.append(line(zero_x, plot.top, zero_x, plot.bottom, "threshold"))
     body.append(line(plot.left, zero_y, plot.left + plot.width, zero_y, "threshold"))
@@ -433,7 +441,7 @@ def write_substitution_warning_map(rows: list[dict[str, str]], report: Path, fig
             0.25,
             0.30,
             x_min=-1.0,
-            y_min=-0.20,
+            y_min=-0.30,
         )
         emphasis = row.get("status") in {"distortion_failure", "worse_total_distortion"}
         size = 32 if emphasis else 24
@@ -448,16 +456,16 @@ def write_substitution_warning_map(rows: list[dict[str, str]], report: Path, fig
         figure_dir,
         "Figure_5_substitution_warning_map",
         "Apparent success and substitution warnings",
-        "Scatter plot comparing observed capture deltas with total influence distortion deltas for flagged substitution-audit rows.",
+        "Scatter plot comparing eligible capture deltas with total influence distortion deltas for flagged substitution-audit rows.",
         body,
     )
     write_wrapper(
         figure_dir / "substitution_warning_map.tex",
         "Figure_5_substitution_warning_map.pdf",
         report,
-        "Substitution-warning map. Points compare observed-capture deltas with total-distortion deltas for flagged report rows; the shaded quadrant marks lower observed capture with higher total distortion.",
+        "Substitution-warning map. Points compare eligible-capture deltas with total-distortion deltas for flagged report rows; the shaded quadrant marks lower eligible capture with higher total distortion.",
         "fig:substitution-warning-map",
-        extra="x=observed capture change versus comparison; y=total distortion change versus comparison",
+        extra="x=eligible capture change versus comparison; y=total distortion change versus comparison",
         floating=False,
     )
 
@@ -873,9 +881,9 @@ def scale(value: float, max_value: float) -> float:
 
 
 def scale_range(value: float, min_value: float, max_value: float) -> float:
-    if max_value <= min_value:
-        return 0.0
-    return max(0.0, min(1.0, (value - min_value) / (max_value - min_value)))
+    if max_value <= min_value or not min_value <= value <= max_value:
+        raise ValueError(f"Figure coordinate {value} outside [{min_value}, {max_value}]")
+    return (value - min_value) / (max_value - min_value)
 
 
 def as_float(row_value: str) -> float:

@@ -14,6 +14,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from paper_word_counts import abstract_and_keywords, rendered, record
 from paper_release_metadata import (
     RELEASE_METADATA_FIELDS,
     metadata_summary_lines,
@@ -81,7 +82,10 @@ def guideline_rows() -> list[dict[str, str]]:
     declarations = read_text(SUBMISSION_DECLARATIONS)
     package = inspect_package()
     names = set(package["names"])
-    words = manuscript_word_count()
+    counts = rendered()
+    record(counts)
+    words = counts["regulation-governance-wiley-anonymous"]["inclusive"]
+    supplement = counts["supplement-anonymous"]["inclusive"]
     figure_pdfs = sorted((PAPER / "figures").glob("Figure_*.pdf"))
     figure_svgs = sorted((PAPER / "figures").glob("Figure_*.svg"))
     figure_wrappers = sorted((PAPER / "figures").glob("*.tex"))
@@ -89,6 +93,10 @@ def guideline_rows() -> list[dict[str, str]]:
     wiley_form_rows = read_gate_rows(WILEY_FORM_CSV)
     blinded_review_rows = read_gate_rows(BLINDED_REVIEW_CSV)
     live_author_page = live_author_page_refresh_state()
+    # A check on the predecessor release cannot clear a new, unreleased article.
+    if live_author_page["ready"] and (current_release_date() or date.min) < date(2026, 12, 28):
+        live_author_page.update(ready=False, evidence="Recorded page check predates this article.",
+                                nextAction="Check the current author instructions on the day of submission.")
 
     rows = [
         row(
@@ -101,7 +109,7 @@ def guideline_rows() -> list[dict[str, str]]:
             "word-limit",
             "ready" if PREFERRED_MIN_WORDS <= words <= NORMAL_MAX_WORDS else "blocked",
             (
-                f"approximate words={words}; "
+                f"inclusive rendered words={words}; separate supplement={supplement}; combined={words+supplement}; "
                 f"preferred range={PREFERRED_MIN_WORDS}-{PREFERRED_MAX_WORDS}; "
                 f"within preferred={yes_no(PREFERRED_MIN_WORDS <= words <= PREFERRED_MAX_WORDS)}; "
                 f"normal upper limit={NORMAL_MAX_WORDS}; Research Forum limit={RESEARCH_FORUM_MAX_WORDS}"
@@ -249,8 +257,8 @@ def live_author_page_next_action(superseding: str) -> str:
 def journal_target_ready(local: str, wiley: str) -> bool:
     return all(
         [
-            "Strategic Channel Substitution in Regulatory Capture" in local,
-            "Strategic Channel Substitution in Regulatory Capture" in wiley,
+            "When Redirecting Lobbying Changes the Apparent Success of Reform" in local,
+            "When Redirecting Lobbying Changes the Apparent Success of Reform" in wiley,
             r"\journal{Regulation \& Governance}" in wiley,
             r"\articletype{ORIGINAL ARTICLE}" in wiley,
             "Target venue: Regulation & Governance" in wiley,
@@ -260,54 +268,13 @@ def journal_target_ready(local: str, wiley: str) -> bool:
 
 def journal_target_evidence(local: str, wiley: str) -> str:
     checks = {
-        "local title": "Strategic Channel Substitution in Regulatory Capture" in local,
-        "Wiley title": "Strategic Channel Substitution in Regulatory Capture" in wiley,
+        "local title": "When Redirecting Lobbying Changes the Apparent Success of Reform" in local,
+        "Wiley title": "When Redirecting Lobbying Changes the Apparent Success of Reform" in wiley,
         "journal metadata": r"\journal{Regulation \& Governance}" in wiley,
         "article type": r"\articletype{ORIGINAL ARTICLE}" in wiley,
         "target comment": "Target venue: Regulation & Governance" in wiley,
     }
     return evidence(checks)
-
-
-def manuscript_word_count() -> int:
-    text = expand_inputs(LOCAL_TEX)
-    if LOCAL_BBL.exists():
-        text += "\n" + LOCAL_BBL.read_text(encoding="utf-8", errors="ignore")
-    return count_words(text)
-
-
-def expand_inputs(path: Path, seen: set[Path] | None = None) -> str:
-    seen = seen or set()
-    path = path.resolve()
-    if path in seen or not path.exists():
-        return ""
-    seen.add(path)
-    text = path.read_text(encoding="utf-8")
-
-    def replace_input(match: re.Match[str]) -> str:
-        raw_name = match.group(1).strip()
-        name = raw_name if raw_name.endswith(".tex") else f"{raw_name}.tex"
-        return expand_inputs((path.parent / name).resolve(), seen)
-
-    return re.sub(r"\\input\{([^}]+)\}", replace_input, text)
-
-
-def strip_latex(text: str) -> str:
-    text = re.sub(r"(?<!\\)%.*", " ", text)
-    text = re.sub(
-        r"\\begin\{(?:equation|align|displaymath)\*?\}.*?\\end\{(?:equation|align|displaymath)\*?\}",
-        " ",
-        text,
-        flags=re.S,
-    )
-    text = re.sub(r"\$.*?\$", " ", text, flags=re.S)
-    text = re.sub(r"\\[a-zA-Z]+\*?(?:\[[^\]]*\])?(?:\{([^{}]*)\})?", r" \1 ", text)
-    text = re.sub(r"[{}_^~&]", " ", text)
-    return text
-
-
-def count_words(text: str) -> int:
-    return len(re.findall(r"[A-Za-z][A-Za-z0-9'-]*", strip_latex(text)))
 
 
 def abstract_keywords_ready(local: str, wiley: str) -> bool:
@@ -319,6 +286,7 @@ def abstract_keywords_ready(local: str, wiley: str) -> bool:
             r"\textbf{Keywords:}" in local,
             r"\abstract[ABSTRACT]" in wiley,
             r"\keywords{" in wiley,
+            abstract_and_keywords(),
             abstract_words > 0,
             abstract_words <= ABSTRACT_MAX_WORDS,
         ]
@@ -328,6 +296,7 @@ def abstract_keywords_ready(local: str, wiley: str) -> bool:
 def abstract_keywords_evidence(local: str, wiley: str) -> str:
     abstract_words = local_abstract_word_count(local)
     checks = {
+        "same abstract, five alphabetical keywords": abstract_and_keywords(),
         "local abstract": r"\begin{abstract}" in local and r"\end{abstract}" in local,
         "local keywords": r"\textbf{Keywords:}" in local,
         "Wiley abstract": r"\abstract[ABSTRACT]" in wiley,
@@ -339,7 +308,7 @@ def abstract_keywords_evidence(local: str, wiley: str) -> str:
 
 def local_abstract_word_count(local: str) -> int:
     match = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", local, flags=re.S)
-    return count_words(match.group(1)) if match else 0
+    return len(match.group(1).split()) if match else 0
 
 
 def title_metadata_ready(local: str, wiley: str) -> bool:
@@ -397,12 +366,12 @@ def data_code_evidence(declarations: str) -> str:
 def disclosure_ready(declarations: str, wiley: str) -> bool:
     required = [
         "AI Use Disclosure",
-        "The author reviewed and edited the output and is responsible",
-        "AI tools were not used to fabricate, alter, or manipulate empirical source data or simulation results",
+        "The author is responsible for checking all sources, analyses and conclusions before submission",
+        "The analysis scripts derive the tables and figure from the recorded runs",
         "Funding",
         "No external funding is reported",
         "Conflict of Interest",
-        "The author declares no conflicts of interest",
+        "No conflicts of interest have been reported",
     ]
     return all(phrase in declarations for phrase in required) and r"\fundingInfo{No external funding is reported.}" in wiley
 
@@ -410,11 +379,11 @@ def disclosure_ready(declarations: str, wiley: str) -> bool:
 def disclosure_evidence(declarations: str, wiley: str) -> str:
     checks = {
         "AI disclosure": "AI Use Disclosure" in declarations,
-        "human responsibility": "The author reviewed and edited the output and is responsible" in declarations,
-        "AI no fabrication": "AI tools were not used to fabricate, alter, or manipulate empirical source data or simulation results" in declarations,
+        "human responsibility": "The author is responsible for checking all sources, analyses and conclusions before submission" in declarations,
+        "outcome provenance": "The analysis scripts derive the tables and figure from the recorded runs" in declarations,
         "funding statement": "No external funding is reported" in declarations,
         "Wiley funding metadata": r"\fundingInfo{No external funding is reported.}" in wiley,
-        "conflict statement": "The author declares no conflicts of interest" in declarations,
+        "conflict statement": "No conflicts of interest have been reported" in declarations,
     }
     return evidence(checks)
 
@@ -426,6 +395,15 @@ def figures_tables_ready(
     tables: list[Path],
     names: set[str],
 ) -> bool:
+    article = {"figure", "isolation", "factorial", "sensitivity"}
+    supplement = {"historical", "interaction", "funds", "procurement", "trace"}
+    for source, expected in (("reggov-body", article), ("supplement-body", supplement)):
+        used = set(re.findall(r"\\input\{exhibits/([^}]+)\}", read_text(PAPER / "sections" / (source+".tex"))))
+        if used != expected or not all(f"exhibits/{item}.tex" in names for item in used):
+            return False
+    if not {"exhibits/Figure_1_reform_effects.pdf", "exhibits/Figure_1_reform_effects.svg",
+            "exhibits/exhibits.json"} <= names:
+        return False
     package_has_figures = any(name.startswith("figures/Figure_") and name.endswith(".pdf") for name in names)
     package_has_tables = any(name.startswith("tables/") and name.endswith(".tex") for name in names)
     return (
@@ -448,7 +426,7 @@ def figures_tables_evidence(
     package_pdf_figures = sum(1 for name in names if name.startswith("figures/Figure_") and name.endswith(".pdf"))
     package_tables = sum(1 for name in names if name.startswith("tables/") and name.endswith(".tex"))
     return (
-        f"PDF figures={len(figure_pdfs)}; SVG sources={len(figure_svgs)}; "
+        f"Article has 1 figure and 3 tables, supplement has 5 tables. Other diagnostics: PDF figures={len(figure_pdfs)}; SVG sources={len(figure_svgs)}; "
         f"figure wrappers={len(figure_wrappers)}; table files={len(tables)}; "
         f"ZIP PDF figures={package_pdf_figures}; ZIP table files={package_tables}"
     )

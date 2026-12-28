@@ -53,6 +53,7 @@ test: script-checks compile
 	python3 scripts/test-sam-reconciliation.py
 	python3 scripts/test-epa-reconciliation.py
 	python3 scripts/test-benchmark-units.py
+	python3 scripts/test-undefined-outcomes.py
 	python3 scripts/test-paired-switching.py
 	python3 scripts/test-sam-exclusions-preflight.py
 	./scripts/test-normalizers.sh
@@ -99,7 +100,9 @@ threshold-trace: compile
 	cp out/threshold-trace.csv reports/threshold-trace.csv
 
 paired-switching: compile
-	python3 scripts/paired-switching.py --archive out/switching
+	@set -e; stage=$$(mktemp -d out/paired.XXXXXX); trap 'rm -rf "$$stage"' EXIT; \
+	python3 scripts/paired-switching.py --out "$$stage" --archive out/switching && \
+	cp -R "$$stage"/. reports/switching/ && python3 scripts/verify-switching.py
 
 verify-switching:
 	python3 scripts/verify-switching.py
@@ -323,7 +326,11 @@ paper-supplement: tables figures paper-supplement-build
 
 paper: tables figures paper-build paper-supplement-build
 
-paper-word-count:
+.PHONY: paper-named-word-count
+paper-named-word-count:
+	python3 scripts/check-paper-word-count.py --named-only
+
+paper-word-count: paper-build paper-wiley-build paper-supplement-build blinded-review-package-build
 	python3 scripts/check-paper-word-count.py
 
 wiley-template:
@@ -343,7 +350,7 @@ submission-package-build: scrub-copy-suffix-artifacts reviewer-risk-register fir
 submission-package-check: submission-package-build
 	./scripts/check-submission-package.sh
 
-submission-package: paper-wiley paper-supplement paper-word-count visual-review-checklist latex-log-audit policy-claim-language-audit literature-positioning-audit reference-integrity-audit submission-readiness-audit reviewer-risk-register first-wave-causal-protocols first-wave-source-product-templates first-wave-linkage-candidates first-wave-entity-resolution-seeds first-wave-source-products first-wave-source-readiness candidate-source-leakage-audit first-wave-manual-adjudication-plan first-wave-procurement-source-acquisition procurement-causal-upgrade-packet substitution-causal-upgrade-packet comment-causal-upgrade-packet venue-causal-upgrade-packet submission-package-build submission-package-check archive-handoff-audit
+submission-package: paper-wiley paper-supplement paper-named-word-count visual-review-checklist latex-log-audit policy-claim-language-audit literature-positioning-audit reference-integrity-audit submission-readiness-audit reviewer-risk-register first-wave-causal-protocols first-wave-source-product-templates first-wave-linkage-candidates first-wave-entity-resolution-seeds first-wave-source-products first-wave-source-readiness candidate-source-leakage-audit first-wave-manual-adjudication-plan first-wave-procurement-source-acquisition procurement-causal-upgrade-packet substitution-causal-upgrade-packet comment-causal-upgrade-packet venue-causal-upgrade-packet submission-package-build submission-package-check archive-handoff-audit
 
 blinded-review-package-build: scrub-copy-suffix-artifacts paper-wiley-build paper-supplement-build
 	./scripts/build-blinded-review-package.sh

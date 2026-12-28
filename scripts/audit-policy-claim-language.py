@@ -14,6 +14,8 @@ REPORTS = Path("reports")
 TARGET_FILES = [
     Path("paper/sections/reggov-body.tex"),
     Path("paper/sections/supplement-body.tex"),
+    Path("paper/source-audit-index.md"),
+    *sorted(Path("paper/exhibits").glob("*.tex")),
     Path("paper/tables.yml"),
     Path("paper/tables/experiment_design.tex"),
     Path("paper/tables/campaign_snapshot.tex"),
@@ -32,7 +34,7 @@ TARGET_FILES = [
 WATCH_PATTERNS = [
     ("calibrated-policy-simulation", re.compile(r"calibrated[- ]policy[- ]simulation", re.IGNORECASE)),
     ("calibrated-reform-effects", re.compile(r"calibrated reform effects", re.IGNORECASE)),
-    ("policy-effect-language", re.compile(r"policy[- ]effect", re.IGNORECASE)),
+    ("policy-effect-language", re.compile(r"\bpolicy[- ]effects?\b", re.IGNORECASE)),
     ("representative-hidden-channel", re.compile(r"representative national hidden-channel magnitudes", re.IGNORECASE)),
     ("representative-scenario-language", re.compile(r"representative (?:scenario|scenarios|baseline|campaign snapshot|results?)", re.IGNORECASE)),
     ("causal-effect-language", re.compile(r"causal (?:effect|effects|estimate|estimates)", re.IGNORECASE)),
@@ -70,33 +72,33 @@ BLOCKING_STATUSES = {
 REQUIRED_BOUNDARIES = [
     (
         Path("paper/sections/reggov-body.tex"),
-        "not a representative empirical panel",
+        "They have no population weights or estimated real-world rates of evasion",
         "main paper identifies the source snapshot as nonrepresentative",
     ),
     (
         Path("paper/sections/reggov-body.tex"),
-        "not uncertainty intervals around an empirical target",
+        "The intervals quantify Monte Carlo error under the model",
         "main paper keeps uncertainty language tied to finite-run diagnostics",
     ),
     (
         Path("paper/sections/reggov-body.tex"),
-        "design diagnostic rather than a policy ranking",
-        "main paper bounds the portfolio screen",
+        "The calculations give no general ranking of reforms",
+        "main paper limits the policy comparison",
     ),
     (
         Path("paper/sections/reggov-body.tex"),
-        "Ten generated causal-calibration targets remain open",
-        "main paper names open causal-calibration blockers",
+        "A credible comparison requires independent variation in prior exposure",
+        "main paper explains why a causal comparison remains unavailable",
     ),
     (
         Path("paper/sections/supplement-body.tex"),
-        "not an estimated policy-effect model",
+        "the intervals do not incorporate parameter uncertainty",
         "supplement bounds the model purpose",
     ),
     (
         Path("paper/sections/supplement-body.tex"),
-        "before the project can claim calibrated reform effects",
-        "supplement ties stronger claims to causal calibration",
+        "The independent check of fiscal 2024 signed actions uses a different population and has no weight here",
+        "supplement keeps action coverage separate from calibration",
     ),
     (
         Path("docs/validation.md"),

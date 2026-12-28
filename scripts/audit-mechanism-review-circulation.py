@@ -365,7 +365,7 @@ def markdown(rows: list[dict[str, str]], metadata: dict[str, str]) -> str:
     lines = [
         "# Mechanism-Review Circulation Readiness",
         "",
-        "This generated audit consolidates the local automated evidence for mechanism-review circulation. It is not a DOI record, not a human scholarly signoff, and not a calibrated policy-effect clearance.",
+        "The automated checks cover the unreleased switching revision. The release metadata below identifies the preceding repository checkpoint. The human read-through, current author instructions, author approval, deposit and submission remain separate checks.",
         "",
         "## Summary",
         "",

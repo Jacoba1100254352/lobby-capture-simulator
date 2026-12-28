@@ -4,6 +4,8 @@ The primary analysis uses the paired runs. Tables S1 to S5 document comparabilit
 
 ## Limits on use
 
+The manuscript-level decision rule separates the effects of interventions inside the model from the information administrative records can identify. The full diagnostic table is in `paper/tables/claim_ladder.tex`, labeled `tab:claim-ladder`. It distinguishes four claims, from reproducible simulations through an externally calibrated policy prediction. The final tier remains unsupported.
+
 The **claim-boundary audit** specifies which measurements a source supports. The source bridge remains incomplete where capacity, reported contact or the presence of a filing would have to stand in for a change in policy. The **claim-source dependency audit** maps these limits to outcomes in `reports/claim-source-dependency.md` and `paper/tables/claim_source_dependency.tex`. The **validation-scope coverage audit** distinguishes observed levels from changes following reform. The **causal-calibration target audit** describes what variation is still missing. The **claim-posture audit** and **policy-claim language audit** apply those limits to the article.
 
 The **dark-money bridge audit** distinguishes organizational capacity from an identified transfer. The **intermediary bridge audit** separates a named entity from a linked transaction. The **revolving-door bridge audit** distinguishes an employment connection from a gain in access. All three report diagnostic inputs. None estimates a return to changing channels.

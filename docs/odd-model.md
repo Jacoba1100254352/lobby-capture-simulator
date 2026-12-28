@@ -149,7 +149,7 @@ These are synthetic path diagnostics. They do not claim to reconstruct observed 
 
 ### Procurement Bridge
 
-Procurement contests use both simulated channel pressure and source-panel procurement risk. The bridge risk is computed from recipient concentration, single-bid or limited-competition share, post-award modification diagnostics, price-only awards, protest flags, exclusion flags, and missing or partial firewall coverage. Source moments keep award rows, top-award bridge rows, national-volume transaction/action rows, balanced transaction/action rows, archived bulk USAspending transaction summaries, optional SAM.gov Contract Awards rows, and the bounded EPAAR firewall-control row separate. The archived USAspending bulk summary supplies the preferred public concentration and modification denominator when present. Modification diagnostics are reported three ways when action rows are present: transaction-row share, distinct-award share, and amount-weighted share. SAM/FPDS rows remain useful for coding crosswalks, exclusions, offer counts, protest overlays, broader firewall coverage, and stronger domain-specific validation. Award rows remain a fallback and are reported with coverage warnings when dominated by initial awards.
+The main design and current package screens set the empirical procurement weight to zero. Simulated pressure, official access, reviews and enforcement continue to operate. The [procurement sensitivity](research/procurement-evidence.md) compares a legacy proxy, observed evidence only, bounded imputations and exclusion on common seeds. Unknown safeguards, protests, dated exclusions and selection evidence remain missing. The denominator for the one-offer level is 137 supported rows of 200. Comparing that level with the expected change following a reform would mix units. The separate [EPA reconciliation](../data/replication/epa/README.md) checks FY2024 signed transactions and modification identifiers. It supplies no historical vendor exclusion measure.
 
 ### Rulemaking Comment Triage
 
@@ -179,13 +179,13 @@ else:
 
 Nearest-substitute routing intentionally favors intermediaries when visible access or comment routes bind but messenger credibility remains useful. This represents sponsored research, trade associations, expert coalitions, and issue institutes without treating them as direct registered lobbying.
 
-The report suite includes an explicit mechanism comparison with three modes:
+The legacy comparison crosses three packages with the low, moderate and strong regimes. The rows use different seeds and can differ in adaptation, evasion and case mix.
 
 | Mode | Purpose |
 | --- | --- |
 | Single-channel visible lobbying | Conventional visible-access baseline with substitution disabled. |
-| Multi-channel without substitution | Tests whether channel breadth alone changes outcomes without reform-triggered switching. |
-| Multi-channel with substitution | Tests the main mechanism under high evasion freedom and adaptive substitution. |
+| Multi-channel without substitution | Multiple channels are available. The extra substitution terms are disabled. |
+| Multi-channel with substitution | Adds rerouting and the response terms. Adaptation and evasion can also change. |
 
 ### Contest Resolution
 
@@ -224,12 +224,12 @@ Enforcement probability increases with audit rate, enforcement budget, sanctions
 
 Scenario reports include:
 
-- observed capture rate and captured-contest counts;
+- pooled capture among eligible contests (C/E), its per-generated-contest frequency (C/N), counts and the eligible share E/N;
 - hidden capture index;
 - total influence distortion;
 - substitution risk;
 - multi-seed robustness standard deviations for capture, hidden influence, and total distortion;
-- anti-capture reform success;
+- reform enactment among reform opportunities (A/R), where R = N − E;
 - channel spend shares;
 - visible lobbying spend share;
 - intermediary spend share;
@@ -247,7 +247,7 @@ Scenario reports include:
 - enforcement capacity, broad capture detection, narrow reporting-error detection, campaign sanction incidence, broad capture sanctions, and backlog;
 - Wilson intervals for binomial capture and reform-success outcomes.
 
-The primary synthetic comparison for reform packages is `totalInfluenceDistortion`, not `captureRate`. If observed capture falls while total distortion rises, the validation audit treats the row as an apparent-success distortion failure. If observed capture falls while hidden influence, hidden capture, or substitution risk rises, the row is reported as a substitution warning. If visible lobbying falls while hidden diagnostics or channel movement worsen without lower observed capture, the row is reported as a visible-channel warning. Network opacity, venue shifting, and channel-network load are still reported, but rows with channel movement and no higher distortion are classified as channel-shift tradeoffs.
+The article compares pooled C/E on paired runs. The [outcome contract](research/export-contract-v2.md) specifies undefined rates, run variability and propagation through the composites. The [paired design](research/switching-design.md) holds contests and shocks fixed, separates rerouting from the additional pressure terms and retains a sequential-draw sensitivity. The older package screen also reports `totalInfluenceDistortion`. If observed capture falls while total distortion rises, the validation audit treats the row as an apparent-success distortion failure. If observed capture falls while hidden influence, hidden capture, or substitution risk rises, the row is reported as a substitution warning. If visible lobbying falls while hidden diagnostics or channel movement worsen without lower observed capture, the row is reported as a visible-channel warning. Network opacity, venue shifting, and channel-network load are still reported, but rows with channel movement and no higher distortion are classified as channel-shift tradeoffs.
 
 Generated paper tables and figures are derived from committed report CSVs. The full report snapshots, portfolio screen, source moments, source-panel inventory, validation summary, substitution audit, paper-layout audit, and calibration queue remain in the repository and are included in the Wiley submission support bundle.
 

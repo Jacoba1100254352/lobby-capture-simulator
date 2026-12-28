@@ -199,7 +199,7 @@ def declarations_ready(text: str) -> bool:
         "MIT License",
         "Private credentials and raw API payload archives are intentionally excluded",
         "AI Use Disclosure",
-        "AI tools were not used to fabricate, alter, or manipulate empirical source data or simulation results",
+        "The analysis scripts derive the tables and figure from the recorded runs",
         "Funding",
         "Conflict of Interest",
     ]
@@ -212,7 +212,7 @@ def data_ai_evidence(text: str) -> str:
         "license": "MIT License" in text,
         "private/raw exclusion": "Private credentials and raw API payload archives are intentionally excluded" in text,
         "AI disclosure": "AI Use Disclosure" in text,
-        "AI no data fabrication": "AI tools were not used to fabricate, alter, or manipulate empirical source data or simulation results" in text,
+        "outcome provenance": "The analysis scripts derive the tables and figure from the recorded runs" in text,
         "funding": "Funding" in text,
         "conflicts": "Conflict of Interest" in text,
     }

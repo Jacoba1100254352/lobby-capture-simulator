@@ -328,6 +328,20 @@ EXPECTED_ZIP_MEMBERS = {
     "SUBMISSION_README.txt",
     "sections/reggov-body.tex",
     "sections/submission-declarations.tex",
+    "supporting-information/source-audit-index.md",
+    "sections/supplement-body.tex",
+    "exhibits/Figure_1_reform_effects.pdf",
+    "exhibits/Figure_1_reform_effects.svg",
+    "exhibits/exhibits.json",
+    "exhibits/factorial.tex",
+    "exhibits/figure.tex",
+    "exhibits/funds.tex",
+    "exhibits/historical.tex",
+    "exhibits/interaction.tex",
+    "exhibits/isolation.tex",
+    "exhibits/procurement.tex",
+    "exhibits/sensitivity.tex",
+    "exhibits/trace.tex",
     "tables/mechanism_comparison.tex",
     "tables/campaign_snapshot.tex",
     "tables/full_campaign_appendix.tex",
@@ -1233,6 +1247,9 @@ def reggov_guidelines_readiness_inputs() -> list[Path]:
         ROOT / "paper" / "references.bib",
         ROOT / "scripts" / "audit-reggov-guidelines-readiness.py",
         ROOT / "scripts" / "check-paper-word-count.py",
+        ROOT / "scripts" / "paper_word_counts.py",
+        PAPER / "source-audit-index.md",
+        *sorted((PAPER / "exhibits").glob("*")),
         *sorted((PAPER / "sections").glob("*.tex")),
         *sorted((PAPER / "tables").glob("*.tex")),
         *sorted((PAPER / "figures").glob("*.tex")),
@@ -1294,6 +1311,11 @@ def check_submission_statements() -> list[str]:
     return failures
 
 
+def supplement_sources() -> str:
+    """The attached diagnostic index is distinct from the article's five supporting tables."""
+    return SUPPLEMENT_BODY.read_text(encoding="utf-8") + "\n" + (PAPER / "source-audit-index.md").read_text(encoding="utf-8")
+
+
 def check_claim_alignment() -> list[str]:
     if not REGGOV_BODY.exists() or not VALIDATION_SUMMARY.exists():
         return []
@@ -1317,7 +1339,7 @@ def check_claim_alignment() -> list[str]:
             ]
             checked_texts = {
                 REGGOV_BODY: body,
-                SUPPLEMENT_BODY: SUPPLEMENT_BODY.read_text(encoding="utf-8") if SUPPLEMENT_BODY.exists() else "",
+                SUPPLEMENT_BODY: supplement_sources() if SUPPLEMENT_BODY.exists() else "",
             }
             for path, text in checked_texts.items():
                 for phrase in stale_p3_phrases:
@@ -1484,7 +1506,7 @@ def check_validation_scope_coverage() -> list[str]:
         ):
             if phrase not in readiness:
                 failures.append(f"calibration-readiness audit missing validation-scope evidence: {phrase}")
-    if SUPPLEMENT_BODY.exists() and "validation-scope coverage audit" not in SUPPLEMENT_BODY.read_text(encoding="utf-8"):
+    if SUPPLEMENT_BODY.exists() and "validation-scope coverage audit" not in supplement_sources():
         failures.append("supplement does not disclose the validation-scope coverage audit")
     return failures
 
@@ -1656,7 +1678,7 @@ def check_dark_money_bridge_audit() -> list[str]:
         if phrase not in text:
             failures.append(f"dark-money bridge audit markdown missing phrase: {phrase}")
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         if "dark-money bridge audit" not in supplement:
             failures.append("supplement does not disclose the dark-money bridge audit")
     return failures
@@ -1733,7 +1755,7 @@ def check_intermediary_bridge_audit() -> list[str]:
         if phrase not in text:
             failures.append(f"intermediary bridge audit markdown missing phrase: {phrase}")
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         if "intermediary bridge audit" not in supplement:
             failures.append("supplement does not disclose the intermediary bridge audit")
     return failures
@@ -1792,7 +1814,7 @@ def check_revolving_door_bridge_audit() -> list[str]:
         if phrase not in text:
             failures.append(f"revolving-door bridge audit markdown missing phrase: {phrase}")
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         if "revolving-door bridge audit" not in supplement:
             failures.append("supplement does not disclose the revolving-door bridge audit")
     return failures
@@ -1855,7 +1877,7 @@ def check_procurement_denominator_audit() -> list[str]:
         if phrase not in text:
             failures.append(f"procurement denominator audit markdown missing phrase: {phrase}")
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         if "procurement-denominator audit" not in supplement:
             failures.append("supplement does not disclose the procurement-denominator audit")
     return failures
@@ -1950,7 +1972,7 @@ def check_procurement_modification_composition_audit() -> list[str]:
         if phrase not in text:
             failures.append(f"procurement modification composition audit markdown missing phrase: {phrase}")
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         if "procurement-modification composition audit" not in supplement:
             failures.append("supplement does not disclose the procurement-modification composition audit")
     return failures
@@ -2010,7 +2032,7 @@ def check_procurement_benchmark_crosswalk() -> list[str]:
         if phrase not in text:
             failures.append(f"procurement benchmark crosswalk markdown missing phrase: {phrase}")
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         if "procurement-benchmark crosswalk" not in supplement:
             failures.append("supplement does not disclose the procurement-benchmark crosswalk")
     return failures
@@ -2209,7 +2231,7 @@ def check_first_wave_procurement_source_acquisition() -> list[str]:
         if phrase not in text:
             failures.append(f"first-wave procurement source acquisition markdown missing phrase: {phrase}")
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         if "first-wave procurement source-acquisition report" not in supplement:
             failures.append("supplement does not disclose the first-wave procurement source-acquisition report")
     return failures
@@ -2352,7 +2374,7 @@ def check_procurement_causal_upgrade_packet() -> list[str]:
         if phrase not in text:
             failures.append(f"procurement causal upgrade packet markdown missing phrase: {phrase}")
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         if "procurement causal-upgrade packet" not in supplement:
             failures.append("supplement does not disclose the procurement causal-upgrade packet")
     return failures
@@ -2701,7 +2723,7 @@ def check_substitution_causal_upgrade_packet() -> list[str]:
         if phrase not in text:
             failures.append(f"substitution causal upgrade packet markdown missing phrase: {phrase}")
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         if "substitution causal-upgrade packet" not in supplement:
             failures.append("supplement does not disclose the substitution causal-upgrade packet")
     return failures
@@ -2825,7 +2847,7 @@ def check_comment_causal_upgrade_packet() -> list[str]:
         if phrase not in text:
             failures.append(f"comment causal upgrade packet markdown missing phrase: {phrase}")
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         if "comment causal-upgrade packet" not in supplement:
             failures.append("supplement does not disclose the comment causal-upgrade packet")
     return failures
@@ -2966,7 +2988,7 @@ def check_venue_causal_upgrade_packet() -> list[str]:
         if phrase not in text:
             failures.append(f"venue causal upgrade packet markdown missing phrase: {phrase}")
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         if "venue causal-upgrade packet" not in supplement:
             failures.append("supplement does not disclose the venue causal-upgrade packet")
     return failures
@@ -2991,7 +3013,7 @@ def check_claim_boundary_audit() -> list[str]:
     claim_by_panel = {row.get("panel", ""): row for row in claim_rows}
     audit_md = CLAIM_BOUNDARY_AUDIT_MD.read_text(encoding="utf-8")
     body = REGGOV_BODY.read_text(encoding="utf-8") if REGGOV_BODY.exists() else ""
-    supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8") if SUPPLEMENT_BODY.exists() else ""
+    supplement = supplement_sources() if SUPPLEMENT_BODY.exists() else ""
 
     if len(claim_rows) != len(panels):
         failures.append(
@@ -3219,7 +3241,7 @@ def check_claim_source_dependency_audit() -> list[str]:
         if phrase not in dependency_md:
             failures.append(f"claim-source dependency markdown missing phrase: {phrase}")
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         required_supplement = [
             "claim-source dependency audit",
             "claim_source_dependency.tex",
@@ -3242,14 +3264,16 @@ def check_claim_source_dependency_audit() -> list[str]:
                 failures.append(f"claim ladder table missing phrase: {phrase}")
     if REGGOV_BODY.exists():
         reggov_body = REGGOV_BODY.read_text(encoding="utf-8")
-        required_main_claim_ladder = [
-            "tables/claim_ladder.tex",
-            "tab:claim-ladder",
-            "manuscript-level decision rule",
-        ]
-        for phrase in required_main_claim_ladder:
+        # The current article states the boundaries at the point of inference.
+        # The administrative diagnostic table is in the digital appendix.
+        for phrase in ("These are historical package contrasts", "The intervals quantify Monte Carlo error",
+                       "no population weights", "no general ranking of reforms", "rank four",
+                       "No response or adoption rate is inferred"):
             if phrase not in reggov_body:
-                failures.append(f"main paper does not disclose claim ladder artifact: {phrase}")
+                failures.append(f"main paper missing inference boundary: {phrase}")
+        for phrase in ("tables/claim_ladder.tex", "tab:claim-ladder", "manuscript-level decision rule"):
+            if phrase not in supplement_sources():
+                failures.append(f"diagnostic index missing claim boundary: {phrase}")
     return failures
 
 
@@ -3332,7 +3356,7 @@ def check_causal_calibration_targets() -> list[str]:
         if phrase not in text:
             failures.append(f"causal calibration target markdown missing phrase: {phrase}")
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         if "causal-calibration target audit" not in supplement:
             failures.append("supplement does not disclose the causal-calibration target audit")
     return failures
@@ -3428,7 +3452,7 @@ def check_first_wave_causal_protocols() -> list[str]:
             failures.append(f"first-wave causal protocol table missing phrase: {phrase}")
 
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         for phrase in (
             "first-wave causal protocol report",
             "first_wave_causal_protocols.tex",
@@ -3815,7 +3839,7 @@ def check_first_wave_source_products() -> list[str]:
         failures.append("first-wave source products markdown should not classify issueCode as a boolean field")
 
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         for phrase in (
             "first-wave source-product audit",
             "reports/first-wave-source-products.md",
@@ -3939,7 +3963,7 @@ def check_first_wave_linkage_candidates() -> list[str]:
             failures.append(f"first-wave linkage candidates markdown missing phrase: {phrase}")
 
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         for phrase in (
             "first-wave linkage-candidate report",
             "reports/first-wave-linkage-candidates.md",
@@ -4196,12 +4220,11 @@ def check_first_wave_source_readiness() -> list[str]:
             failures.append(f"first-wave source readiness markdown missing phrase: {phrase}")
 
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         for phrase in (
             "first-wave source-readiness audit",
             "reports/first-wave-source-readiness.md",
-            "Table~\\ref{tab:first-wave-source-readiness}",
-            "\\input{tables/first_wave_source_readiness.tex}",
+            "paper/tables/first_wave_source_readiness.tex",
         ):
             if phrase not in supplement:
                 failures.append(f"supplement does not disclose first-wave source readiness artifact: {phrase}")
@@ -4355,7 +4378,7 @@ def check_first_wave_manual_adjudication_plan() -> list[str]:
             failures.append(f"first-wave manual adjudication plan markdown missing phrase: {phrase}")
 
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         for phrase in (
             "first-wave manual adjudication plan",
             "reports/first-wave-manual-adjudication-plan.md",
@@ -4465,7 +4488,7 @@ def check_claim_posture_audit() -> list[str]:
         if phrase.lower() not in posture_md_lower:
             failures.append(f"claim-posture audit markdown missing phrase: {phrase}")
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         if "claim-posture audit" not in supplement:
             failures.append("supplement does not disclose the claim-posture audit")
     return failures
@@ -4503,13 +4526,13 @@ def check_policy_claim_language_audit() -> list[str]:
         "Overclaim hits: `0`",
         "Missing required boundary phrases: `0`",
         "calibrated-policy dependency=not_cleared",
-        "not a representative empirical panel",
+        "They have no population weights or estimated real-world rates of evasion",
     ]
     for phrase in required_text:
         if phrase not in text:
             failures.append(f"policy-claim language audit markdown missing phrase: {phrase}")
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         if "policy-claim language audit" not in supplement:
             failures.append("supplement does not disclose the policy-claim language audit")
     return failures
@@ -4682,7 +4705,7 @@ def check_submission_readiness_audit() -> list[str]:
         if phrase not in text:
             failures.append(f"submission-readiness audit markdown missing phrase: {phrase}")
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         if "submission-readiness audit" not in supplement:
             failures.append("supplement does not disclose the submission-readiness audit")
     return failures
@@ -4764,7 +4787,7 @@ def check_reviewer_risk_register() -> list[str]:
         if phrase not in text:
             failures.append(f"reviewer risk register markdown missing phrase: {phrase}")
     if SUPPLEMENT_BODY.exists():
-        supplement = SUPPLEMENT_BODY.read_text(encoding="utf-8")
+        supplement = supplement_sources()
         if "reviewer-risk register" not in supplement:
             failures.append("supplement does not disclose the reviewer-risk register")
     return failures

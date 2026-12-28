@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import math
 from pathlib import Path
 
 
@@ -108,7 +109,7 @@ def validate_report(report: Path, benchmarks: list[dict[str, str]]) -> list[dict
                 "0",
             ))
             continue
-        values = [float(row[metric]) for row in scoped_rows if row.get(metric, "") != ""]
+        values = [float(row[metric]) for row in scoped_rows if row.get(metric, "") and math.isfinite(float(row[metric]))]
         if not values:
             output.append(summary_row(report, benchmark, "", "", "unknown", f"metric has no values in {scope}"))
             continue
@@ -131,9 +132,9 @@ def validate_report(report: Path, benchmarks: list[dict[str, str]]) -> list[dict
             f4(observed_min),
             f4(observed_max),
             status,
-            f"{note}; scope={scope}; rows={len(scoped_rows)}",
+            f"{note}; scope={scope}; rows={len(values)}" + (f"; undefined={len(scoped_rows) - len(values)}" if len(values) < len(scoped_rows) else ""),
             scope,
-            str(len(scoped_rows)),
+            str(len(values)),
         ))
     return output
 
@@ -493,7 +494,9 @@ def audit_substitution_warnings(report_paths: list[Path]) -> list[dict[str, str]
             continue
         baseline = baseline_row(rows)
         for row in rows:
-            if row is baseline:
+            if not comparison_defined(row, baseline):
+                status = "undefined"
+            elif row is baseline:
                 status = "baseline"
             else:
                 status = substitution_status(row, baseline)
@@ -505,10 +508,20 @@ def baseline_row(rows: list[dict[str, str]]) -> dict[str, str]:
     for row in rows:
         if row.get("scenarioKey") == "open-access-lobbying":
             return row
-    return max(rows, key=lambda row: metric(row, "visibleLobbyingSpendShare"))
+    return max(rows, key=lambda row: metric(row, "visibleLobbyingSpendShare") if row.get("visibleLobbyingSpendShare") else -math.inf)
+
+
+def comparison_defined(row: dict[str, str], baseline: dict[str, str]) -> bool:
+    inputs = ("observedCaptureRate", "hiddenInfluenceShare", "hiddenCaptureIndex",
+              "totalInfluenceDistortion", "substitutionRisk", "visibleLobbyingSpendShare",
+              "networkOpacityIndex", "venueShiftNetworkLoad", "intermediaryCentrality",
+              "procurementNetworkExposure", "revolvingDoorBridgeIndex", "commentNetworkLoad")
+    return all(math.isfinite(metric(source, key)) for source in (row, baseline) for key in inputs)
 
 
 def substitution_status(row: dict[str, str], baseline: dict[str, str]) -> str:
+    if not comparison_defined(row, baseline):
+        return "undefined"
     capture_delta = metric(row, "observedCaptureRate") - metric(baseline, "observedCaptureRate")
     hidden_delta = metric(row, "hiddenInfluenceShare") - metric(baseline, "hiddenInfluenceShare")
     hidden_capture_delta = metric(row, "hiddenCaptureIndex") - metric(baseline, "hiddenCaptureIndex")
@@ -553,7 +566,7 @@ def substitution_row(report: Path, row: dict[str, str], baseline: dict[str, str]
     distortion_delta = metric(row, "totalInfluenceDistortion") - metric(baseline, "totalInfluenceDistortion")
     risk_delta = metric(row, "substitutionRisk") - metric(baseline, "substitutionRisk")
     warning_score = max(0.0, -capture_delta) + max(0.0, hidden_delta) + max(0.0, hidden_capture_delta) + max(0.0, distortion_delta) + max(0.0, risk_delta)
-    design_loss = metric(row, "designLoss") if row.get("designLoss") else (
+    design_loss = metric(row, "designLoss") if "designLoss" in row else (
         (0.30 * metric(row, "totalInfluenceDistortion"))
         + (0.20 * metric(row, "hiddenCaptureIndex"))
         + (0.16 * metric(row, "substitutionRisk"))
@@ -570,7 +583,7 @@ def substitution_row(report: Path, row: dict[str, str], baseline: dict[str, str]
         "scenarioName": row.get("scenarioName", ""),
         "baselineScenarioKey": baseline.get("scenarioKey", ""),
         "status": status,
-        "warningScore": f4(warning_score),
+        "warningScore": f4(warning_score) if comparison_defined(row, baseline) else "",
         "designLoss": f4(design_loss),
         "observedCaptureDelta": delta(row, baseline, "observedCaptureRate"),
         "hiddenInfluenceDelta": delta(row, baseline, "hiddenInfluenceShare"),
@@ -596,10 +609,7 @@ def delta(row: dict[str, str], baseline: dict[str, str], key: str) -> str:
 
 
 def metric(row: dict[str, str], key: str) -> float:
-    try:
-        return float(row.get(key, "0") or "0")
-    except ValueError:
-        return 0.0
+    return float(row[key]) if row.get(key) else math.nan
 
 
 def any_moved(*deltas: float) -> bool:
@@ -754,13 +764,15 @@ def write_substitution_markdown(path: Path, rows: list[dict[str, str]]) -> None:
             "improved",
             "no_material_tradeoff",
             "baseline",
+            "undefined",
         )
     }
     lines = [
         "# Substitution Audit",
         "",
-        "This audit treats lower observed capture as insufficient when hidden influence, hidden capture, total distortion, or substitution risk rises. It distinguishes total-distortion failures from hidden-influence warnings and channel-shift tradeoffs, so reforms are not called failures merely because one hidden metric rises while total modeled distortion falls. It is a diagnostic over synthetic simulation reports, not an empirical causal claim.",
+        "Capture is the pooled fraction among eligible contests (C/E). This audit treats lower observed capture as insufficient when hidden influence, hidden capture, total distortion, or substitution risk rises. It distinguishes total-distortion failures from hidden-influence warnings and channel-shift tradeoffs, so reforms are not called failures merely because one hidden metric rises while total modeled distortion falls. It is a diagnostic over synthetic simulation reports, not an empirical causal claim.",
         "",
+        f"- Undefined comparisons excluded from rankings: `{counts['undefined']}`",
         f"- Distortion failure: `{counts['distortion_failure']}`",
         f"- Worse total distortion: `{counts['worse_total_distortion']}`",
         f"- Hidden-capture warning: `{counts['hidden_capture_warning']}`",
@@ -815,7 +827,7 @@ def range_label(low: str, high: str) -> str:
 
 
 def f4(value: float) -> str:
-    return f"{value:.4f}"
+    return f"{value:.4f}" if math.isfinite(value) else ""
 
 
 if __name__ == "__main__":
