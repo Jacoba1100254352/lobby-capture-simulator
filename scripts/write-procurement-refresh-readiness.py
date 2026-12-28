@@ -498,7 +498,12 @@ def write_markdown(path: Path, rows: list[dict[str, str]]) -> None:
         f"- P1 procurement source-gap status: `{p1['status']}` ({p1['evidence']}).",
         f"- Next procurement evidence: {p1['nextAction']}",
         "",
-        "## Current SAM Status",
+        "## SAM status in the frozen calibration snapshot",
+        "",
+        "The status below records the original acquisition attempt. The separate 28 December 2026 "
+        "EPA reconciliation in `data/replication/epa/README.md` covers all 13,381 public FY2024 "
+        "actions in both systems for that agency. It carries no calibration weight and does not "
+        "establish coverage across the twelve agencies or historical vendor exclusions.",
         "",
         f"- Status: `{sam_status['status']}`.",
         f"- Evidence: {sam_status['evidence']}",

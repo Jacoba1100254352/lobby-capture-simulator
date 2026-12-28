@@ -284,8 +284,10 @@ OGA and VISN 8 candidates. The sixteen provisional pairs across thirteen dockets
 are not verified solicitation identities. All four native solicitation identifiers
 are blank. The candidate VISN 8 row reports four offers versus GAO's five timely
 proposals; these definitions and sources have not been reconciled. The
-baseline timing ledgers remain unchanged, with independent review, representative
-SAM access and historical exclusion evidence still outstanding.
+baseline timing ledgers remain unchanged. Independent review, a twelve-agency
+SAM comparison and historical exclusion evidence remain outstanding. The
+[completed EPA comparison](data/replication/epa/README.md) covers all 13,381
+signed actions in each FY2024 EPA extract. It has zero calibration weight.
 
 The [SAM downstream checks](docs/procurement-source-reconciliation.md#downstream-exclusion-evidence-boundary)
 preserve all thirteen added provenance fields through generic normalization.
@@ -463,7 +465,7 @@ The article targets **Regulation & Governance**. `make paper` renders the local 
 
 1. Run `make paired-switching` once to recreate the two local run ledgers from the frozen design if they are missing. `make run-records-check` recomputes ten measures, their contrasts and Monte Carlo intervals independently of the aggregation code. `make threshold-trace` repeats the exploratory replay.
 2. Use `make test` and `make paper-artifacts-check` to rebuild and verify the evidence and PDFs, including the anonymous bibliography. The local Wiley dependencies are described below.
-3. Run `make journal-files` with Python 3.11+ and python-docx 1.2 for the Word files. Set `DOCX_PYTHON` to that interpreter when it differs from the default. This creates `dist/journal/reviewer.zip` with anonymized documents and run evidence. The author template stays in `dist/journal/editorial`. Keep private edits outside generated directories.
+3. Run `make journal-files` with Python 3.11+ and python-docx 1.2 for the Word files. Set `DOCX_PYTHON` to that interpreter when it differs from the default. This creates `dist/journal/reviewer.zip` with anonymized documents and run evidence. The author template stays in `dist/journal/editorial`. Keep private edits outside generated directories. For tagged reading copies, run `python3 scripts/tagged-reading-copies.py` with LibreOffice and Poppler available. This creates `dist/journal/reading.zip` with column headers, headings and all six figure estimates and intervals in text.
 4. Run `make replication-archive` with the committed inputs and ledgers to create the separate, attributed `dist/reform-replication.zip`. Its [offline instructions](docs/research/replication-README.md) distinguish analysis from full simulation. The following internal package targets also include editorial or administrative material.
 
 The Wiley-template path is available but intentionally separate from the default build:

@@ -6,10 +6,12 @@ This no-network preflight describes how to refresh the procurement bridge withou
 
 - Procurement benchmarks are denominator-mapped against the archived USAspending bulk diagnostics; calibrated policy-simulation claims remain outside scope until causal calibration and SAM/FPDS action-history coding are reconciled.
 - Representative SAM/FPDS action-history status: `blocked` (SAM/FPDS action-history rows in frozen snapshot: 0; promotion readiness: blocked; distinct awards: 0; agencies: 0; date span: 0 days; PIID coverage: 0.0000; action-date coverage: 0.0000).
-- P1 procurement source-gap status: `clear` (P1 procurement source-gap actions: 0).
-- Next procurement evidence: No P1 procurement source-gap actions remain; next procurement work is SAM/FPDS coding reconciliation, protest/exclusion/firewall overlays, and independent causal calibration.
+- P1 procurement source-gap status: `blocked` (P1 procurement source-gap actions: 1).
+- Next procurement evidence: measure a change using dated exposure and comparable offer coverage in both periods. Keep the frozen award level and bulk action frequency separate
 
-## Current SAM Status
+## SAM status in the frozen calibration snapshot
+
+The status below records the original acquisition attempt. The separate 28 December 2026 EPA reconciliation in `data/replication/epa/README.md` covers all 13,381 public FY2024 actions in both systems for that agency. It carries no calibration weight and does not establish coverage across the twelve agencies or historical vendor exclusions.
 
 - Status: `quota_blocked`.
 - Evidence: SAM.gov quota response recorded reset time 2026-Jun-20 00:00:00+0000 UTC; mode=1; format=json; filterCount=12; pageSize=100; maxPages=1; offsetPageStarts=0+10+50; fallback=USAspending action rows
@@ -43,7 +45,7 @@ Run a mode-matched SAM.gov preflight immediately before keyed API modes: `make s
 | national-usaspending-concentration-panel | ready | National-volume USAspending action rows for concentration diagnostics: 1500 | Keep this panel as a fallback concentration diagnostic; prefer the archived bulk summary when present. |
 | bounded-usaspending-fallback | ready | USAspending action rows remain available as bounded diagnostics: 28103 | Keep this fallback for schema checks and directional diagnostics, but do not treat it as volume-representative calibration. |
 | usaspending-bulk-transaction-strata | ready | Archived USAspending bulk summary rows: 6449101; agencies: 12; promotion readiness: candidate | Use the archived summary as the public transaction-history denominator; rerun the bulk download only when refreshing or expanding the archive. |
-| p1-procurement-calibration-actions | clear | P1 procurement source-gap actions: 0 | No P1 procurement source-gap actions remain; next procurement work is SAM/FPDS coding reconciliation, protest/exclusion/firewall overlays, and independent causal calibration. |
+| p1-procurement-calibration-actions | blocked | P1 procurement source-gap actions: 1 | measure a change using dated exposure and comparable offer coverage in both periods. Keep the frozen award level and bulk action frequency separate |
 | manual-export-path | ready | SAM_CONTRACT_AWARDS_LIVE_CSV/SAM_CONTRACT_AWARDS_LIVE_URL can normalize a downloaded Contract Awards CSV/JSON/ZIP export | Use this path when SAM API quota or extract polling blocks a representative export; run make sam-procurement-refresh so candidate status is enforced before snapshot promotion. |
 | manual-export-audit | ready | Downloaded SAM export promotion thresholds are documented for row count, award breadth, agency breadth, date span, PIID/UEI coverage, action-date coverage, and competition-field coverage. | Treat a candidate audit as a pre-promotion screen only; claim clearance still requires snapshot regeneration, validation, and paper-artifacts-check. |
 | extract-mode-path | ready | SAM_CONTRACT_AWARDS_EXTRACT_MODE=1 supports asynchronous JSON/CSV extract downloads; SAM_CONTRACT_AWARDS_EXTRACT_EMAIL_ID=Yes supplies the SAM.gov-required emailId parameter. | Use extract mode for the next representative keyed refresh after make sam-contract-awards-preflight reports ok and quota is available. |

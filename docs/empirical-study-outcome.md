@@ -1,4 +1,13 @@
-# Empirical study outcome for the current evidence freeze
+# Empirical study outcome for the September 2026 evidence freeze
+
+**Update on 28 December 2026 UTC.** The [EPA reconciliation](../data/replication/epa/README.md)
+matches all 13,381 signed FY2024 actions in each public extract. The original
+twelve-agency question remains open. The [comment pilot](../data/replication/comments/README.md)
+now fixes 90 submissions across three rules. Independent coding and complete
+source versions remain outstanding. The actor-quarter comparison remains
+unidentified. The assessment below preserves the September evidence and scope.
+
+## Original assessment
 
 Assessment date: September 13, 2026. This synthesis covers the committed
 procurement, substitution and comment studies. It introduces no new observations
