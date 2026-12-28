@@ -455,11 +455,12 @@ audit and submission bundles. No exact stay interval or baseline timing is infer
 
 ## Paper and Submission Target
 
-The [empirical study outcome](docs/empirical-study-outcome.md) consolidates the
-current procurement, substitution and comment findings, including the negative
-identification result and the evidence needed to reopen estimation. It accompanies
-the submission and DOI handoff packages. A representative SAM export and the
-remaining design requirements are still unfinished.
+The [verification record](docs/research/article-verification-2026-12-28.md)
+gives the replication results, review file checksums, word counts and remaining
+author decisions. The [empirical study outcome](docs/empirical-study-outcome.md)
+preserves the September evidence freeze alongside the December findings.
+The EPA comparison covers one of the twelve planned agencies. The full
+procurement frame and independent variation in exposure remain open.
 
 The article targets **Regulation & Governance**. `make paper` renders the local layout. `make paper-word-count` compares inclusive extractions of the complete manuscripts and separate supporting files with Poppler. The [journal strategy](docs/submission-strategy.md) explains the review and editorial files.
 
