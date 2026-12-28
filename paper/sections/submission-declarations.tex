@@ -4,19 +4,17 @@
 
 \begin{sloppypar}
 \ifdefined\blindreview
-The simulator source, scenario configurations, validation scripts, generated tables and figures, supporting information files, committed report snapshots, and citation metadata are included in the anonymized review package. Public repository, release, and archive identifiers are withheld from the review-facing manuscript to preserve double-anonymized review and will be restored before any non-anonymous final publication. Report manifests record seed, run counts, runtime provenance, calibration checksum, and source Git commit for each generated report.
-
-Private credentials and raw API payload archives are intentionally excluded from version control; normalized public-data snapshots and source-status manifests are committed under \texttt{data/snapshots/}. The Makefile exposes tests, report generation, validation, calibration queues, paper builds, submission packaging, and archive-handoff checksum generation. Its claim-audit path includes \texttt{claim-boundary-audit}, \texttt{claim-source-dependency-audit}, and \texttt{claim-posture-audit}. The Wiley-oriented package is generated with \texttt{make submission-package}, and the double-anonymized review package is generated with \texttt{make blinded-review-package}. The pinned environmental validation snapshot is generated with \texttt{make snapshot-2024-env}.
+The accompanying replication files include the model, normalized inputs, run records, analysis scripts and checksums. Repository and release identifiers are withheld for double-anonymized review.
 \else
-The simulator source, scenario configurations, validation scripts, generated tables and figures, supporting information files, committed report snapshots, and citation metadata are publicly maintained at \url{https://github.com/Jacoba1100254352/lobby-capture-simulator}. The code is released under the MIT License, and this review bundle is associated with \href{https://github.com/Jacoba1100254352/lobby-capture-simulator/releases/tag/paper-publication-readiness-2026-06-19-r208}{release r208}. Report manifests record seed, run counts, runtime provenance, calibration checksum, and source Git commit for each generated report.
-
-Private credentials and raw API payload archives are intentionally excluded from version control; normalized public-data snapshots and source-status manifests are committed under \texttt{data/snapshots/}. The Makefile exposes tests, report generation, validation, calibration queues, paper builds, submission packaging, and archive-handoff checksum generation. Its claim-audit path includes \texttt{claim-boundary-audit}, \texttt{claim-source-dependency-audit}, and \texttt{claim-posture-audit}. The Wiley-oriented package is generated with \texttt{make submission-package}. The pinned environmental validation snapshot is generated with \texttt{make snapshot-2024-env}.
+The \href{https://github.com/Jacoba1100254352/lobby-capture-simulator}{project repository} provides the model, the normalized inputs in \texttt{data/snapshots/} and the analysis code. The accompanying replication files pin the experiment, run records and checksums. The \href{https://github.com/Jacoba1100254352/lobby-capture-simulator/releases/tag/paper-publication-readiness-2026-06-19-r208}{earlier release r208} predates this experiment.
 \fi
+
+The MIT License covers the code. Public records remain subject to the terms of their respective providers. Private credentials and raw API payload archives are intentionally excluded. No confidential reviewer records or third-party comment attachments are distributed.
 \end{sloppypar}
 
 \submissionsection{AI Use Disclosure}
 
-OpenAI ChatGPT/Codex was used as an assistant for code scaffolding, editorial revision, research-prompt drafting, and manuscript organization. The author reviewed and edited the output and is responsible for all text, code, citations, analyses, and conclusions. AI tools were not used to fabricate, alter, or manipulate empirical source data or simulation results.
+OpenAI Codex assisted with literature retrieval, the experimental design, code, data processing, simulation runs, statistical analysis, figures, drafting and technical checks. The simulation generated the reported outcomes. The analysis scripts derive the tables and figure from the recorded runs. AI assistance does not constitute independent human coding or review. The author is responsible for checking all sources, analyses and conclusions before submission.
 
 \submissionsection{Funding}
 
@@ -24,4 +22,4 @@ No external funding is reported.
 
 \submissionsection{Conflict of Interest}
 
-The author declares no conflicts of interest.
+No conflicts of interest have been reported.

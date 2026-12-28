@@ -33,6 +33,7 @@ PLACEHOLDER_PATTERNS = [
 ]
 
 REQUIRED_FIELDS = {
+    "inproceedings": {"title", "author", "booktitle", "year", "doi"},
     "article": {"title", "author", "journal", "year"},
     "book": {"title", "publisher", "year"},
     "incollection": {"title", "author", "booktitle", "publisher", "year"},
@@ -49,6 +50,11 @@ SOURCE_KEYS = {
     "irsEoBmf",
     "seattleVouchers",
     "usaspending",
+    "samAwards",
+    "proposal2023",
+    "mema2023",
+    "epaResponse2024",
+    "epaRIA2024",
 }
 
 

@@ -22,23 +22,22 @@ CATEGORIES = [
         "purpose": "Locate the mechanism model in lobbying, access, and expertise research.",
         "signals": ["lobby", "access", "expertise", "influence economy"],
         "required_keys": [
-            "baumgartner2009lobbying",
             "hallDeardorff2006",
-            "deFigueiredoRichter2014",
             "bertrand2014whom",
+            "kallaBroockman2016",
+            "deFigueiredoRichter2014",
         ],
-        "minimum_keys": 3,
+        "minimum_keys": 4,
     },
     {
         "category": "capture-and-governance",
         "purpose": "Connect capture mechanisms to regulatory-governance theory.",
         "signals": ["regulatory capture", "governance", "institutional vulnerability"],
         "required_keys": [
-            "stigler1971economicRegulation",
             "dalbo2006capture",
             "carpenterMoss2014",
-            "black2008polycentric",
-            "leviFaur2011regulation",
+            "hallDeardorff2006",
+            "yackeeYackee2006",
         ],
         "minimum_keys": 4,
     },
@@ -47,22 +46,21 @@ CATEGORIES = [
         "purpose": "Show why cross-venue movement is theoretically motivated.",
         "signals": ["venue", "substitution", "adjacent venues", "stage-and-channel"],
         "required_keys": [
-            "baumgartnerJones1993",
+            "baumgartnerJones2009",
             "pralle2003venue",
-            "carpenterMoss2014",
+            "pakull2020",
         ],
-        "minimum_keys": 2,
+        "minimum_keys": 3,
     },
     {
         "category": "money-in-politics",
         "purpose": "Anchor campaign finance, outside spending, dark money, and access channels.",
         "signals": ["campaign finance", "dark money", "outside spending", "public financing"],
         "required_keys": [
-            "grossmanHelpman1994",
-            "ansolabehere2003littleMoney",
-            "gordonHafer2005",
-            "kallaBroockman2016",
-            "brennanDarkMoney2025",
+            "fremeth2018",
+            "furnas2025",
+            "kim2026",
+            "fecData",
         ],
         "minimum_keys": 4,
     },
@@ -71,43 +69,41 @@ CATEGORIES = [
         "purpose": "Anchor rulemaking, participation, comments, and procedural controls.",
         "signals": ["rulemaking", "comment", "technical", "procedural"],
         "required_keys": [
-            "mccubbins1987administrative",
-            "golden1998rulemaking",
-            "west2004formal",
-            "yackeeYackee2006",
-            "balla1998administrative",
             "naughton2009commenter",
-            "acusMassComments2021",
-            "nyagFakeComments2021",
+            "yackeeYackee2006",
+            "dodd2019",
+            "science",
+            "love2026",
+            "fan2026",
         ],
-        "minimum_keys": 5,
+        "minimum_keys": 6,
     },
     {
         "category": "revolving-door-and-intermediaries",
         "purpose": "Position post-government access and intermediary routing as substitution channels.",
         "signals": ["revolving-door", "intermediaries", "messengers", "association"],
         "required_keys": [
-            "lapiraThomas2017",
-            "oecdLobbying2021",
-            "carpenterMoss2014",
+            "blanes2012",
+            "shadow2023",
+            "shadow2026",
         ],
-        "minimum_keys": 2,
+        "minimum_keys": 3,
     },
     {
         "category": "abm-and-validation",
         "purpose": "Justify mechanism simulation, ODD-style documentation, and validation boundaries.",
         "signals": ["agent-based", "mechanism model", "odd", "validation"],
         "required_keys": [
-            "epstein1999generative",
-            "windrum2007empirical",
             "grimm2010odd",
+            "windrum2007empirical",
+            "morris2019",
         ],
         "minimum_keys": 3,
     },
     {
         "category": "public-data-bridge",
         "purpose": "Show that empirical-source claims are source-backed but bounded.",
-        "signals": ["public administrative data", "source moments", "validation gaps", "bounded"],
+        "signals": ["public records", "administrative data", "reporting system", "offer counts"],
         "required_keys": [
             "ldaData",
             "fecData",
@@ -117,8 +113,13 @@ CATEGORIES = [
             "seattleVouchers",
             "irsEoBmf",
             "usaspending",
+            "samAwards",
+            "mema2023",
+            "proposal2023",
+            "epaResponse2024",
+            "epaRIA2024",
         ],
-        "minimum_keys": 6,
+        "minimum_keys": 13,
     },
 ]
 
@@ -134,7 +135,7 @@ def main() -> int:
     OUTPUT_MD.write_text(markdown(rows), encoding="utf-8")
     print(f"Wrote {OUTPUT_CSV.relative_to(ROOT)}")
     print(f"Wrote {OUTPUT_MD.relative_to(ROOT)}")
-    return 1 if any(row["status"] == "blocked" for row in rows) else 0
+    return 1 if any(row["status"] != "ready" for row in rows) else 0
 
 
 def category_row(

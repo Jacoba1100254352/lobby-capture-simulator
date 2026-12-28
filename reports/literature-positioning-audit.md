@@ -10,14 +10,14 @@ This audit checks whether the manuscript cites and uses the scholarly neighborho
 
 | Category | Status | Purpose | Body signals | Cited required keys | Missing cited keys |
 | --- | --- | --- | --- | --- | --- |
-| lobbying-and-access | ready | Locate the mechanism model in lobbying, access, and expertise research. | lobby; access; expertise; influence economy | baumgartner2009lobbying; hallDeardorff2006; deFigueiredoRichter2014; bertrand2014whom | none |
-| capture-and-governance | ready | Connect capture mechanisms to regulatory-governance theory. | regulatory capture; governance; institutional vulnerability | stigler1971economicRegulation; dalbo2006capture; carpenterMoss2014; black2008polycentric; leviFaur2011regulation | none |
-| venue-substitution | ready | Show why cross-venue movement is theoretically motivated. | venue; substitution; adjacent venues; stage-and-channel | baumgartnerJones1993; pralle2003venue; carpenterMoss2014 | none |
-| money-in-politics | ready | Anchor campaign finance, outside spending, dark money, and access channels. | campaign finance; dark money; outside spending; public financing | grossmanHelpman1994; ansolabehere2003littleMoney; gordonHafer2005; kallaBroockman2016; brennanDarkMoney2025 | none |
-| rulemaking-and-comments | ready | Anchor rulemaking, participation, comments, and procedural controls. | rulemaking; comment; technical; procedural | mccubbins1987administrative; golden1998rulemaking; west2004formal; yackeeYackee2006; balla1998administrative; naughton2009commenter; acusMassComments2021; nyagFakeComments2021 | none |
-| revolving-door-and-intermediaries | ready | Position post-government access and intermediary routing as substitution channels. | revolving-door; intermediaries; messengers; association | lapiraThomas2017; oecdLobbying2021; carpenterMoss2014 | none |
-| abm-and-validation | ready | Justify mechanism simulation, ODD-style documentation, and validation boundaries. | agent-based; mechanism model; odd; validation | epstein1999generative; windrum2007empirical; grimm2010odd | none |
-| public-data-bridge | ready | Show that empirical-source claims are source-backed but bounded. | public administrative data; source moments; validation gaps; bounded | ldaData; fecData; federalRegisterApi; regulationsGovApi; nycCfbData; seattleVouchers; irsEoBmf; usaspending | none |
+| lobbying-and-access | ready | Locate the mechanism model in lobbying, access, and expertise research. | lobby; access; expertise | hallDeardorff2006; bertrand2014whom; kallaBroockman2016; deFigueiredoRichter2014 | none |
+| capture-and-governance | ready | Connect capture mechanisms to regulatory-governance theory. | regulatory capture | dalbo2006capture; carpenterMoss2014; hallDeardorff2006; yackeeYackee2006 | none |
+| venue-substitution | ready | Show why cross-venue movement is theoretically motivated. | venue; substitution | baumgartnerJones2009; pralle2003venue; pakull2020 | none |
+| money-in-politics | ready | Anchor campaign finance, outside spending, dark money, and access channels. | campaign finance; dark money; public financing | fremeth2018; furnas2025; kim2026; fecData | none |
+| rulemaking-and-comments | ready | Anchor rulemaking, participation, comments, and procedural controls. | rulemaking; comment; technical | naughton2009commenter; yackeeYackee2006; dodd2019; science; love2026; fan2026 | none |
+| revolving-door-and-intermediaries | ready | Position post-government access and intermediary routing as substitution channels. | revolving-door; intermediaries; association | blanes2012; shadow2023; shadow2026 | none |
+| abm-and-validation | ready | Justify mechanism simulation, ODD-style documentation, and validation boundaries. | agent-based; odd | grimm2010odd; windrum2007empirical; morris2019 | none |
+| public-data-bridge | ready | Show that empirical-source claims are source-backed but bounded. | public records; administrative data; reporting system; offer counts | ldaData; fecData; federalRegisterApi; regulationsGovApi; nycCfbData; seattleVouchers; irsEoBmf; usaspending; samAwards; mema2023; proposal2023; epaResponse2024; epaRIA2024 | none |
 
 ## Use
 

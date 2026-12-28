@@ -29,6 +29,7 @@ inputs = [
     root / "scripts" / "build-wiley-paper.sh",
     *sorted((paper / "sections").glob("*.tex")),
     *sorted((paper / "tables").glob("*.tex")),
+    *sorted((paper / "exhibits").glob("*")),
     *sorted((paper / "figures").glob("*.tex")),
     *sorted((paper / "figures").glob("Figure_*.pdf")),
 ]
@@ -58,8 +59,10 @@ cp "$PAPER_DIR/supplement.tex" "$STAGING_DIR/supplement.tex"
 cp "$PAPER_DIR/supplement.pdf" "$STAGING_DIR/supplement.pdf"
 cp "$PAPER_DIR/references.bib" "$STAGING_DIR/references.bib"
 cp -R "$PAPER_DIR/sections" "$STAGING_DIR/sections"
+cp -R "$PAPER_DIR/exhibits" "$STAGING_DIR/exhibits"
 cp -R "$PAPER_DIR/tables" "$STAGING_DIR/tables"
 mkdir -p "$STAGING_DIR/supporting-information"
+cp "$PAPER_DIR/source-audit-index.md" "$STAGING_DIR/supporting-information/source-audit-index.md"
 cp "$ROOT_DIR/docs/odd-model.md" "$STAGING_DIR/supporting-information/ODD-model.md"
 cp "$ROOT_DIR/docs/scenario-catalog.md" "$STAGING_DIR/supporting-information/scenario-catalog.md"
 cp "$ROOT_DIR/docs/validation.md" "$STAGING_DIR/supporting-information/validation-plan.md"

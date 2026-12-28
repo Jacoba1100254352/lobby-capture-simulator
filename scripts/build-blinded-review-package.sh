@@ -131,6 +131,7 @@ for token in ("Jacob Anderson", "jacobdanderson", "Jacoba1100254352", "github.co
 target.write_text(redacted, encoding="utf-8")
 PY
 
+cp -R "$PAPER_DIR/exhibits" "$STAGING_DIR/exhibits"
 cp -R "$PAPER_DIR/tables" "$STAGING_DIR/tables"
 mkdir -p "$STAGING_DIR/figures"
 cp "$PAPER_DIR"/figures/Figure_*.pdf "$STAGING_DIR/figures/"
@@ -138,6 +139,7 @@ cp "$PAPER_DIR"/figures/Figure_*.svg "$STAGING_DIR/figures/"
 cp "$PAPER_DIR"/figures/*.tex "$STAGING_DIR/figures/"
 
 mkdir -p "$STAGING_DIR/supporting-information"
+cp "$PAPER_DIR/source-audit-index.md" "$STAGING_DIR/supporting-information/source-audit-index.md"
 cp "$ROOT_DIR/docs/odd-model.md" "$STAGING_DIR/supporting-information/ODD-model.md"
 cp "$ROOT_DIR/docs/scenario-catalog.md" "$STAGING_DIR/supporting-information/scenario-catalog.md"
 cp "$ROOT_DIR/docs/validation.md" "$STAGING_DIR/supporting-information/validation-plan.md"

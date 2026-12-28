@@ -96,6 +96,12 @@ text = text.replace(
     "}}%",
     "\\historydates{}%",
 )
+# The spare header is for empty DOI and submission dates. The actual journal
+# name and Wiley logo are on the title block itself. This paper has one address.
+text = text.replace(
+    r"\def\oddhead@titlepage@info{\head@titlepage@def{\hfill}{\@doi}}",
+    r"\def\oddhead@titlepage@info{}",
+).replace(r"\setcounter{lastauthor}{4}", r"\setcounter{lastauthor}{1}")
 if "allergy.eps" in text:
     raise SystemExit("patched Wiley class still references allergy.eps")
 if "Received:" in text and "\\historydates{}%" not in text:
