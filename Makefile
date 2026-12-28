@@ -46,6 +46,7 @@ test: script-checks compile
 	done
 	python3 scripts/test-substitution-estimation-diagnostics.py
 	python3 scripts/test-comment-source-products.py
+	python3 scripts/comment_review.py
 	python3 scripts/test-substitution-source-expansion.py
 	python3 scripts/test-procurement-linkage-pilot.py
 	python3 scripts/test-procurement-bulk-frame.py
