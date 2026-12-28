@@ -33,8 +33,11 @@ def count(path):
     # Equivalent to LC_ALL=C wc -w. Retain numerals, running heads, page
     # numbers, formula fragments, labels, captions, tables and references.
     values = [len(s.split()) for s in (text, linear)]
+    # Poppler's table padding can vary by platform. Hash the ordered tokens
+    # counted above. The review packet records the exact layout bytes separately.
+    tokens = b" ".join(text.split())
     return dict(file=path.name, pages=text.count(b"\f"), layout=values[0], linear=values[1],
-                inclusive=max(values), layoutTextSHA256=hashlib.sha256(text).hexdigest())
+                inclusive=max(values), layoutTokensSHA256=hashlib.sha256(tokens).hexdigest())
 
 
 def rendered(complete=True):
