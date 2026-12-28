@@ -193,6 +193,58 @@ and the companion notebook include the comparison. Consistency checks are not
 independent source adjudication. Procurement and substitution retain their
 separate remaining requirements.
 
+### Test fixed before reading either final workbook, 28 December 2026 UTC
+
+The [EPA memorandum of March 3, 2024](https://downloads.regulations.gov/EPA-HQ-OAR-2022-0985-3877/content.pdf)
+distinguishes the vehicle model from a second workbook that aggregates selected
+results. The public Mirrulations listing for this docket contains document
+metadata and comment attachments. It did not supply the agency spreadsheets.
+The [source ledger](../data/calibration/first-wave/comment-pto-model-review.json)
+records the following identity checks for document EPA-HQ-OAR-2022-0985-3877.
+Both files have a recorded modification time of 23 April 2024 at 01:38:37 UTC.
+
+| Order | Attachment ID | Bytes | First question |
+| --- | --- | ---: | --- |
+| 1 | `090000648649907d` | 7,469,339 | Which input drives the concrete mixer's diesel consumption? |
+| 2 | `090000648649907c` | 313,581 | Which of those model outputs, if any, enter an aggregate? |
+
+Preserve the source, timestamp, response metadata, size and SHA-256 of each
+file separately. Identify a substitute copy by provenance and matching content.
+Size alone cannot establish version. Inspect workbook XML, names, calculation
+mode, cached values, shared formulas and links without running macros or
+refreshing external connections.
+
+1. Begin at the proposal coordinates `A2b_Aux Sizing!M12:O12` and
+   `A2_Aux Load!B25,I25:K25`. Require unique matches to mixer
+   `19C_Mix_Cl8_MP` and PTO ID 5. Check the pumper, ID 6, separately.
+   If a key or address moved, document the crosswalk by vehicle, auxiliary
+   type, units and formula before consulting the new value. Searching for
+   0.42 alone cannot identify the input.
+2. Record the literal or formula, lookup result and active branch. Follow
+   driving and auxiliary gallons per year into `A3a_Cost!J25:K25`, then
+   annual diesel cost at `R25` and its price reference. Resolve each child
+   relative to the shared formula's anchor. Preserve both denominators.
+   With 100 units of driving fuel, a 0.42 multiplier gives 42 units of
+   auxiliary fuel and a 42/142 share. A 0.42 share of the combined amount
+   would instead require 100 × 42/58 units. These are diagnostic identities.
+3. Trace dependencies through vehicle cost, payback, adoption and any
+   summary passed into the calculator. Record model year, technology,
+   regulatory group and weights. Check whether the transfer is a formula
+   link, a copied value or absent. Report a missing link separately from
+   a zero effect.
+4. In a verified, reproducible calculation, first reproduce the unchanged
+   final values. Then vary only the identified mixer input between 0.25
+   and 0.42 on the final specification. Compare unrounded annual gallons
+   and diesel cost first. For each supported downstream quantity, retain
+   the two values, units and difference, including zeros and reversals.
+   If a needed dependency or recalculation is unavailable, stop the claim
+   at the last verified cell. A difference across vintages conflates other
+   model changes.
+
+This test concerns implementation. The published assignment and the stated
+reliance remain separate findings even if a workbook lookup fails. A
+calculation change alone cannot identify the causal contribution of MEMA.
+
 ## Publisher-original inventory and warranty follow-up, September 13
 
 **Assessment: share with caveats for documentary measurement, not rates or causal
