@@ -218,8 +218,8 @@ cp "$PAPER_DIR"/figures/Figure_*.svg "$STAGING_DIR/figures/"
 cp "$PAPER_DIR"/figures/*.tex "$STAGING_DIR/figures/"
 
 cp "$BUILD_DIR/USG.cls" "$STAGING_DIR/USG.cls"
-find "$TEMPLATE_DIR" -maxdepth 1 -type f \( -iname '*.sty' -o -iname '*.bst' \) -exec cp {} "$STAGING_DIR/" \;
-cp "$BUILD_DIR/wileyNJD-Chicago.bst" "$STAGING_DIR/wileyNJD-Chicago.bst"
+find "$TEMPLATE_DIR" -maxdepth 1 -type f -iname '*.sty' -exec cp {} "$STAGING_DIR/" \;
+cp "$BUILD_DIR/plainnat.bst" "$STAGING_DIR/plainnat.bst"
 if [ -f "$STAGING_DIR/LETTERSP.STY" ]; then
   mv "$STAGING_DIR/LETTERSP.STY" "$STAGING_DIR/lettersp.sty.tmp"
   mv "$STAGING_DIR/lettersp.sty.tmp" "$STAGING_DIR/lettersp.sty"

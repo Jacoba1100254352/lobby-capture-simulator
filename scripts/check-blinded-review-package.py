@@ -48,7 +48,7 @@ EXPECTED_MEMBERS = {
     "references.bib",
     "USG.cls",
     "lettersp.sty",
-    "wileyNJD-Chicago.bst",
+    "plainnat.bst",
     "BLINDED_REVIEW_README.txt",
     "sections/reggov-body.tex",
     "sections/submission-declarations.tex",

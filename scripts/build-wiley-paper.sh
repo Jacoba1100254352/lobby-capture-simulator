@@ -67,7 +67,7 @@ text = source.read_text(encoding="utf-8")
 text = re.sub(
     r"\n\s*\\node\[anchor=north east,inner sep=0mm\]\s*\n\s*"
     r"\(LOG1\) at \(\[yshift=-11\.75mm\]current page header area\.north east\)"
-    r"\{\\includegraphics\[width=56mm\]\{allergy\.eps\}\};",
+    r"\{\s*%?\\includegraphics\[width=56mm\]\{allergy\.eps\}\s*\};",
     "\n",
     text,
 )
@@ -109,11 +109,11 @@ if "Received:" in text and "\\historydates{}%" not in text:
 target.write_text(text, encoding="utf-8")
 PY
 
-# The current Wiley archive ships a primary Chicago .bst that errors on
-# TeX Live 2026; its bundled "-lastoo" fallback is BibTeX-clean. The class
-# hard-codes the primary filename, so expose the fallback under that name
-# in a generated build directory that appears first in BSTINPUTS.
-cp "$WILEY_DIR/wileyNJD-Chicago-lastoo.bst" "$WILEY_BUILD_DIR/wileyNJD-Chicago.bst"
+# Both layouts use the same author-year style from TeX Live. The November
+# bundle no longer supplies the old Chicago fallback. The class requests
+# lowercase lettersp, even though the archive spells it in uppercase.
+cp "$("$KPSEWHICH" plainnat.bst)" "$WILEY_BUILD_DIR/plainnat.bst"
+cp "$WILEY_DIR/LETTERSP.STY" "$WILEY_BUILD_DIR/lettersp.sty"
 
 for eps in "$WILEY_DIR"/images/*.eps; do
   base=$(basename "$eps")

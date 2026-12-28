@@ -59,7 +59,7 @@ required_file "supplement.pdf"
 required_file "references.bib"
 required_file "USG.cls"
 required_file "lettersp.sty"
-required_file "wileyNJD-Chicago.bst"
+required_file "plainnat.bst"
 
 for optional_diagnostic in \
   substitution-historical-source-access.csv \

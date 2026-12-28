@@ -548,7 +548,7 @@ def latex_submission_ready(
         "references.bib",
         "USG.cls",
         "lettersp.sty",
-        "wileyNJD-Chicago.bst",
+        "plainnat.bst",
         "supporting-information/submission-package-manifest.json",
         "supporting-information/submission-package-manifest.md",
     }
@@ -586,7 +586,7 @@ def latex_submission_evidence(
         "references.bib",
         "USG.cls",
         "lettersp.sty",
-        "wileyNJD-Chicago.bst",
+        "plainnat.bst",
         "supporting-information/submission-package-manifest.json",
         "supporting-information/submission-package-manifest.md",
     ]

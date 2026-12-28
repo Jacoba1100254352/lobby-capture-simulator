@@ -53,6 +53,7 @@ test: script-checks compile
 	python3 scripts/test-sam-reconciliation.py
 	python3 scripts/test-epa-reconciliation.py
 	python3 scripts/test-benchmark-units.py
+	python3 scripts/test-wiley-template.py
 	python3 scripts/test-undefined-outcomes.py
 	python3 scripts/verify-procurement-bridge.py --check
 	python3 scripts/claim_evidence.py --check

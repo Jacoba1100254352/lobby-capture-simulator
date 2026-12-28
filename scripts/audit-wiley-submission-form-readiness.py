@@ -46,7 +46,7 @@ EXPECTED_ROOT_MEMBERS = {
 EXPECTED_SUPPORT_MEMBERS = {
     "USG.cls",
     "lettersp.sty",
-    "wileyNJD-Chicago.bst",
+    "plainnat.bst",
     "supporting-information/submission-package-manifest.json",
     "supporting-information/submission-package-manifest.md",
     "supporting-information/CITATION.cff",

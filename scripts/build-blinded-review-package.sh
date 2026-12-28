@@ -37,11 +37,11 @@ resolve_binary() {
 PDFLATEX="$(resolve_binary pdflatex)"
 BIBTEX="$(resolve_binary bibtex)"
 
-if [ ! -f "$BUILD_DIR/USG.cls" ] || [ ! -f "$BUILD_DIR/wileyNJD-Chicago.bst" ]; then
+if [ ! -f "$BUILD_DIR/USG.cls" ] || [ ! -f "$BUILD_DIR/plainnat.bst" ]; then
   "$ROOT_DIR/scripts/build-wiley-paper.sh"
 fi
 
-if [ ! -f "$BUILD_DIR/USG.cls" ] || [ ! -f "$BUILD_DIR/wileyNJD-Chicago.bst" ]; then
+if [ ! -f "$BUILD_DIR/USG.cls" ] || [ ! -f "$BUILD_DIR/plainnat.bst" ]; then
   printf 'Missing generated Wiley class or bibliography style after build.\n' >&2
   exit 2
 fi
@@ -146,8 +146,8 @@ cp "$ROOT_DIR/docs/validation.md" "$STAGING_DIR/supporting-information/validatio
 cp "$ROOT_DIR/docs/source-data-roadmap.md" "$STAGING_DIR/supporting-information/source-data-roadmap.md"
 
 cp "$BUILD_DIR/USG.cls" "$STAGING_DIR/USG.cls"
-find "$TEMPLATE_DIR" -maxdepth 1 -type f \( -iname '*.sty' -o -iname '*.bst' \) -exec cp {} "$STAGING_DIR/" \;
-cp "$BUILD_DIR/wileyNJD-Chicago.bst" "$STAGING_DIR/wileyNJD-Chicago.bst"
+find "$TEMPLATE_DIR" -maxdepth 1 -type f -iname '*.sty' -exec cp {} "$STAGING_DIR/" \;
+cp "$BUILD_DIR/plainnat.bst" "$STAGING_DIR/plainnat.bst"
 if [ -f "$STAGING_DIR/LETTERSP.STY" ]; then
   mv "$STAGING_DIR/LETTERSP.STY" "$STAGING_DIR/lettersp.sty.tmp"
   mv "$STAGING_DIR/lettersp.sty.tmp" "$STAGING_DIR/lettersp.sty"
