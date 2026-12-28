@@ -7,6 +7,7 @@ import lobbycapture.util.CsvRows;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -106,16 +107,18 @@ public final class CalibrationDataLoader
 				              row.getOrDefault("subAgency", ""),
 				              row.get("issueDomain"),
 				              parse(row, "amount"),
-				              parse(row, "numberOfOffers"),
-				              flag(row.get("priceOnlyAward")),
+				              offers(row),
+				              priceOnly(row),
 				              flag(row.get("exPostModification")) || modificationSequence(row.get("modificationNumber")) > 0,
 				              row.getOrDefault("actionDate", ""),
 				              row.getOrDefault("competitionType", ""),
-				              flag(row.get("protestFiled")),
-				              procurementExclusionFlag(row),
-				              flag(row.get("firewallCovered")),
+				              observed(row, "protestFiled", "protestEvidenceSource"),
+				              vendorExclusion(row),
+				              observed(row, "firewallCovered", "firewallEvidenceSource"),
 				              present(row.get("uei")),
-				              present(row.get("piid"))
+				              present(row.get("piid")),
+				              new ProcurementAwardRecord.Legacy(flag(row.get("priceOnlyAward")), flag(row.get("protestFiled")),
+						              procurementExclusionFlag(row), flag(row.get("firewallCovered")))
 		              ))
 		              .toList();
 	}
@@ -157,6 +160,41 @@ public final class CalibrationDataLoader
 		return Double.parseDouble(value);
 	}
 	
+	private static double offers(Map<String, String> row) {
+		if (!present(row.get("numberOfOffers"))) return Double.NaN;
+		double n = parse(row, "numberOfOffers");
+		if (!Double.isFinite(n) || n < 0 || Math.floor(n) != n) {
+			throw new IllegalArgumentException("Invalid offer count");
+		}
+		return n == 0 && !"reported".equals(row.get("offersEvidenceStatus")) ? Double.NaN : n;
+	}
+
+	private static Boolean observed(Map<String, String> row, String field, String source) {
+		if (!present(row.get(source)) || !present(row.get(field))) return null;
+		return switch (row.get(field).trim().toLowerCase(java.util.Locale.ROOT)) {
+			case "1", "true", "yes", "y" -> true;
+			case "0", "false", "no", "n" -> false;
+			default -> throw new IllegalArgumentException("Invalid documented " + field);
+		};
+	}
+
+	private static Boolean priceOnly(Map<String, String> row) {
+		return switch (row.getOrDefault("selectionBasis", "").strip().toUpperCase(java.util.Locale.ROOT)) {
+			case "PRICE ONLY", "PRICE_ONLY" -> true;
+			case "TRADEOFF", "TO" -> false;
+			default -> null;
+		};
+	}
+
+	private static Boolean vendorExclusion(Map<String, String> row) {
+		if (!"dated_vendor_coverage".equals(row.get("exclusionEvidenceStatus"))) return null;
+		if (!present(row.get("uei")) || !"signed_action".equals(row.get("dateBasis"))) return null;
+		LocalDate signed = LocalDate.parse(row.getOrDefault("actionDate", "").split("[ T]")[0]);
+		if (signed.isBefore(LocalDate.parse(row.getOrDefault("exclusionCoverageFrom", ""))) ||
+				signed.isAfter(LocalDate.parse(row.getOrDefault("exclusionCoverageThrough", "")))) return null;
+		return observed(row, "exclusionFlag", "exclusionEvidenceSource");
+	}
+
 	private static boolean procurementExclusionFlag(Map<String, String> row) {
 		// Unmarked fixtures retain their historical competition-proxy semantics.
 		// Neither that replay nor a false placeholder establishes vendor status.
@@ -168,6 +206,7 @@ public final class CalibrationDataLoader
 				}
 				return false;
 			}
+			if (status.equals("dated_vendor_coverage")) return flag(row.get("exclusionFlag"));
 			if (!status.equals("legacy_competition_proxy")) {
 				throw new IllegalArgumentException("Unsupported procurement exclusion evidence status");
 			}

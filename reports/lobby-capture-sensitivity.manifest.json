@@ -1,6 +1,7 @@
 {
   "report": "lobby-capture-sensitivity",
   "contractVersion": 2,
+  "procurementCalibration": "ZERO (diagnostic alternatives in paired experiment)",
   "captureEstimand": "pooled captured / eligible non-reform contests",
   "captureFrequency": "pooled captured / all generated contests",
   "enactmentEstimand": "pooled enacted / reform contests",

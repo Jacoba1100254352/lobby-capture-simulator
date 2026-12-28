@@ -99,8 +99,9 @@ These are direct moments from normalized calibration tables. They are source dia
 | snapshot | usaspending | `procurementAgencyHerfindahl` | 0.4056 | observed | awarding-agency amount Herfindahl over national-volume no-agency-filtered USAspending transaction/action rows |
 | snapshot | usaspending | `procurementSubAgencyTop3Share` | 0.5753 | observed | top three sub-agencies share of national-volume no-agency-filtered USAspending transaction/action rows amount |
 | snapshot | usaspending | `procurementAwardCount` | 1500.0000 | observed | sum of normalized award or transaction counts in national-volume no-agency-filtered USAspending transaction/action rows |
-| snapshot | usaspending | `procurementSingleBidShare` | 0.2350 | observed_proxy | share among normalized USAspending award rows with competition fields that have one known offer |
-| snapshot | usaspending | `procurementAmountWeightedSingleBidShare` | 0.2110 | observed_proxy | award-amount share among normalized USAspending award rows with competition fields with one known offer |
+| snapshot | usaspending | `procurementKnownOfferRows` | 137.0000 | diagnostic | award rows with a reported offer count |
+| snapshot | usaspending | `procurementSingleBidShare` | 0.3431 | observed_proxy | one offer among 137 records with reported offers, of 200 awards |
+| snapshot | usaspending | `procurementAmountWeightedSingleBidShare` | 0.2830 | observed_proxy | share of positive award dollars with reported offer counts going to single bids |
 | snapshot | usaspending | `procurementInitialAwardShare` | 0.5779 | observed_proxy | share of stratified USAspending transaction/action rows that appear to be initial awards |
 | snapshot | usaspending | `procurementExPostModificationShare` | 0.4221 | observed_proxy | share of stratified USAspending transaction/action rows marked as ex-post modifications or nonzero modification sequence |
 | snapshot | usaspending | `procurementActionDistinctAwards` | 23810.0000 | diagnostic | distinct PIID/award identifiers in stratified USAspending transaction/action rows used for award-level modification diagnostics |
@@ -109,11 +110,7 @@ These are direct moments from normalized calibration tables. They are source dia
 | snapshot | usaspending | `procurementModificationActionsPerModifiedAward` | 1.4472 | diagnostic | mean modified action rows per modified PIID/award identifier in stratified USAspending transaction/action rows |
 | snapshot | usaspending | `procurementAmountWeightedModificationShare` | 0.6344 | observed_proxy | award-amount share of stratified USAspending transaction/action rows marked as ex-post modifications |
 | snapshot | usaspending | `procurementActionModificationRows` | 11861.0000 | diagnostic | primary transaction/action rows from stratified USAspending transaction/action rows marked as ex-post modifications |
-| snapshot | usaspending | `procurementPriceOnlyAwardShare` | 0.2400 | observed_proxy | share among normalized USAspending award rows with competition fields marked as price-only or one-offer awards |
-| snapshot | usaspending | `procurementLimitedCompetitionShare` | 0.4600 | observed_proxy | share among normalized USAspending award rows with competition fields with limited competition, exclusions, or one known offer |
-| snapshot | usaspending | `procurementProtestShare` | 0.0000 | observed_proxy | share of normalized award rows marked with a protest flag |
-| snapshot | usaspending | `procurementExclusionShare` | 0.2500 | observed_proxy | legacy exclusion/after-exclusion competition flag among normalized USAspending award rows with competition fields; not a verified historical SAM vendor-exclusion rate |
-| snapshot | usaspending | `procurementFirewallCoverageShare` | 0.0000 | observed_proxy | share of normalized award rows covered by a procurement-firewall flag |
+| snapshot | usaspending | `procurementLimitedCompetitionShare` | 0.2700 | observed_proxy | limited procedure among known procedures, separate from offer counts |
 | snapshot | usaspending | `procurementKnownUeiShare` | 1.0000 | diagnostic | share of normalized award rows carrying a recipient UEI |
 | snapshot | usaspending | `procurementKnownPiidShare` | 1.0000 | diagnostic | share of normalized award rows carrying a procurement instrument identifier |
 | snapshot | usaspending-bulk | `procurementActionRows` | 6449101.0000 | observed | USAspending public bulk transaction download summary; normalized CSV/ZIP payloads are archived outside git |
@@ -138,8 +135,9 @@ These are direct moments from normalized calibration tables. They are source dia
 | snapshot | usaspending-bulk | `procurementAgencyTop1Share` | 0.6264 | observed | largest agency amount share in USAspending bulk transaction summary |
 | snapshot | usaspending-bulk | `procurementAgencyTop1CountShare` | 0.6854 | diagnostic | largest agency row-count share in USAspending bulk transaction summary |
 | snapshot | usaspending-bulk | `procurementAgencyHerfindahl` | 0.4133 | observed | agency amount Herfindahl in USAspending bulk transaction summary |
-| snapshot | usaspending-bulk | `procurementSingleBidShare` | 0.1098 | observed_proxy | single known-offer share in USAspending bulk transaction summary |
-| snapshot | usaspending-bulk | `procurementAmountWeightedSingleBidShare` | 0.1098 | observed_proxy | single known-offer amount share is unavailable in the compact summary and uses row share |
+| snapshot | usaspending-bulk | `procurementSingleBidFrequency` | 0.1098 | diagnostic | rows with one known offer per transaction including missing records in the denominator |
+| snapshot | usaspending-bulk | `procurementSingleBidShare` |  | unavailable | one offer among transaction rows with a reported offer count |
+| snapshot | usaspending-bulk | `procurementAmountWeightedSingleBidShare` |  | unavailable | no independent field and denominator in the compact archive |
 | snapshot | usaspending-bulk | `procurementInitialAwardShare` | 0.8298 | observed_proxy | initial-action share in USAspending bulk transaction summary |
 | snapshot | usaspending-bulk | `procurementExPostModificationShare` | 0.1702 | observed_proxy | modified-action share in USAspending bulk transaction summary |
 | snapshot | usaspending-bulk | `procurementActionDistinctAwards` | 5740062.0000 | diagnostic | distinct PIID/award identifiers in USAspending bulk transaction summary |
@@ -148,13 +146,21 @@ These are direct moments from normalized calibration tables. They are source dia
 | snapshot | usaspending-bulk | `procurementModificationActionsPerModifiedAward` | 1.7920 | diagnostic | modified rows per modified PIID/award identifier in USAspending bulk transaction summary |
 | snapshot | usaspending-bulk | `procurementAmountWeightedModificationShare` | 0.5955 | observed_proxy | amount-weighted modification share in USAspending bulk transaction summary |
 | snapshot | usaspending-bulk | `procurementActionModificationRows` | 1097429.0000 | diagnostic | modified action rows in USAspending bulk transaction summary |
-| snapshot | usaspending-bulk | `procurementPriceOnlyAwardShare` | 0.1436 | observed_proxy | price-only or one-offer share in USAspending bulk transaction summary |
-| snapshot | usaspending-bulk | `procurementLimitedCompetitionShare` | 0.1436 | observed_proxy | limited-competition proxy in compact USAspending bulk transaction summary |
-| snapshot | usaspending-bulk | `procurementProtestShare` | 0.0000 | diagnostic | legacy bulk protest flag defaults false without protest-source evidence; not an observed no-protest rate |
-| snapshot | usaspending-bulk | `procurementExclusionShare` | 0.1031 | observed_proxy | competition text containing exclusion in the archived bulk collector; not historical SAM vendor exclusion/debarment status |
-| snapshot | usaspending-bulk | `procurementFirewallCoverageShare` | 0.0000 | diagnostic | legacy bulk firewall flag defaults false without an observed overlay; not evidence of absent safeguards |
+| snapshot | usaspending-bulk | `procurementPriceOnlyAwardShare` |  | unavailable | no independent field and denominator in the compact archive |
+| snapshot | usaspending-bulk | `procurementLimitedCompetitionShare` |  | unavailable | no independent field and denominator in the compact archive |
+| snapshot | usaspending-bulk | `procurementProtestShare` |  | unavailable | no independent field and denominator in the compact archive |
+| snapshot | usaspending-bulk | `procurementExclusionShare` |  | unavailable | no independent field and denominator in the compact archive |
+| snapshot | usaspending-bulk | `procurementFirewallCoverageShare` |  | unavailable | no independent field and denominator in the compact archive |
 | snapshot | usaspending-bulk | `procurementKnownUeiShare` | 1.0000 | diagnostic | UEI coverage in USAspending bulk transaction summary |
 | snapshot | usaspending-bulk | `procurementKnownPiidShare` | 1.0000 | diagnostic | PIID coverage in USAspending bulk transaction summary |
+| snapshot | usaspending | `procurementPriceOnlyAwardShare` |  | unavailable | selection based solely on price among 0 of 200 award records with evidence |
+| snapshot | usaspending | `procurementPriceOnlyAwardEvidenceUnavailableRows` | 200.0000 | diagnostic | records without evidence of selection based solely on price |
+| snapshot | usaspending | `procurementProtestShare` |  | unavailable | protest filing among 0 of 200 award records with evidence |
+| snapshot | usaspending | `procurementProtestEvidenceUnavailableRows` | 200.0000 | diagnostic | records without evidence of protest filing |
+| snapshot | usaspending | `procurementExclusionShare` |  | unavailable | vendor status with dated coverage among 0 of 200 award records with evidence |
+| snapshot | usaspending | `procurementExclusionEvidenceUnavailableRows` | 200.0000 | diagnostic | records without evidence of vendor status with dated coverage |
+| snapshot | usaspending | `procurementFirewallCoverageShare` |  | unavailable | documented safeguard coverage among 0 of 200 award records with evidence |
+| snapshot | usaspending | `procurementFirewallCoverageEvidenceUnavailableRows` | 200.0000 | diagnostic | records without evidence of documented safeguard coverage |
 | snapshot | revolving-door | `revolvingDoorRows` | 803.0000 | observed | normalized revolving-door rows |
 | snapshot | revolving-door | `revolvingDoorFixtureShare` | 0.0000 | diagnostic | share of rows marked as tracked fixture rather than live/exported source |
 | snapshot | revolving-door | `revolvingDoorFormerOfficialShare` | 1.0000 | observed_proxy | share of rows with former official role |
@@ -267,8 +273,9 @@ These are direct moments from normalized calibration tables. They are source dia
 | fixture | usaspending | `procurementAgencyHerfindahl` | 1.0000 | observed | awarding-agency amount Herfindahl over normalized USAspending award rows |
 | fixture | usaspending | `procurementSubAgencyTop3Share` | 0.8143 | observed | top three sub-agencies share of normalized USAspending award rows amount |
 | fixture | usaspending | `procurementAwardCount` | 48.0000 | observed | sum of normalized award or transaction counts in normalized USAspending award rows |
-| fixture | usaspending | `procurementSingleBidShare` | 0.4000 | observed_proxy | share among normalized USAspending award rows with competition fields that have one known offer |
-| fixture | usaspending | `procurementAmountWeightedSingleBidShare` | 0.3429 | observed_proxy | award-amount share among normalized USAspending award rows with competition fields with one known offer |
+| fixture | usaspending | `procurementKnownOfferRows` | 5.0000 | diagnostic | award rows with a reported offer count |
+| fixture | usaspending | `procurementSingleBidShare` | 0.4000 | observed_proxy | one offer among 5 records with reported offers, of 5 awards |
+| fixture | usaspending | `procurementAmountWeightedSingleBidShare` | 0.3429 | observed_proxy | share of positive award dollars with reported offer counts going to single bids |
 | fixture | usaspending | `procurementInitialAwardShare` | 0.6000 | observed_proxy | share of stratified USAspending transaction/action rows that appear to be initial awards |
 | fixture | usaspending | `procurementExPostModificationShare` | 0.4000 | observed_proxy | share of stratified USAspending transaction/action rows marked as ex-post modifications or nonzero modification sequence |
 | fixture | usaspending | `procurementActionDistinctAwards` | 3.0000 | diagnostic | distinct PIID/award identifiers in stratified USAspending transaction/action rows used for award-level modification diagnostics |
@@ -277,13 +284,17 @@ These are direct moments from normalized calibration tables. They are source dia
 | fixture | usaspending | `procurementModificationActionsPerModifiedAward` | 1.0000 | diagnostic | mean modified action rows per modified PIID/award identifier in stratified USAspending transaction/action rows |
 | fixture | usaspending | `procurementAmountWeightedModificationShare` | 0.1398 | observed_proxy | award-amount share of stratified USAspending transaction/action rows marked as ex-post modifications |
 | fixture | usaspending | `procurementActionModificationRows` | 2.0000 | diagnostic | primary transaction/action rows from stratified USAspending transaction/action rows marked as ex-post modifications |
-| fixture | usaspending | `procurementPriceOnlyAwardShare` | 0.4000 | observed_proxy | share among normalized USAspending award rows with competition fields marked as price-only or one-offer awards |
-| fixture | usaspending | `procurementLimitedCompetitionShare` | 0.4000 | observed_proxy | share among normalized USAspending award rows with competition fields with limited competition, exclusions, or one known offer |
-| fixture | usaspending | `procurementProtestShare` | 0.0000 | observed_proxy | share of normalized award rows marked with a protest flag |
-| fixture | usaspending | `procurementExclusionShare` | 0.0000 | observed_proxy | legacy exclusion/after-exclusion competition flag among normalized USAspending award rows with competition fields; not a verified historical SAM vendor-exclusion rate |
-| fixture | usaspending | `procurementFirewallCoverageShare` | 0.6000 | observed_proxy | share of normalized award rows covered by a procurement-firewall flag |
+| fixture | usaspending | `procurementLimitedCompetitionShare` | 0.2000 | observed_proxy | limited procedure among known procedures, separate from offer counts |
 | fixture | usaspending | `procurementKnownUeiShare` | 1.0000 | diagnostic | share of normalized award rows carrying a recipient UEI |
 | fixture | usaspending | `procurementKnownPiidShare` | 1.0000 | diagnostic | share of normalized award rows carrying a procurement instrument identifier |
+| fixture | usaspending | `procurementPriceOnlyAwardShare` |  | unavailable | selection based solely on price among 0 of 5 award records with evidence |
+| fixture | usaspending | `procurementPriceOnlyAwardEvidenceUnavailableRows` | 5.0000 | diagnostic | records without evidence of selection based solely on price |
+| fixture | usaspending | `procurementProtestShare` |  | unavailable | protest filing among 0 of 5 award records with evidence |
+| fixture | usaspending | `procurementProtestEvidenceUnavailableRows` | 5.0000 | diagnostic | records without evidence of protest filing |
+| fixture | usaspending | `procurementExclusionShare` |  | unavailable | vendor status with dated coverage among 0 of 5 award records with evidence |
+| fixture | usaspending | `procurementExclusionEvidenceUnavailableRows` | 5.0000 | diagnostic | records without evidence of vendor status with dated coverage |
+| fixture | usaspending | `procurementFirewallCoverageShare` |  | unavailable | documented safeguard coverage among 0 of 5 award records with evidence |
+| fixture | usaspending | `procurementFirewallCoverageEvidenceUnavailableRows` | 5.0000 | diagnostic | records without evidence of documented safeguard coverage |
 | fixture | revolving-door | `revolvingDoorRows` | 14.0000 | observed | normalized revolving-door rows |
 | fixture | revolving-door | `revolvingDoorFixtureShare` | 1.0000 | diagnostic | share of rows marked as tracked fixture rather than live/exported source |
 | fixture | revolving-door | `revolvingDoorFormerOfficialShare` | 0.7857 | observed_proxy | share of rows with former official role |

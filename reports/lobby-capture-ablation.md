@@ -10,25 +10,25 @@
 
 | Removed component | Total distortion increase | Capture increase | Hidden capture increase | Substitution risk | Comment flooding | Donor Gini | Enforcement capacity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| No beneficial-owner disclosure | 0.1435 | 0.5204 | 0.0585 | 0.2539 | 0.2163 | 0.4071 | 0.5310 |
-| No enforcement | 0.1119 | 0.4732 | 0.0344 | 0.2125 | 0.2176 | 0.4039 | 0.0435 |
-| No public advocate or blind review | 0.0590 | 0.2831 | -0.0047 | 0.1524 | 0.2490 | 0.4034 | 0.5173 |
-| No public financing or vouchers | 0.0084 | 0.0447 | -0.0004 | 0.1603 | 0.2193 | 0.4088 | 0.5018 |
-| No anti-astroturf authentication | -0.0014 | 0.0184 | -0.0093 | 0.1498 | 0.2424 | 0.4051 | 0.4978 |
-| No cooling-off rules | -0.0074 | -0.0082 | -0.0068 | 0.1506 | 0.2197 | 0.4024 | 0.4963 |
+| No beneficial-owner disclosure | 0.1441 | 0.5219 | 0.0586 | 0.2539 | 0.2162 | 0.4073 | 0.5310 |
+| No enforcement | 0.1125 | 0.4752 | 0.0344 | 0.2125 | 0.2176 | 0.4038 | 0.0435 |
+| No public advocate or blind review | 0.0596 | 0.2868 | -0.0046 | 0.1523 | 0.2491 | 0.4029 | 0.5172 |
+| No public financing or vouchers | 0.0085 | 0.0444 | -0.0003 | 0.1603 | 0.2193 | 0.4086 | 0.5016 |
+| No anti-astroturf authentication | -0.0013 | 0.0169 | -0.0091 | 0.1500 | 0.2424 | 0.4057 | 0.4979 |
+| No cooling-off rules | -0.0066 | -0.0033 | -0.0068 | 0.1505 | 0.2198 | 0.4021 | 0.4959 |
 
 ## Full Snapshot
 
 | Scenario | Total distortion | Capture among eligible | Hidden capture | Enactment among reforms | Comment authenticity | Template saturation | Admin cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Ablation baseline full bundle | 0.1727 | 0.1395 | 0.0733 | 1.0000 | 0.6709 | 0.3216 | 0.4998 |
-| No enforcement | 0.2847 | 0.6127 | 0.1076 | 0.9989 | 0.6713 | 0.3224 | 0.3788 |
-| No beneficial-owner disclosure | 0.3163 | 0.6599 | 0.1317 | 0.9978 | 0.6719 | 0.3216 | 0.4517 |
-| No public financing or vouchers | 0.1811 | 0.1842 | 0.0729 | 0.9989 | 0.6709 | 0.3216 | 0.4270 |
-| No cooling-off rules | 0.1653 | 0.1313 | 0.0664 | 1.0000 | 0.6722 | 0.3184 | 0.4533 |
-| No anti-astroturf authentication | 0.1714 | 0.1579 | 0.0640 | 1.0000 | 0.6318 | 0.3232 | 0.4643 |
-| No public advocate or blind review | 0.2318 | 0.4225 | 0.0686 | 0.9863 | 0.6731 | 0.3166 | 0.4287 |
+| Ablation baseline full bundle | 0.1714 | 0.1356 | 0.0732 | 1.0000 | 0.6707 | 0.3219 | 0.4994 |
+| No enforcement | 0.2839 | 0.6109 | 0.1076 | 0.9989 | 0.6712 | 0.3227 | 0.3784 |
+| No beneficial-owner disclosure | 0.3155 | 0.6576 | 0.1317 | 0.9977 | 0.6722 | 0.3208 | 0.4512 |
+| No public financing or vouchers | 0.1799 | 0.1800 | 0.0728 | 0.9988 | 0.6710 | 0.3213 | 0.4266 |
+| No cooling-off rules | 0.1648 | 0.1323 | 0.0664 | 1.0000 | 0.6720 | 0.3187 | 0.4526 |
+| No anti-astroturf authentication | 0.1701 | 0.1525 | 0.0640 | 1.0000 | 0.6314 | 0.3240 | 0.4639 |
+| No public advocate or blind review | 0.2311 | 0.4224 | 0.0685 | 0.9863 | 0.6732 | 0.3163 | 0.4282 |
 
 ## Interpretation Guardrail
 
-The largest modeled distortion opening is `No beneficial-owner disclosure`, with total-distortion change `0.1435`. This is a comparative simulation result, not a causal empirical estimate.
+The largest modeled distortion opening is `No beneficial-owner disclosure`, with total-distortion change `0.1441`. This is a comparative simulation result, not a causal empirical estimate.

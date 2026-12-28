@@ -37,6 +37,7 @@ public final class ReportManifestWriter
 		builder.append("{\n");
 		append(builder, "report", baseName, true);
 		append(builder, "contractVersion", "2", false, true);
+		append(builder, "procurementCalibration", "ZERO (diagnostic alternatives in paired experiment)", true);
 		append(builder, "captureEstimand", "pooled captured / eligible non-reform contests", true);
 		append(builder, "captureFrequency", "pooled captured / all generated contests", true);
 		append(builder, "enactmentEstimand", "pooled enacted / reform contests", true);

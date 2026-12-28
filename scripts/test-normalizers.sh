@@ -3,6 +3,7 @@ set -eu
 
 tmpdir="$(mktemp -d)"
 repo_root="$(pwd)"
+export PYTHONPATH="$repo_root/scripts${PYTHONPATH:+:$PYTHONPATH}"
 preserve_report() {
   file="$1"
   if [ -f "$file" ]; then
@@ -685,7 +686,7 @@ try:
 finally:
     os.environ.pop("SAM_CONTRACT_AWARDS_LIVE_CSV", None)
 assert row["status"] == "blocked", row
-assert "hardBlockers=action-date-coverage" in row["evidence"], row
+assert "hardBlockers=signed-fy2024+action-date-coverage" in row["evidence"], row
 assert "rawActionDate=0.0000" in row["evidence"], row
 assert "rawSolicitationDate=1.0000" in row["evidence"], row
 assert "rawAmount=0.0000" in row["evidence"], row

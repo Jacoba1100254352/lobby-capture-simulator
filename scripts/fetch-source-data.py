@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from procurement_evidence import price_only
 import argparse
 import csv
 from decimal import Decimal, InvalidOperation
@@ -1591,16 +1592,8 @@ def normalize_sam_contract_award_records(records: list[dict[str, object]]) -> li
         if award_id == "UNKNOWN" and transaction_number:
             award_id = f"{piid}-{modification_number}-{transaction_number}"
         competition_type = sam_contract_awards_competition_type(record)
-        pricing_type = first_text(
-            record,
-            "coreData.acquisitionData.typeOfContractPricing.name",
-            "awardDetails.acquisitionData.typeOfContractPricing.name",
-            "typeOfContractPricingName",
-            "typeOfContractPricing",
-            "Type Of Contract Pricing",
-            "Type of Contract Pricing",
-            default="",
-        )
+        basis = first_text(record, "coreData.competitionInformation.sourceSelectionProcess.code",
+                           "sourceSelectionProcessCode", "selectionBasis", "Source Selection Process", default="")
         number_of_offers, offers_path = sam_action_field(record, "numberOfOffers")
         action_date, date_path = sam_action_field(record, "actionDate")
         action_dollars, dollars_path = sam_action_field(record, "actionObligationDollars")
@@ -1670,14 +1663,16 @@ def normalize_sam_contract_award_records(records: list[dict[str, object]]) -> li
                 "piid": piid,
                 "modificationNumber": modification_number,
                 "actionDate": action_date,
+                "dateBasis": "signed_action" if action_date else "",
                 "competitionType": competition_type,
                 "numberOfOffers": number_of_offers,
-                "priceOnlyAward": str(price_only_procurement_flag(number_of_offers, pricing_type, competition_type)).lower(),
+                "selectionBasis": basis,
+                "priceOnlyAward": price_only(basis),
+                "offersEvidenceStatus": "reported" if number_of_offers != "" else "",
                 "exPostModification": str(modification_sequence(modification_number) > 0).lower() if modification_number else "",
-                "protestFiled": "false",
-                # Model placeholder, not observed historical exclusion absence.
-                "exclusionFlag": "false",
-                "firewallCovered": str(os.environ.get("SAM_CONTRACT_AWARDS_FIREWALL_COVERED", os.environ.get("USASPENDING_FIREWALL_COVERED", "false")).lower() == "true").lower(),
+                "protestFiled": "",
+                "exclusionFlag": "",
+                "firewallCovered": "",
                 "transactionNumber": transaction_number,
                 "awardingSubtierCode": first_text(record, "contractId.subtier.code", "awardingSubtierCode"),
                 "referencedIdvPiid": first_text(record, "contractId.referencedIDVPiid", "referencedIdvPiid"),
@@ -1883,7 +1878,7 @@ USASPENDING_FIELDS = [
     "exPostModification",
     "protestFiled",
     "exclusionFlag",
-    "firewallCovered",
+    "firewallCovered", "selectionBasis", "offersEvidenceStatus", "dateBasis",
 ]
 
 SAM_CONTRACT_AWARDS_FIELDS = USASPENDING_FIELDS + [
@@ -1913,7 +1908,7 @@ def normalize_usaspending_records(base: str, records: list[dict[str, object]]) -
         modification_number = record_modification_number
         if os.environ.get("USASPENDING_TREAT_LATEST_TRANSACTION_AS_MODIFICATION", "0") == "1" and modification_sequence(latest_transaction_modification_number) > 0:
             modification_number = latest_transaction_modification_number
-        number_of_offers = first_text(contract_data, "number_of_offers_received", default=first_text(record, "Number of Offers", "number_of_offers_received", default="0"))
+        number_of_offers = first_text(contract_data, "number_of_offers_received", default=first_text(record, "Number of Offers", "number_of_offers_received", default=""))
         competition_type = first_text(
             contract_data,
             "extent_competed_description",
@@ -1921,9 +1916,8 @@ def normalize_usaspending_records(base: str, records: list[dict[str, object]]) -
             "solicitation_procedures_description",
             default=first_text(record, "Competition Type", "extent_competed", default="unknown"),
         )
-        pricing_type = first_text(contract_data, "type_of_contract_pricing_description", "type_of_contract_pricing", default="")
+        basis = first_text(contract_data, "source_selection_process", "source_selection_process_code", default="")
         modified = modification_sequence(modification_number) > 0
-        exclusion_flag = "exclusion" in competition_type.lower()
         rows.append(
             {
                 "awardId": award_id,
@@ -1938,13 +1932,18 @@ def normalize_usaspending_records(base: str, records: list[dict[str, object]]) -
                 "piid": piid,
                 "modificationNumber": modification_number,
                 "actionDate": first_text(detail, "date_signed", default=first_text(record, "Action Date", "action_date", default=first_text(transaction, "actionDate", default=""))),
+                "dateBasis": ("award_date_signed" if first_text(detail, "date_signed", default="") else
+                              "award_record" if first_text(record, "Action Date", "action_date", default="") else
+                              "latest_transaction" if first_text(transaction, "actionDate", default="") else ""),
                 "competitionType": competition_type,
                 "numberOfOffers": number_of_offers,
-                "priceOnlyAward": str(price_only_procurement_flag(number_of_offers, pricing_type, competition_type)).lower(),
+                "selectionBasis": basis,
+                "priceOnlyAward": price_only(basis),
+                "offersEvidenceStatus": "reported" if number_of_offers != "" else "",
                 "exPostModification": str(modified).lower(),
-                "protestFiled": "false",
-                "exclusionFlag": str(exclusion_flag).lower(),
-                "firewallCovered": str(os.environ.get("USASPENDING_FIREWALL_COVERED", "false").lower() == "true").lower(),
+                "protestFiled": "",
+                "exclusionFlag": "",
+                "firewallCovered": "",
             }
         )
     return rows
@@ -1955,29 +1954,20 @@ def normalize_usaspending_transaction_records(
         detail: dict[str, object],
         transactions: list[dict[str, object]],
 ) -> list[dict[str, object]]:
-    contract_data = detail.get("latest_transaction_contract_data") if isinstance(detail, dict) else {}
-    contract_data = contract_data if isinstance(contract_data, dict) else {}
     award_id = first_text(award_record, "Award ID", "award_id", "generated_internal_id", default="UNKNOWN")
     piid = first_text(detail, "piid", default=first_text(award_record, "PIID", "piid", default=award_id))
     recipient = first_text(award_record, "Recipient Name", "recipient_name", "recipient", default="Unknown recipient")
     agency = first_text(award_record, "Awarding Agency", "awarding_agency", default="Unknown agency")
     sub_agency = first_text(award_record, "Awarding Sub Agency", "awarding_sub_agency", default=agency)
     award_type = first_text(detail, "type_description", default=first_text(award_record, "Award Type", "award_type", default="contract"))
-    number_of_offers = first_text(contract_data, "number_of_offers_received", default=first_text(award_record, "Number of Offers", "number_of_offers_received", default="0"))
-    competition_type = first_text(
-        contract_data,
-        "extent_competed_description",
-        "extent_competed",
-        "solicitation_procedures_description",
-        default=first_text(award_record, "Competition Type", "extent_competed", default="unknown"),
-    )
-    pricing_type = first_text(contract_data, "type_of_contract_pricing_description", "type_of_contract_pricing", default="")
-    exclusion_flag = "exclusion" in competition_type.lower()
     rows: list[dict[str, object]] = []
     for transaction in transactions:
+        basis = first_text(transaction, "source_selection_process", "selectionBasis", "source_selection_process_code", default="")
+        number_of_offers = first_text(transaction, "Number of Offers", "number_of_offers_received", default="")
+        competition_type = first_text(transaction, "Competition Type", "extent_competed", default="unknown")
         modification_number = first_text(transaction, "Mod", "mod", "Modification Number", "modification_number", default="0")
-        transaction_amount = first_text(transaction, "Transaction Amount", "transaction_amount", "Award Amount", "award_amount", default=first_text(award_record, "Award Amount", "award_amount", default="0"))
-        action_date = first_text(transaction, "Action Date", "action_date", default=first_text(award_record, "Action Date", "action_date", default=""))
+        transaction_amount = first_text(transaction, "Transaction Amount", "transaction_amount", "federal_action_obligation", default="")
+        action_date = first_text(transaction, "Action Date", "action_date", default="")
         rows.append(
             {
                 "awardId": first_text(transaction, "Award ID", "award_id", default=award_id),
@@ -1985,20 +1975,23 @@ def normalize_usaspending_transaction_records(
                 "agency": first_text(transaction, "Awarding Agency", "awarding_agency", default=agency),
                 "subAgency": first_text(transaction, "Awarding Sub Agency", "awarding_sub_agency", default=sub_agency),
                 "awardType": first_text(transaction, "Award Type", "award_type", default=award_type or "contract"),
-                "amount": money_millions(transaction_amount),
+                "amount": money_millions(transaction_amount) if transaction_amount else "",
                 "issueDomain": os.environ.get("USASPENDING_ISSUE_DOMAIN", "procurement"),
                 "awardCount": 1,
                 "uei": first_text(detail, "recipient.recipient_uei", default=first_text(transaction, "Recipient UEI", "recipient_uei", default=first_text(award_record, "Recipient UEI", "recipient_uei", "UEI", default=""))),
                 "piid": first_text(transaction, "PIID", "piid", default=piid),
                 "modificationNumber": modification_number,
                 "actionDate": action_date,
+                "dateBasis": "signed_action" if action_date else "",
                 "competitionType": competition_type,
                 "numberOfOffers": number_of_offers,
-                "priceOnlyAward": str(price_only_procurement_flag(number_of_offers, pricing_type, competition_type)).lower(),
+                "selectionBasis": basis,
+                "priceOnlyAward": price_only(basis),
+                "offersEvidenceStatus": "reported" if number_of_offers != "" else "",
                 "exPostModification": str(modification_sequence(modification_number) > 0).lower(),
-                "protestFiled": "false",
-                "exclusionFlag": str(exclusion_flag).lower(),
-                "firewallCovered": str(os.environ.get("USASPENDING_FIREWALL_COVERED", "false").lower() == "true").lower(),
+                "protestFiled": "",
+                "exclusionFlag": "",
+                "firewallCovered": "",
             }
         )
     return rows
@@ -2018,7 +2011,7 @@ def normalize_usaspending_direct_transaction_records(transactions: list[dict[str
                 "agency": first_text(transaction, "Awarding Agency", "awarding_agency", default="Unknown agency"),
                 "subAgency": first_text(transaction, "Awarding Sub Agency", "awarding_sub_agency", default="Unknown agency"),
                 "awardType": first_text(transaction, "Award Type", "award_type", default="contract"),
-                "amount": money_millions(first_text(transaction, "Transaction Amount", "transaction_amount", "Award Amount", "award_amount", default="0")),
+                "amount": money_millions(amount) if (amount := first_text(transaction, "Transaction Amount", "transaction_amount", "federal_action_obligation", default="")) else "",
                 "issueDomain": os.environ.get("USASPENDING_ISSUE_DOMAIN", "procurement"),
                 "awardCount": 1,
                 "uei": first_text(transaction, "Recipient UEI", "recipient_uei", default=""),
@@ -2026,12 +2019,15 @@ def normalize_usaspending_direct_transaction_records(transactions: list[dict[str
                 "modificationNumber": modification_number,
                 "actionDate": first_text(transaction, "Action Date", "action_date", default=""),
                 "competitionType": "unknown",
-                "numberOfOffers": "0",
-                "priceOnlyAward": "false",
+                "numberOfOffers": "",
+                "priceOnlyAward": "",
+                "dateBasis": "signed_action" if first_text(transaction, "Action Date", "action_date", default="") else "",
+                "selectionBasis": "",
+                "offersEvidenceStatus": "",
                 "exPostModification": str(modification_sequence(modification_number) > 0).lower(),
-                "protestFiled": "false",
-                "exclusionFlag": "false",
-                "firewallCovered": str(os.environ.get("USASPENDING_FIREWALL_COVERED", "false").lower() == "true").lower(),
+                "protestFiled": "",
+                "exclusionFlag": "",
+                "firewallCovered": "",
             }
         )
     return rows
@@ -3615,33 +3611,6 @@ def modification_sequence(value: str) -> int:
     if index == len(text) - 1:
         return 0
     return int(text[index + 1:])
-
-
-def price_only_procurement_flag(number_of_offers: str, pricing_type: str, competition_type: str) -> bool:
-    offers = numeric_value(number_of_offers)
-    single_bid = 0.0 < offers <= 1.0
-    pricing_lower = pricing_type.lower()
-    competition_lower = competition_type.lower()
-    explicit_price_only = any(
-        marker in pricing_lower
-        for marker in (
-            "lowest price",
-            "low price",
-            "price only",
-            "lpta",
-        )
-    )
-    constrained_competition = any(
-        marker in competition_lower
-        for marker in (
-            "sole source",
-            "not competed",
-            "only one source",
-            "single source",
-            "single award",
-        )
-    )
-    return single_bid or explicit_price_only or constrained_competition
 
 
 def bounded_int_env(name: str, default: int, minimum: int, maximum: int) -> str:

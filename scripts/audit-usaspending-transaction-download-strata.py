@@ -82,6 +82,8 @@ NORMALIZED_FIELDS = (
     "actionDate",
     "competitionType",
     "numberOfOffers",
+    "offersEvidenceStatus",
+    "dateBasis",
     "priceOnlyAward",
     "exPostModification",
     "protestFiled",
@@ -439,16 +441,14 @@ def write_normalized_zip_rows(zip_path: Path, writer: csv.DictWriter, summary: "
 def normalized_row(raw: dict[str, str]) -> dict[str, object]:
     modification_number = first(raw, "modification_number")
     competition_type = first(raw, "extent_competed")
-    # Legacy model schema defaults; source-preserving reconciliation must retain
-    # blanks separately. These defaults are not observations of zero or absence.
-    number_of_offers = first(raw, "number_of_offers_received") or "0"
+    number_of_offers = first(raw, "number_of_offers_received")
     amount = money_millions(first(raw, "federal_action_obligation"))
     return {
         "awardId": first(raw, "award_id_piid", "parent_award_id_piid") or "UNKNOWN",
         "recipient": first(raw, "recipient_name") or "Unknown recipient",
         "agency": first(raw, "awarding_agency_name") or "Unknown agency",
         "subAgency": first(raw, "awarding_sub_agency_name") or "Unknown agency",
-        "awardType": first(raw, "award_type") or "contract",
+        "awardType": first(raw, "award_type"),
         "amount": f"{amount:.8f}",
         "issueDomain": "procurement",
         "awardCount": "1",
@@ -458,17 +458,15 @@ def normalized_row(raw: dict[str, str]) -> dict[str, object]:
         "actionDate": first(raw, "action_date"),
         "competitionType": competition_type or "unknown",
         "numberOfOffers": number_of_offers,
-        "priceOnlyAward": str(price_only_procurement_flag(number_of_offers, competition_type)).lower(),
+        "offersEvidenceStatus": "reported" if number_of_offers else "",
+        "dateBasis": "signed_action" if first(raw, "action_date") else "",
+        "priceOnlyAward": "",
         "exPostModification": str(modification_sequence(modification_number) > 0).lower(),
-        "protestFiled": "false",
+        "protestFiled": "",
         # Competition procedure, NOT historical SAM vendor exclusion status.
-        "exclusionFlag": str("exclusion" in competition_type.lower()).lower(),
-        "firewallCovered": "false",
+        "exclusionFlag": "",
+        "firewallCovered": "",
     }
-
-
-def price_only_procurement_flag(number_of_offers: str, competition_type: str) -> bool:
-    return numeric(number_of_offers) == 1 or "only one" in competition_type.lower() or "not competed" in competition_type.lower()
 
 
 def modification_sequence(value: str) -> int:
@@ -724,10 +722,7 @@ class BulkSummary:
         self.action_date_rows = 0
         self.known_competition_rows = 0
         self.single_known_offer_rows = 0
-        self.price_only_rows = 0
-        self.exclusion_rows = 0
-        self.protest_rows = 0
-        self.firewall_rows = 0
+        self.known_offer_rows = 0
         self.awards: set[str] = set()
         self.modified_awards: set[str] = set()
         self.agency_amount: dict[str, float] = {}
@@ -774,17 +769,10 @@ class BulkSummary:
         competition_type = str(row.get("competitionType", "")).strip()
         if competition_type.lower() not in {"", "unknown", "none", "null"}:
             self.known_competition_rows += 1
+        self.known_offer_rows += bool(str(row.get("numberOfOffers", "")).strip())
         offers = numeric(str(row.get("numberOfOffers", "")))
         if 0.0 < offers <= 1.0:
             self.single_known_offer_rows += 1
-        if str(row.get("priceOnlyAward", "")).lower() == "true":
-            self.price_only_rows += 1
-        if str(row.get("exclusionFlag", "")).lower() == "true":
-            self.exclusion_rows += 1
-        if str(row.get("protestFiled", "")).lower() == "true":
-            self.protest_rows += 1
-        if str(row.get("firewallCovered", "")).lower() == "true":
-            self.firewall_rows += 1
         agency = str(row.get("agency") or "Unknown agency")
         recipient = str(row.get("recipient") or "Unknown recipient")
         award_type = str(row.get("awardType") or "contract")
@@ -859,11 +847,13 @@ class BulkSummary:
             "amount": self.absolute_amount_total,
             "modifiedAmount": self.absolute_modified_amount,
             "amountWeightedModificationShare": safe_divide(self.absolute_modified_amount, self.absolute_amount_total),
+            "knownOfferRows": self.known_offer_rows,
             "singleKnownOfferShare": safe_divide(self.single_known_offer_rows, self.rows),
-            "priceOnlyAwardShare": safe_divide(self.price_only_rows, self.rows),
-            "exclusionShare": safe_divide(self.exclusion_rows, self.rows),
-            "protestShare": safe_divide(self.protest_rows, self.rows),
-            "firewallCoverageShare": safe_divide(self.firewall_rows, self.rows),
+            "singleAmongReported": self.single_known_offer_rows / self.known_offer_rows if self.known_offer_rows else None,
+            "priceOnlyAwardShare": None,
+            "exclusionShare": None,
+            "protestShare": None,
+            "firewallCoverageShare": None,
             "topAgencyAmountShare": top_share(self.agency_amount, 1),
             "topAgencyRowShare": top_share(self.agency_rows, 1),
             "topRecipientAmountShare": top_share(self.recipient_amount, 1),

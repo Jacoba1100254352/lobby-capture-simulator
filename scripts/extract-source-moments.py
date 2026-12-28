@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from procurement_evidence import observations, exclusion
 import argparse
 import csv
 import json
@@ -212,7 +213,7 @@ def usaspending_moments(
     sam_action_rows = read_rows(sam_path)
     for panel in (rows, bridge_rows, usaspending_action_rows, national_action_rows, sam_action_rows):
         for row in panel:
-            procurement_exclusion_proxy_available(row)
+            exclusion(row)
     action_rows, action_note, action_source = procurement_action_panel(usaspending_action_rows, sam_action_rows)
     if not rows and not bridge_rows and not usaspending_action_rows and not national_action_rows and not bulk_summary and not sam_action_rows:
         return [moment(scope, "usaspending", "procurementRows", 0.0, "observed", f"{path} missing or empty")]
@@ -237,9 +238,11 @@ def usaspending_moments(
     national_action_agency_count = len({row.get("agency", "") for row in national_action_rows if row.get("agency", "").strip()})
     concentration_agency_count = len({row.get("agency", "") for row in concentration_rows if row.get("agency", "").strip()})
     concentration_total = sum(number(row.get("amount")) for row in concentration_rows)
-    competition_total = sum(number(row.get("amount")) for row in competition_rows)
+    evidence = [observations(r) for r in award_rows]
+    reported = [r for r in evidence if r["numberOfOffers"]]
+    competition_total = sum(max(0, number(row.get("amount"))) for row in reported)
     modification_total = sum(number(row.get("amount")) for row in modification_rows_source)
-    single_bid_rows = [row for row in competition_rows if number(row.get("numberOfOffers")) <= 1.0 and number(row.get("numberOfOffers")) > 0.0]
+    single_bid_rows = [row for row in reported if number(row["numberOfOffers"]) == 1]
     modified_rows = [
         row
         for row in modification_rows_source
@@ -250,23 +253,12 @@ def usaspending_moments(
         for row in modification_rows_source
         if not flag(row.get("exPostModification")) and modification_sequence(row.get("modificationNumber")) == 0
     ]
-    price_only_rows = [row for row in competition_rows if flag(row.get("priceOnlyAward"))]
-    firewall_rows = [row for row in award_rows if flag(row.get("firewallCovered"))]
-    protest_rows = [row for row in award_rows if flag(row.get("protestFiled"))]
-    exclusion_proxy_frame = [row for row in competition_rows if procurement_exclusion_proxy_available(row)]
-    exclusion_unavailable = len(competition_rows) - len(exclusion_proxy_frame)
-    exclusion_rows = [row for row in exclusion_proxy_frame if flag(row.get("exclusionFlag")) or "EXCLUSION" in row.get("competitionType", "").upper()]
-    exclusion_note = f"legacy exclusion/after-exclusion competition flag among {competition_note}; not a verified historical SAM vendor-exclusion rate"
-    if exclusion_unavailable:
-        exclusion_note = (f"legacy competition proxy among {len(exclusion_proxy_frame)} legacy rows; "
-                          f"{exclusion_unavailable} rows with unobserved exclusion evidence excluded from this denominator; "
-                          "not a historical vendor-exclusion rate")
-        if not exclusion_proxy_frame:
-            exclusion_note += "; numeric zero is an unavailable-value placeholder, not observed non-exclusion"
+    procedure_rows = [r for r in competition_rows if r.get("competitionType", "").strip().lower() not in
+                      ("", "unknown", "none", "null", "nan")]
     limited_competition_rows = [
         row
-        for row in competition_rows
-        if competition_limited(row.get("competitionType", "")) or (number(row.get("numberOfOffers")) <= 1.0 and number(row.get("numberOfOffers")) > 0.0)
+        for row in procedure_rows
+        if competition_limited(row.get("competitionType", ""))
     ]
     award_groups: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in modification_rows_source:
@@ -309,8 +301,9 @@ def usaspending_moments(
         moment(scope, "usaspending", "procurementAgencyHerfindahl", herfindahl(by_agency), "observed", f"awarding-agency amount Herfindahl over {concentration_note}"),
         moment(scope, "usaspending", "procurementSubAgencyTop3Share", top_share(by_sub_agency, 3), "observed", f"top three sub-agencies share of {concentration_note} amount"),
         moment(scope, "usaspending", "procurementAwardCount", sum(number(row.get("awardCount")) for row in concentration_rows), "observed", f"sum of normalized award or transaction counts in {concentration_note}"),
-        moment(scope, "usaspending", "procurementSingleBidShare", safe_divide(len(single_bid_rows), len(competition_rows)), "observed_proxy", f"share among {competition_note} that have one known offer"),
-        moment(scope, "usaspending", "procurementAmountWeightedSingleBidShare", safe_divide(sum(number(row.get("amount")) for row in single_bid_rows), competition_total), "observed_proxy", f"award-amount share among {competition_note} with one known offer"),
+        moment(scope, "usaspending", "procurementKnownOfferRows", len(reported), "diagnostic", "award rows with a reported offer count"),
+        moment(scope, "usaspending", "procurementSingleBidShare", len(single_bid_rows)/len(reported) if reported else None, "observed_proxy" if reported else "unavailable", f"one offer among {len(reported)} records with reported offers, of {len(evidence)} awards"),
+        moment(scope, "usaspending", "procurementAmountWeightedSingleBidShare", sum(max(0, number(r.get("amount"))) for r in single_bid_rows)/competition_total if competition_total else None, "observed_proxy" if competition_total else "unavailable", "share of positive award dollars with reported offer counts going to single bids"),
         moment(scope, "usaspending", "procurementInitialAwardShare", safe_divide(len(initial_rows), len(modification_rows_source)), "observed_proxy", f"share of {modification_note} that appear to be initial awards"),
         moment(scope, "usaspending", "procurementExPostModificationShare", safe_divide(len(modified_rows), len(modification_rows_source)), "observed_proxy", f"share of {modification_note} marked as ex-post modifications or nonzero modification sequence"),
         moment(scope, "usaspending", "procurementActionDistinctAwards", len(award_groups), "diagnostic", f"distinct PIID/award identifiers in {modification_note} used for award-level modification diagnostics"),
@@ -319,19 +312,25 @@ def usaspending_moments(
         moment(scope, "usaspending", "procurementModificationActionsPerModifiedAward", safe_divide(len(modified_rows), len(modified_award_groups)), "diagnostic", f"mean modified action rows per modified PIID/award identifier in {modification_note}"),
         moment(scope, "usaspending", "procurementAmountWeightedModificationShare", safe_divide(sum(number(row.get("amount")) for row in modified_rows), modification_total), "observed_proxy", f"award-amount share of {modification_note} marked as ex-post modifications"),
         moment(scope, "usaspending", "procurementActionModificationRows", len([row for row in action_rows if flag(row.get("exPostModification")) or modification_sequence(row.get("modificationNumber")) > 0]), "diagnostic", f"primary transaction/action rows from {action_note} marked as ex-post modifications"),
-        moment(scope, "usaspending", "procurementPriceOnlyAwardShare", safe_divide(len(price_only_rows), len(competition_rows)), "observed_proxy", f"share among {competition_note} marked as price-only or one-offer awards"),
-        moment(scope, "usaspending", "procurementLimitedCompetitionShare", safe_divide(len(limited_competition_rows), len(competition_rows)), "observed_proxy", f"share among {competition_note} with limited competition, exclusions, or one known offer"),
-        moment(scope, "usaspending", "procurementProtestShare", safe_divide(len(protest_rows), len(award_rows)), "observed_proxy", "share of normalized award rows marked with a protest flag"),
-        moment(scope, "usaspending", "procurementExclusionShare", safe_divide(len(exclusion_rows), len(exclusion_proxy_frame)), "diagnostic" if exclusion_unavailable else "observed_proxy", exclusion_note),
-        moment(scope, "usaspending", "procurementFirewallCoverageShare", safe_divide(len(firewall_rows), len(award_rows)), "observed_proxy", "share of normalized award rows covered by a procurement-firewall flag"),
+        moment(scope, "usaspending", "procurementLimitedCompetitionShare", len(limited_competition_rows)/len(procedure_rows) if procedure_rows else None, "observed_proxy" if procedure_rows else "unavailable", "limited procedure among known procedures, separate from offer counts"),
         moment(scope, "usaspending", "procurementKnownUeiShare", safe_divide(len(uei_rows), len(award_rows)), "diagnostic", "share of normalized award rows carrying a recipient UEI"),
         moment(scope, "usaspending", "procurementKnownPiidShare", safe_divide(len(piid_rows), len(award_rows)), "diagnostic", "share of normalized award rows carrying a procurement instrument identifier"),
     ]
     if bulk_summary:
         output.extend(bulk_procurement_moments(scope, bulk_summary))
-    if exclusion_unavailable:
-        output.append(moment(scope, "usaspending", "procurementExclusionEvidenceUnavailableRows", exclusion_unavailable,
-                             "diagnostic", "rows excluded from the legacy competition-proxy denominator; historical vendor exclusion remains unobserved"))
+    for field, name, description in [
+        ("priceOnlyAward", "PriceOnlyAward", "selection based solely on price"),
+        ("protestFiled", "Protest", "protest filing"),
+        ("exclusionFlag", "Exclusion", "vendor status with dated coverage"),
+        ("firewallCovered", "FirewallCoverage", "documented safeguard coverage"),
+    ]:
+        known = [r for r in evidence if r[field] != ""]
+        rate = sum(r[field] == "true" for r in known) / len(known) if known else None
+        output.append(moment(scope, "usaspending", f"procurement{name}Share", rate,
+                             "observed" if known else "unavailable",
+                             f"{description} among {len(known)} of {len(evidence)} award records with evidence"))
+        output.append(moment(scope, "usaspending", f"procurement{name}EvidenceUnavailableRows",
+                             len(evidence)-len(known), "diagnostic", f"records without evidence of {description}"))
     return output
 
 
@@ -361,8 +360,9 @@ def bulk_procurement_moments(scope: str, summary: dict[str, object]) -> list[dic
         moment(scope, "usaspending-bulk", "procurementAgencyTop1Share", number(summary.get("topAgencyAmountShare")), "observed", "largest agency amount share in USAspending bulk transaction summary"),
         moment(scope, "usaspending-bulk", "procurementAgencyTop1CountShare", number(summary.get("topAgencyRowShare")), "diagnostic", "largest agency row-count share in USAspending bulk transaction summary"),
         moment(scope, "usaspending-bulk", "procurementAgencyHerfindahl", number(summary.get("agencyHerfindahl")), "observed", "agency amount Herfindahl in USAspending bulk transaction summary"),
-        moment(scope, "usaspending-bulk", "procurementSingleBidShare", number(summary.get("singleKnownOfferShare")), "observed_proxy", "single known-offer share in USAspending bulk transaction summary"),
-        moment(scope, "usaspending-bulk", "procurementAmountWeightedSingleBidShare", number(summary.get("singleKnownOfferShare")), "observed_proxy", "single known-offer amount share is unavailable in the compact summary and uses row share"),
+        moment(scope, "usaspending-bulk", "procurementSingleBidFrequency", number(summary.get("singleKnownOfferShare")), "diagnostic", "rows with one known offer per transaction including missing records in the denominator"),
+        moment(scope, "usaspending-bulk", "procurementSingleBidShare", summary.get("singleAmongReported"), "observed_proxy" if summary.get("singleAmongReported") is not None else "unavailable", "one offer among transaction rows with a reported offer count"),
+        moment(scope, "usaspending-bulk", "procurementAmountWeightedSingleBidShare", None, "unavailable", "no independent field and denominator in the compact archive"),
         moment(scope, "usaspending-bulk", "procurementInitialAwardShare", number(summary.get("initialActionShare")), "observed_proxy", "initial-action share in USAspending bulk transaction summary"),
         moment(scope, "usaspending-bulk", "procurementExPostModificationShare", number(summary.get("modifiedActionShare")), "observed_proxy", "modified-action share in USAspending bulk transaction summary"),
         moment(scope, "usaspending-bulk", "procurementActionDistinctAwards", number(summary.get("distinctAwardCount")), "diagnostic", "distinct PIID/award identifiers in USAspending bulk transaction summary"),
@@ -371,11 +371,11 @@ def bulk_procurement_moments(scope: str, summary: dict[str, object]) -> list[dic
         moment(scope, "usaspending-bulk", "procurementModificationActionsPerModifiedAward", number(summary.get("modificationRowsPerModifiedAward")), "diagnostic", "modified rows per modified PIID/award identifier in USAspending bulk transaction summary"),
         moment(scope, "usaspending-bulk", "procurementAmountWeightedModificationShare", number(summary.get("amountWeightedModificationShare")), "observed_proxy", "amount-weighted modification share in USAspending bulk transaction summary"),
         moment(scope, "usaspending-bulk", "procurementActionModificationRows", number(summary.get("modifiedActionShare")) * rows, "diagnostic", "modified action rows in USAspending bulk transaction summary"),
-        moment(scope, "usaspending-bulk", "procurementPriceOnlyAwardShare", number(summary.get("priceOnlyAwardShare")), "observed_proxy", "price-only or one-offer share in USAspending bulk transaction summary"),
-        moment(scope, "usaspending-bulk", "procurementLimitedCompetitionShare", number(summary.get("priceOnlyAwardShare")), "observed_proxy", "limited-competition proxy in compact USAspending bulk transaction summary"),
-        moment(scope, "usaspending-bulk", "procurementProtestShare", number(summary.get("protestShare")), "diagnostic", "legacy bulk protest flag defaults false without protest-source evidence; not an observed no-protest rate"),
-        moment(scope, "usaspending-bulk", "procurementExclusionShare", number(summary.get("exclusionShare")), "observed_proxy", "competition text containing exclusion in the archived bulk collector; not historical SAM vendor exclusion/debarment status"),
-        moment(scope, "usaspending-bulk", "procurementFirewallCoverageShare", number(summary.get("firewallCoverageShare")), "diagnostic", "legacy bulk firewall flag defaults false without an observed overlay; not evidence of absent safeguards"),
+        moment(scope, "usaspending-bulk", "procurementPriceOnlyAwardShare", None, "unavailable", "no independent field and denominator in the compact archive"),
+        moment(scope, "usaspending-bulk", "procurementLimitedCompetitionShare", None, "unavailable", "no independent field and denominator in the compact archive"),
+        moment(scope, "usaspending-bulk", "procurementProtestShare", None, "unavailable", "no independent field and denominator in the compact archive"),
+        moment(scope, "usaspending-bulk", "procurementExclusionShare", None, "unavailable", "no independent field and denominator in the compact archive"),
+        moment(scope, "usaspending-bulk", "procurementFirewallCoverageShare", None, "unavailable", "no independent field and denominator in the compact archive"),
         moment(scope, "usaspending-bulk", "procurementKnownUeiShare", number(summary.get("knownUeiShare")), "diagnostic", "UEI coverage in USAspending bulk transaction summary"),
         moment(scope, "usaspending-bulk", "procurementKnownPiidShare", number(summary.get("knownPiidShare")), "diagnostic", "PIID coverage in USAspending bulk transaction summary"),
     ]
@@ -608,20 +608,6 @@ def procurement_award_key(row: dict[str, str]) -> str:
     )
 
 
-def procurement_exclusion_proxy_available(row: dict[str, str]) -> bool:
-    """Legacy proxy replay is not a historical vendor-status observation."""
-    if "exclusionEvidenceStatus" not in row:
-        return True
-    status = str(row["exclusionEvidenceStatus"]).strip()
-    if status == "legacy_competition_proxy":
-        return True
-    if status != "not_observed_in_contract_awards":
-        raise ValueError("Unsupported procurement exclusion evidence status")
-    if flag(row.get("exclusionFlag")):
-        raise ValueError("Procurement exclusion flag contradicts unobserved evidence status")
-    return False
-
-
 def has_competition_data(row: dict[str, str]) -> bool:
     competition_type = row.get("competitionType", "").strip().lower()
     return (
@@ -654,12 +640,12 @@ def competition_limited(value: object) -> bool:
     return any(marker in text for marker in ("NOT COMPETED", "LIMITED", "SOLE SOURCE", "EXCLUSION"))
 
 
-def moment(scope: str, source: str, metric: str, value: float | int, evidence_type: str, notes: str) -> dict[str, str]:
+def moment(scope: str, source: str, metric: str, value: float | int | None, evidence_type: str, notes: str) -> dict[str, str]:
     return {
         "scope": scope,
         "source": source,
         "metric": metric,
-        "value": f"{float(value):.4f}",
+        "value": f"{float(value):.4f}" if value is not None else "",
         "evidenceType": evidence_type,
         "notes": notes,
     }

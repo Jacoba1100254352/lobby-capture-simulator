@@ -79,6 +79,7 @@ portfolio: compile
 contest-contract: campaign mechanism-comparison sensitivity ablation interactions portfolio
 	$(JAVA) -cp out/classes lobbycapture.reporting.RunAccounting > reports/contest-runs.csv
 	python3 scripts/check-contest-contract.py
+	python3 scripts/verify-procurement-bridge.py
 
 source-moments:
 	python3 scripts/extract-source-moments.py

@@ -1,0 +1,199 @@
+{
+  "awards": 200,
+  "campaign": {
+    "accounting": {
+      "changed": {
+        "antiCaptureReforms": 0,
+        "captureControl": 35,
+        "captureRate": 29,
+        "capturedContests": 0,
+        "designLoss": 29,
+        "directionalScore": 35,
+        "totalInfluenceDistortion": 29
+      },
+      "designLoss": {
+        "changedRanks": [
+          "real-time-transparency",
+          "machine-readable-meeting-logs",
+          "bundle-with-evasion",
+          "public-advocate-office",
+          "outside-spending-disclosure-evasion",
+          "procurement-firewalls",
+          "intermediary-substitution",
+          "low-salience-technical-rulemaking",
+          "revolving-door-dominant",
+          "meeting-log-intermediary-leakage",
+          "opaque-network-substitution-frontier",
+          "campaign-finance-dominant",
+          "public-finance-dark-money-frontier",
+          "comment-authenticity-rules",
+          "enforced-cooling-off",
+          "procurement-venue-shift-stress",
+          "cooling-off-ban",
+          "public-finance-outside-spending-leakage",
+          "advisory-lobbying-substitution",
+          "hard-lobbying-budgets",
+          "comment-authenticity-technical-substitution",
+          "procurement-modification-capture-frontier",
+          "dark-money-dominant"
+        ],
+        "first": "full-anti-capture-bundle"
+      },
+      "directionalScore": {
+        "changedRanks": [
+          "bundle-with-evasion",
+          "public-interest-representation-funds",
+          "reform-threat-mobilization",
+          "outside-spending-disclosure-evasion",
+          "audit-and-sanctions",
+          "machine-readable-meeting-logs",
+          "opaque-network-substitution-frontier",
+          "intermediary-substitution",
+          "open-access-lobbying",
+          "public-finance-outside-spending-leakage",
+          "procurement-venue-shift-stress",
+          "enforced-cooling-off",
+          "procurement-modification-capture-frontier",
+          "advisory-lobbying-substitution",
+          "cooling-off-ban",
+          "comment-authenticity-technical-substitution",
+          "low-salience-technical-rulemaking",
+          "campaign-finance-dominant",
+          "revolving-door-dominant"
+        ],
+        "first": "full-anti-capture-bundle"
+      },
+      "totalInfluenceDistortion": {
+        "changedRanks": [
+          "reform-threat-mobilization",
+          "bundle-with-evasion",
+          "randomized-audit-sanctions",
+          "audit-and-sanctions",
+          "machine-readable-meeting-logs",
+          "real-time-transparency",
+          "public-finance-dark-money-frontier",
+          "outside-spending-disclosure-evasion",
+          "public-interest-representation-funds",
+          "public-advocate-office",
+          "comment-authenticity-rules",
+          "opaque-network-substitution-frontier",
+          "open-access-lobbying",
+          "comment-authenticity-technical-substitution",
+          "public-finance-outside-spending-leakage",
+          "hard-lobbying-budgets",
+          "procurement-firewalls",
+          "advisory-lobbying-substitution",
+          "shadow-lobbying-maximum-stress",
+          "procurement-venue-shift-stress",
+          "hard-budget-substitution-stress",
+          "meeting-log-intermediary-leakage",
+          "enforced-cooling-off",
+          "intermediary-substitution",
+          "campaign-finance-dominant",
+          "visible-ban-dark-money-leakage",
+          "procurement-modification-capture-frontier",
+          "low-salience-technical-rulemaking",
+          "revolving-door-dominant",
+          "cooling-off-ban",
+          "dark-money-dominant"
+        ],
+        "first": "full-anti-capture-bundle"
+      }
+    },
+    "zeroWeight": {
+      "changed": {
+        "antiCaptureReforms": 4,
+        "captureControl": 13,
+        "captureRate": 6,
+        "capturedContests": 6,
+        "designLoss": 34,
+        "directionalScore": 12,
+        "totalInfluenceDistortion": 35
+      },
+      "designLoss": {
+        "changedRanks": [
+          "campaign-finance-dominant",
+          "intermediary-substitution"
+        ],
+        "first": "full-anti-capture-bundle"
+      },
+      "directionalScore": {
+        "changedRanks": [],
+        "first": "full-anti-capture-bundle"
+      },
+      "totalInfluenceDistortion": {
+        "changedRanks": [
+          "visible-ban-dark-money-leakage",
+          "procurement-modification-capture-frontier"
+        ],
+        "first": "full-anti-capture-bundle"
+      }
+    }
+  },
+  "competitionExclusions": 50,
+  "dateRange": [
+    "2000-06-15",
+    "2024-09-30"
+  ],
+  "falseFirewall": 200,
+  "falseProtest": 200,
+  "mechanism-comparison": {
+    "accounting": {
+      "changed": {
+        "antiCaptureReforms": 0,
+        "captureControl": 7,
+        "captureRate": 7,
+        "capturedContests": 0,
+        "designLoss": 7,
+        "directionalScore": 7,
+        "totalInfluenceDistortion": 7
+      },
+      "designLoss": {
+        "changedRanks": [],
+        "first": "comparison-moderate-visible-scalar"
+      },
+      "directionalScore": {
+        "changedRanks": [],
+        "first": "comparison-strong-visible-scalar"
+      },
+      "totalInfluenceDistortion": {
+        "changedRanks": [
+          "comparison-strong-multichannel-substitution",
+          "comparison-low-multichannel-no-substitution"
+        ],
+        "first": "comparison-strong-visible-scalar"
+      }
+    },
+    "zeroWeight": {
+      "changed": {
+        "antiCaptureReforms": 1,
+        "captureControl": 4,
+        "captureRate": 2,
+        "capturedContests": 2,
+        "designLoss": 9,
+        "directionalScore": 4,
+        "totalInfluenceDistortion": 9
+      },
+      "designLoss": {
+        "changedRanks": [],
+        "first": "comparison-moderate-visible-scalar"
+      },
+      "directionalScore": {
+        "changedRanks": [],
+        "first": "comparison-strong-visible-scalar"
+      },
+      "totalInfluenceDistortion": {
+        "changedRanks": [],
+        "first": "comparison-strong-visible-scalar"
+      }
+    }
+  },
+  "priceByOffers": {
+    "0": 1,
+    "1": 47
+  },
+  "sha256": "a4f84c268a49ad54de6d152756edf945a2b3606638d6f9e89bbe80f2a88077f7",
+  "single": 47,
+  "undocumentedZeros": 63,
+  "withinFY2024": 31
+}

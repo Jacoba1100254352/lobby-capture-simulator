@@ -232,6 +232,43 @@ public record CalibrationProfile(
 	}
 	
 	public double procurementBridgeRisk(String issueDomain) {
+		return procurementBridgeRisk(issueDomain, ProcurementPolicy.ZERO);
+	}
+
+	public double procurementBridgeRisk(String issueDomain, ProcurementPolicy policy) {
+		if (policy == ProcurementPolicy.ZERO) return 0.0;
+		if (policy == ProcurementPolicy.LEGACY) return legacyProcurementRisk(issueDomain);
+		List<ProcurementAwardRecord> rows = procurementRecordsFor(issueDomain).stream()
+				.filter(row -> row.amount() > 0 && Double.isFinite(row.amount())).toList();
+		if (rows.isEmpty()) return 0.0;
+		double total = rows.stream().mapToDouble(ProcurementAwardRecord::amount).sum();
+		return Values.clamp(
+				0.24 * topShareByRecipient(rows, total, 3)
+				+ 0.18 * risk(rows, policy, r -> Double.isNaN(r.numberOfOffers()) ? null : r.numberOfOffers() == 1)
+				+ 0.17 * amountShare(rows, total, ProcurementAwardRecord::exPostModification)
+				+ 0.12 * risk(rows, policy, ProcurementAwardRecord::priceOnlyAward)
+				+ 0.10 * risk(rows, policy, r -> r.competitionType().isBlank()
+						|| r.competitionType().equalsIgnoreCase("unknown") ? null : r.limitedCompetition())
+				+ 0.07 * risk(rows, policy, ProcurementAwardRecord::protestFiled)
+				+ 0.06 * risk(rows, policy, ProcurementAwardRecord::exclusionFlag)
+				+ 0.10 * risk(rows, policy, r -> r.firewallCovered() == null ? null : !r.firewallCovered())
+				- 0.04 * amountShare(rows, total, ProcurementAwardRecord::initialAward), 0, 1);
+	}
+
+	// Observed terms use known positive dollars only. A wholly unsupported term has zero weight.
+	private static double risk(List<ProcurementAwardRecord> rows, ProcurementPolicy policy,
+			java.util.function.Function<ProcurementAwardRecord, Boolean> signal) {
+		double positive = 0, denominator = 0;
+		for (var row : rows) {
+			Boolean value = signal.apply(row);
+			if (value == null && policy == ProcurementPolicy.OBSERVED) continue;
+			denominator += row.amount();
+			if (value == null ? policy == ProcurementPolicy.UPPER : value) positive += row.amount();
+		}
+		return denominator > 0 ? positive / denominator : 0;
+	}
+
+	private double legacyProcurementRisk(String issueDomain) {
 		List<ProcurementAwardRecord> records = procurementRecordsFor(issueDomain);
 		if (records.isEmpty()) {
 			return issueDomain.equals("procurement") ? 0.32 : 0.08;
@@ -241,11 +278,12 @@ public record CalibrationProfile(
 		double singleBidShare = amountShare(records, total, record -> record.numberOfOffers() > 0.0 && record.numberOfOffers() <= 1.0);
 		double initialAwardShare = amountShare(records, total, ProcurementAwardRecord::initialAward);
 		double modificationShare = amountShare(records, total, ProcurementAwardRecord::exPostModification);
-		double priceOnlyShare = amountShare(records, total, ProcurementAwardRecord::priceOnlyAward);
-		double limitedCompetitionShare = amountShare(records, total, ProcurementAwardRecord::limitedCompetition);
-		double protestShare = amountShare(records, total, ProcurementAwardRecord::protestFiled);
-		double exclusionShare = amountShare(records, total, ProcurementAwardRecord::exclusionFlag);
-		double firewallCoverage = amountShare(records, total, ProcurementAwardRecord::firewallCovered);
+		double priceOnlyShare = amountShare(records, total, r -> r.legacy().price());
+		double limitedCompetitionShare = amountShare(records, total, r -> r.limitedCompetition()
+				|| (r.numberOfOffers() > 0.0 && r.numberOfOffers() <= 1.0));
+		double protestShare = amountShare(records, total, r -> r.legacy().protest());
+		double exclusionShare = amountShare(records, total, r -> r.legacy().exclusion());
+		double firewallCoverage = amountShare(records, total, r -> r.legacy().firewall());
 		return Values.clamp(
 				(0.24 * top3Share)
 						+ (0.18 * singleBidShare)

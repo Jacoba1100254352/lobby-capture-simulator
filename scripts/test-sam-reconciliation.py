@@ -121,7 +121,7 @@ class SamReconciliationTests(unittest.TestCase):
     def test_competition_exclusion_is_not_vendor_exclusion_evidence(self):
         row = normalize(synthetic_record())
         self.assertIn("EXCLUSION", row["competitionType"])
-        self.assertEqual(row["exclusionFlag"], "false")
+        self.assertEqual(row["exclusionFlag"], "")
         self.assertEqual(row["exclusionEvidenceStatus"], "not_observed_in_contract_awards")
 
     def test_parent_competition_is_not_order_competition(self):
@@ -257,25 +257,47 @@ class SamDownstreamTests(unittest.TestCase):
     def test_unobserved_sam_exclusions_are_not_a_zero_observed_rate(self):
         result = self.moments([normalize(synthetic_record())])
         exclusion = result["procurementExclusionShare"]
-        self.assertEqual(exclusion["value"], "0.0000")
-        self.assertEqual(exclusion["evidenceType"], "diagnostic")
-        self.assertIn("placeholder", exclusion["notes"])
+        self.assertEqual(exclusion["value"], "")
+        self.assertEqual(exclusion["evidenceType"], "unavailable")
         self.assertEqual(result["procurementExclusionEvidenceUnavailableRows"]["value"], "1.0000")
 
-    def test_unobserved_rows_do_not_dilute_legacy_proxy_denominator(self):
-        unavailable = normalize(synthetic_record())
-        legacy = dict(unavailable, awardId="SYNTHETIC-LEGACY", exclusionEvidenceStatus="legacy_competition_proxy")
-        result = self.moments([unavailable, legacy])
+    def test_missing_and_dated_evidence(self):
+        unobserved = normalize(synthetic_record())
+        known = dict(unobserved, awardId="DOCUMENTED", selectionBasis="TO", uei="TEST",
+                     protestEvidenceSource="case register", protestFiled="false",
+                     exclusionEvidenceStatus="dated_vendor_coverage", exclusionFlag="true",
+                     exclusionEvidenceSource="vendor register", exclusionCoverageFrom="2024-01-01",
+                     exclusionCoverageThrough="2024-08-01")
+        stale = dict(known, awardId="STALE", exclusionCoverageThrough="2024-03-01", exclusionFlag="false")
+        result = self.moments([unobserved, known, stale])
         self.assertEqual(result["procurementExclusionShare"]["value"], "1.0000")
-        self.assertEqual(result["procurementExclusionShare"]["evidenceType"], "diagnostic")
-        self.assertIn("1 legacy", result["procurementExclusionShare"]["notes"])
+        self.assertEqual(result["procurementExclusionEvidenceUnavailableRows"]["value"], "2.0000")
+        self.assertEqual(result["procurementProtestShare"]["value"], "0.0000")
+        self.assertEqual(result["procurementFirewallCoverageShare"]["value"], "")
+        self.assertEqual(result["procurementPriceOnlyAwardShare"]["value"], "0.0000")
 
-    def test_unmarked_legacy_proxy_replay_remains_explicit(self):
-        row = normalize(synthetic_record())
+    def test_one_offer_and_competition_heuristics_are_not_selection_evidence(self):
+        row = dict(normalize(synthetic_record()), numberOfOffers="1", priceOnlyAward="true",
+                   exclusionEvidenceStatus="legacy_competition_proxy")
+        for basis in ("", "LPTA", "O"):
+            result = self.moments([dict(row, selectionBasis=basis)])
+            self.assertEqual(result["procurementExclusionShare"]["value"], "")
+            self.assertEqual(result["procurementPriceOnlyAwardShare"]["value"], "")
+        result = self.moments([dict(row, selectionBasis="PRICE ONLY")])
+        self.assertEqual(result["procurementPriceOnlyAwardShare"]["value"], "1.0000")
         row.pop("exclusionEvidenceStatus")
-        result = self.moments([row])
-        self.assertEqual(result["procurementExclusionShare"]["value"], "1.0000")
-        self.assertIn("not a verified historical", result["procurementExclusionShare"]["notes"])
+        self.assertEqual(self.moments([row])["procurementExclusionShare"]["value"], "")
+
+    def test_wrong_time_period_fails_promotion(self):
+        record = synthetic_record()
+        record["awardDetails"]["dates"]["dateSigned"] = "2001-05-31"
+        metrics = AUDIT.export_metrics([normalize(record)])
+        metrics.update(AUDIT.raw_field_metrics(FETCH, [record]))
+        args = argparse.Namespace(min_rows=1, min_awards=1, min_agencies=1, min_date_span_days=0,
+            min_piid_share=0, min_uei_share=0, min_action_date_share=0, min_competition_share=0)
+        checks = {r["item"]: r for r in AUDIT.checklist_rows(args, metrics)}
+        self.assertEqual(checks["signed-fy2024"]["status"], "blocked")
+        self.assertEqual(checks["promotion-readiness"]["status"], "blocked")
 
     def test_blank_unknown_and_claimed_observed_statuses_fail_closed(self):
         for status in ("", "unknown", "observed_vendor_exclusion"):

@@ -10,6 +10,7 @@ source, agency, award type, and recipient concentration.
 
 from __future__ import annotations
 
+from procurement_evidence import observations
 import argparse
 import csv
 import json
@@ -44,6 +45,11 @@ SOURCES = [
         "claimBoundary": "use for SAM/FPDS coding crosswalks, exclusions, offer counts, protests, and firewalls before upgrading procurement modification claims",
     },
 ]
+
+
+def documented_count(rows, field):
+    observed = [observations(r)[field] for r in rows]
+    return str(observed.count("true")) if any(observed) else ""
 
 
 def main() -> int:
@@ -140,9 +146,9 @@ def summary_composition_row(
         "knownUeiShare": format_float(number(summary.get("knownUeiShare"))),
         "knownCompetitionShare": format_float(number(summary.get("knownCompetitionShare"))),
         "singleKnownOfferRows": str(int(round(number(summary.get("singleKnownOfferShare")) * rows))),
-        "priceOnlyRows": str(int(round(number(summary.get("priceOnlyAwardShare")) * rows))),
-        "exclusionRows": str(int(round(number(summary.get("exclusionShare")) * rows))),
-        "protestRows": str(int(round(number(summary.get("protestShare")) * rows))),
+        "priceOnlyRows": "",
+        "exclusionRows": "",
+        "protestRows": "",
         "claimBoundary": str(source.get("claimBoundary", "")),
         "statusNote": report_status_note(status.get("notes", str(summary.get("normalizedOutputSha256", "")))),
     }
@@ -255,9 +261,9 @@ def composition_row(
         "knownUeiShare": format_float(share_with_value(rows, "uei")),
         "knownCompetitionShare": format_float(known_competition_share(rows)),
         "singleKnownOfferRows": str(sum(1 for row in rows if one_known_offer(row))),
-        "priceOnlyRows": str(sum(1 for row in rows if flag(row.get("priceOnlyAward")))),
-        "exclusionRows": str(sum(1 for row in rows if flag(row.get("exclusionFlag")))),
-        "protestRows": str(sum(1 for row in rows if flag(row.get("protestFiled")))),
+        "priceOnlyRows": documented_count(rows, "priceOnlyAward"),
+        "exclusionRows": documented_count(rows, "exclusionFlag"),
+        "protestRows": documented_count(rows, "protestFiled"),
         "claimBoundary": str(source.get("claimBoundary", "")),
         "statusNote": report_status_note(status.get("notes", "")),
     }

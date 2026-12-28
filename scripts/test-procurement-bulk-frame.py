@@ -177,16 +177,16 @@ class FrameTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "identity or scope"):
             audit.validate_type_review(review, self.saved)
 
-    def test_collector_semantics_match_documented_legacy_risks(self):
+    def test_collector_preserves_unsupported_fields(self):
         spec = importlib.util.spec_from_file_location("collector", ROOT / "scripts/audit-usaspending-transaction-download-strata.py")
         collector = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(collector)
         raw = dict(self.row, number_of_offers_received="", extent_competed="FULL AND OPEN COMPETITION AFTER EXCLUSION OF SOURCES")
         normalized = collector.normalized_row(raw)
-        self.assertEqual(normalized["numberOfOffers"], "0")
-        self.assertEqual(normalized["awardType"], "contract")
-        self.assertEqual(normalized["exclusionFlag"], "true")
-        self.assertEqual((normalized["protestFiled"], normalized["firewallCovered"]), ("false", "false"))
+        self.assertEqual(normalized["numberOfOffers"], "")
+        self.assertEqual(normalized["awardType"], "")
+        self.assertEqual(normalized["exclusionFlag"], "")
+        self.assertEqual((normalized["protestFiled"], normalized["firewallCovered"]), ("", ""))
         self.assertTrue(any(code.startswith("IDV_") for code in collector.CONTRACT_AWARD_TYPES))
         self.assertEqual(tuple(collector.DOWNLOAD_COLUMNS), audit.FIELDS)
 

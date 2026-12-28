@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from procurement_evidence import FIELDS, observations
 import argparse
 import csv
 import sys
@@ -137,20 +138,21 @@ SCHEMAS = {
             "modificationNumber": "0",
             "actionDate": "",
             "competitionType": "unknown",
-            "numberOfOffers": "0",
-            "priceOnlyAward": "false",
+            "numberOfOffers": "",
+            "priceOnlyAward": "",
             "exPostModification": "false",
-            "protestFiled": "false",
-            "exclusionFlag": "false",
-            "firewallCovered": "false",
+            "protestFiled": "",
+            "exclusionFlag": "",
+            "firewallCovered": "",
         },
         # Preserve supplied SAM identity/provenance without adding empty metadata
         # columns to legacy fixture schemas. These are not inferred source facts.
         "passthrough": [
+            "selectionBasis", "offersEvidenceStatus", "dateBasis",
             "transactionNumber", "awardingSubtierCode", "referencedIdvPiid", "referencedIdvSubtierCode",
             "actionObligationDollars", "actionDateSourcePath", "actionObligationSourcePath", "offersSourcePath",
             "numberOfOffersSourceCode", "numberOfOffersSourceName", "idvNumberOfOffersReceived",
-            "exclusionEvidenceStatus", "parsedRecordSha256",
+            *FIELDS, "parsedRecordSha256",
         ],
     },
     "revolving-door": {
@@ -246,12 +248,13 @@ def main() -> int:
             writer = csv.DictWriter(destination, fieldnames=list(mapping))
             writer.writeheader()
             for row in reader:
-                writer.writerow(
-                    {
-                        field: clean(row.get(source_name, defaults.get(field, ""))) if source_name else defaults.get(field, "")
-                        for field, source_name in mapping.items()
-                    }
-                )
+                values = {
+                    field: clean(row.get(source_name, defaults.get(field, ""))) if source_name else defaults.get(field, "")
+                    for field, source_name in mapping.items()
+                }
+                if args.kind in ("usaspending", "usaspending-actions"):
+                    values = observations(values)
+                writer.writerow(values)
     print(f"Wrote {args.output}")
     return 0
 

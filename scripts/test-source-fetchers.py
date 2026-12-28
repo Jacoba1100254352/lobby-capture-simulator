@@ -178,12 +178,13 @@ def assert_usaspending(fetchers) -> None:
         "modificationNumber": "0",
         "actionDate": "",
         "competitionType": "unknown",
-        "numberOfOffers": "0",
-        "priceOnlyAward": "false",
+        "numberOfOffers": "",
+        "dateBasis": "", "offersEvidenceStatus": "", "selectionBasis": "",
+        "priceOnlyAward": "",
         "exPostModification": "false",
-        "protestFiled": "false",
-        "exclusionFlag": "false",
-        "firewallCovered": "false",
+        "protestFiled": "",
+        "exclusionFlag": "",
+        "firewallCovered": "",
     }, rows[0]
     assert rows[1]["recipient"] == "LOCKHEED MARTIN SERVICES, LLC", rows[1]
     action_rows = fetchers.normalize_usaspending_transaction_records(payload["results"][0], {}, transaction_payload["results"])
@@ -454,18 +455,19 @@ def assert_sam_contract_awards(fetchers) -> None:
         "actionDate": "",
         "competitionType": "FULL AND OPEN COMPETITION",
         "numberOfOffers": "3",
-        "priceOnlyAward": "false",
+        "dateBasis": "", "offersEvidenceStatus": "reported", "selectionBasis": "",
+        "priceOnlyAward": "",
         "exPostModification": "false",
-        "protestFiled": "false",
-        "exclusionFlag": "false",
-        "firewallCovered": "false",
+        "protestFiled": "",
+        "exclusionFlag": "",
+        "firewallCovered": "",
     }, rows[0]
     assert rows[0]["actionDateSourcePath"] == "", rows[0]  # Fixture only supplies approval time.
     assert rows[1]["amount"] == "0.5", rows[1]
     assert rows[1]["modificationNumber"] == "P00001", rows[1]
     assert rows[1]["competitionType"] == "NOT COMPETED", rows[1]
     assert rows[1]["numberOfOffers"] == "1", rows[1]
-    assert rows[1]["priceOnlyAward"] == "true", rows[1]
+    assert rows[1]["priceOnlyAward"] == "", rows[1]
     assert rows[1]["exPostModification"] == "true", rows[1]
 
 
