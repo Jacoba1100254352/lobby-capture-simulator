@@ -100,7 +100,7 @@ def build(out):
         put(out, path, gzip.compress(raw, compresslevel=6, mtime=0))
     for name in SCRIPTS:
         copy(ROOT/"scripts"/name, out/"scripts"/name)
-    for file in ("LICENSE", "reports/article-claim-evidence.csv", "docs/research/comment-frame-protocol.md",
+    documents = ("LICENSE", "reports/article-claim-evidence.csv", "docs/research/comment-frame-protocol.md",
                  "data/calibration/first-wave/comment-pto-model-review.json",
                  "data/calibration/first-wave/comment-publisher-remaining-review.json",
                  "docs/comment-response-document-pilot.md", "reports/threshold-trace.csv", "reports/switching/composition.csv",
@@ -108,7 +108,8 @@ def build(out):
                  "reports/contest-contract-hashes.json", "reports/procurement-bridge-sensitivity.json",
                  "docs/research/export-contract-v2.md", "docs/research/switching-design.md",
                  "docs/research/procurement-evidence.md", "docs/research/literature-comparison-2026-12-28.md",
-                 "paper/references.bib", "paper/strategic-channel-substitution-regulatory-capture.tex", "paper/supplement.tex"):
+                 "paper/references.bib", "paper/strategic-channel-substitution-regulatory-capture.tex", "paper/supplement.tex")
+    for file in documents:
         copy(ROOT/file, out/file)
     for directory, allowed in [
         ("data/replication/legacy-v1", {".csv", ""}), ("data/replication/accounting-v2", {".csv", ".json"}),
@@ -133,12 +134,10 @@ def build(out):
              "paper/regulation-governance-wiley-anonymous.tex", "paper/regulation-governance-wiley.tex",
              "paper/supplement.tex", "paper/supplement-anonymous.tex"]
     pinned["articleAndExhibits"] = git("log", "-1", "--format=%H", "--", *paths).decode().strip()
-    components = [*paths, "scripts/package-switching-study.py", "scripts/review_inputs.py", "docs/research/replication-README.md",
-                  *("scripts/"+name for name in SCRIPTS), "reports/article-claim-evidence.csv", "data/replication",
-                  "reports/threshold-trace.csv", "reports/switching", "reports/contest-composition.csv",
-                  "reports/contest-runs.csv", "data/calibration/first-wave/substitution-estimation-panel.csv",
-                  "docs/comment-response-document-pilot.md", "data/snapshots/2024-env/normalized",
-                  "reports/contest-contract-hashes.json", "reports/procurement-bridge-sensitivity.json"]
+    # A change to the evidence notes alone also changes the distributed archive.
+    components = [*paths, *documents, "scripts/package-switching-study.py", "docs/research/replication-README.md",
+                  *("scripts/"+name for name in SCRIPTS), "data/replication", "reports/switching",
+                  "data/calibration/first-wave/substitution-estimation-panel.csv", "data/snapshots/2024-env/normalized"]
     pinned["archiveSources"] = git("log", "-1", "--format=%H", "--", *components).decode().strip()
     if git("status", "--porcelain", "--", *components):
         raise ValueError("Commit article sources and exhibits before packaging")
