@@ -84,7 +84,11 @@ contest-contract: campaign mechanism-comparison sensitivity ablation interaction
 	python3 scripts/check-contest-contract.py
 	python3 scripts/verify-procurement-bridge.py
 
-.PHONY: paired-switching verify-switching threshold-trace
+.PHONY: paired-switching verify-switching threshold-trace switching-exhibits
+switching-exhibits: verify-switching
+	python3 scripts/check-threshold-trace.py
+	python3 scripts/switching_exhibits.py --render
+
 threshold-trace: compile
 	$(JAVAC) -cp out/classes -d out/trace scripts/ThresholdTrace.java
 	java -Xmx768m -cp out/classes:out/trace lobbycapture.simulation.ThresholdTrace > out/threshold-trace.csv

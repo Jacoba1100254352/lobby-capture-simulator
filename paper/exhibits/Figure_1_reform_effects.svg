@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 636" width="1200" height="636" role="img" aria-labelledby="heading detail">
+<title id="heading">Capture under stronger reforms relative to low reform</title>
+<desc id="detail">Change in captures per 100 eligible cases relative to low reform on the same 42,656 cases. With reallocation alone, moderate reform reduces capture less than with the response off, while strong reform reduces it more. The combined response erases most of the moderate reduction.</desc>
+<rect width="1200" height="636" fill="white"/>
+<text x="20" y="37" font-size="26" font-weight="600" text-anchor="start" font-family="Arial, sans-serif" fill="#202d35">Response</text>
+<text x="529" y="37" font-size="26" font-weight="600" text-anchor="middle" font-family="Arial, sans-serif" fill="#202d35">Change per 100 eligible contests</text>
+<text x="1175" y="37" font-size="26" font-weight="600" text-anchor="end" font-family="Arial, sans-serif" fill="#202d35">Estimate [95% interval]</text>
+<path d="M20,54 L1175,54" stroke="#263942" stroke-width="2" fill="none"/>
+<text x="20" y="99" font-size="29" font-weight="700" text-anchor="start" font-family="Arial, sans-serif" fill="#202d35">Moderate reform</text>
+<path d="M246.0,114 L246.0,285" stroke="#d7dfe0" stroke-width="2" fill="none"/>
+<path d="M359.0,114 L359.0,285" stroke="#d7dfe0" stroke-width="2" fill="none"/>
+<path d="M472.0,114 L472.0,285" stroke="#d7dfe0" stroke-width="2" fill="none"/>
+<path d="M585.0,114 L585.0,285" stroke="#d7dfe0" stroke-width="2" fill="none"/>
+<path d="M698.0,114 L698.0,285" stroke="#d7dfe0" stroke-width="2" fill="none"/>
+<path d="M811.0,114 L811.0,285" stroke="#455963" stroke-width="2" fill="none"/>
+<text x="20" y="153" font-size="27" font-weight="400" text-anchor="start" font-family="Arial, sans-serif" fill="#454c55">Off</text>
+<text x="1175" y="153" font-size="25" font-weight="400" text-anchor="end" font-family="Arial, sans-serif" fill="#454c55">−68.27 [−68.71, −67.83]</text>
+<path d="M811.0,144 L425.265,144" stroke="#454c55" stroke-width="5" fill="none"/>
+<path d="M422.784,133 L422.784,155" stroke="#454c55" stroke-width="3" fill="none"/>
+<path d="M427.746,133 L427.746,155" stroke="#454c55" stroke-width="3" fill="none"/>
+<path d="M422.784,144 L427.746,144" stroke="#454c55" stroke-width="3" fill="none"/>
+<text x="20" y="209" font-size="27" font-weight="400" text-anchor="start" font-family="Arial, sans-serif" fill="#016264">Reallocation</text>
+<text x="1175" y="209" font-size="25" font-weight="400" text-anchor="end" font-family="Arial, sans-serif" fill="#016264">−61.28 [−61.73, −60.82]</text>
+<path d="M811.0,200 L464.789,200" stroke="#016264" stroke-width="5" fill="none"/>
+<path d="M462.213,189 L462.213,211" stroke="#016264" stroke-width="3" fill="none"/>
+<path d="M467.365,189 L467.365,211" stroke="#016264" stroke-width="3" fill="none"/>
+<path d="M462.213,200 L467.365,200" stroke="#016264" stroke-width="3" fill="none"/>
+<text x="20" y="265" font-size="27" font-weight="400" text-anchor="start" font-family="Arial, sans-serif" fill="#81391e">Combined</text>
+<text x="1175" y="265" font-size="25" font-weight="400" text-anchor="end" font-family="Arial, sans-serif" fill="#81391e">−7.74 [−7.99, −7.49]</text>
+<path d="M811.0,256 L767.277,256" stroke="#81391e" stroke-width="5" fill="none"/>
+<path d="M765.852,245 L765.852,267" stroke="#81391e" stroke-width="3" fill="none"/>
+<path d="M768.701,245 L768.701,267" stroke="#81391e" stroke-width="3" fill="none"/>
+<path d="M765.852,256 L768.701,256" stroke="#81391e" stroke-width="3" fill="none"/>
+<path d="M20,300 L1175,300" stroke="#b3bfc0" stroke-width="1" fill="none"/>
+<text x="20" y="352" font-size="29" font-weight="700" text-anchor="start" font-family="Arial, sans-serif" fill="#202d35">Strong reform</text>
+<path d="M246.0,367 L246.0,538" stroke="#d7dfe0" stroke-width="2" fill="none"/>
+<path d="M359.0,367 L359.0,538" stroke="#d7dfe0" stroke-width="2" fill="none"/>
+<path d="M472.0,367 L472.0,538" stroke="#d7dfe0" stroke-width="2" fill="none"/>
+<path d="M585.0,367 L585.0,538" stroke="#d7dfe0" stroke-width="2" fill="none"/>
+<path d="M698.0,367 L698.0,538" stroke="#d7dfe0" stroke-width="2" fill="none"/>
+<path d="M811.0,367 L811.0,538" stroke="#455963" stroke-width="2" fill="none"/>
+<text x="20" y="406" font-size="27" font-weight="400" text-anchor="start" font-family="Arial, sans-serif" fill="#454c55">Off</text>
+<text x="1175" y="406" font-size="25" font-weight="400" text-anchor="end" font-family="Arial, sans-serif" fill="#454c55">−88.86 [−89.16, −88.56]</text>
+<path d="M811.0,397 L308.943,397" stroke="#454c55" stroke-width="5" fill="none"/>
+<path d="M307.27,386 L307.27,408" stroke="#454c55" stroke-width="3" fill="none"/>
+<path d="M310.615,386 L310.615,408" stroke="#454c55" stroke-width="3" fill="none"/>
+<path d="M307.27,397 L310.615,397" stroke="#454c55" stroke-width="3" fill="none"/>
+<text x="20" y="462" font-size="27" font-weight="400" text-anchor="start" font-family="Arial, sans-serif" fill="#016264">Reallocation</text>
+<text x="1175" y="462" font-size="25" font-weight="400" text-anchor="end" font-family="Arial, sans-serif" fill="#016264">−91.58 [−91.84, −91.33]</text>
+<path d="M811.0,453 L293.551,453" stroke="#016264" stroke-width="5" fill="none"/>
+<path d="M292.09,442 L292.09,464" stroke="#016264" stroke-width="3" fill="none"/>
+<path d="M295.013,442 L295.013,464" stroke="#016264" stroke-width="3" fill="none"/>
+<path d="M292.09,453 L295.013,453" stroke="#016264" stroke-width="3" fill="none"/>
+<text x="20" y="518" font-size="27" font-weight="400" text-anchor="start" font-family="Arial, sans-serif" fill="#81391e">Combined</text>
+<text x="1175" y="518" font-size="25" font-weight="400" text-anchor="end" font-family="Arial, sans-serif" fill="#81391e">−85.32 [−85.66, −84.97]</text>
+<path d="M811.0,509 L328.957,509" stroke="#81391e" stroke-width="5" fill="none"/>
+<path d="M327.012,498 L327.012,520" stroke="#81391e" stroke-width="3" fill="none"/>
+<path d="M330.901,498 L330.901,520" stroke="#81391e" stroke-width="3" fill="none"/>
+<path d="M327.012,509 L330.901,509" stroke="#81391e" stroke-width="3" fill="none"/>
+<text x="246.0" y="581" font-size="23" font-weight="400" text-anchor="middle" font-family="Arial, sans-serif" fill="#202d35">−100</text>
+<text x="359.0" y="581" font-size="23" font-weight="400" text-anchor="middle" font-family="Arial, sans-serif" fill="#202d35">−80</text>
+<text x="472.0" y="581" font-size="23" font-weight="400" text-anchor="middle" font-family="Arial, sans-serif" fill="#202d35">−60</text>
+<text x="585.0" y="581" font-size="23" font-weight="400" text-anchor="middle" font-family="Arial, sans-serif" fill="#202d35">−40</text>
+<text x="698.0" y="581" font-size="23" font-weight="400" text-anchor="middle" font-family="Arial, sans-serif" fill="#202d35">−20</text>
+<text x="811.0" y="581" font-size="23" font-weight="400" text-anchor="middle" font-family="Arial, sans-serif" fill="#202d35">0</text>
+<text x="529" y="624" font-size="25" font-weight="400" text-anchor="middle" font-family="Arial, sans-serif" fill="#202d35">Percentage points</text>
+</svg>

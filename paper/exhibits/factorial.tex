@@ -1,0 +1,23 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Effects of changing the portfolio and the influence scores by policy and adaptation}\label{tab:factorial}
+\small\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Reform & Freedom & Adapt & Off & Reallocation & Scores & Combined \\
+\midrule
+Low & 0.20 & Off & 87.75 & 3.10 [2.92, 3.28] & 12.25 & 12.25 [11.93, 12.56] \\
+Low & 0.20 & On & 89.32 & $-$0.43 [$-$0.56, $-$0.29] & 10.66 & 10.66 [10.37, 10.95] \\
+Low & 0.35 & Off & 88.19 & 3.00 [2.83, 3.17] & 11.81 & 11.81 [11.50, 12.12] \\
+Low & 0.35 & On & 89.63 & 0.07 [$-$0.07, 0.20] & 10.36 & 10.36 [10.08, 10.65] \\
+Moderate & 0.45 & Off & 19.72 & 9.56 [9.28, 9.84] & 59.75 & 66.24 [65.79, 66.69] \\
+Moderate & 0.45 & On & 20.81 & 3.77 [3.58, 3.97] & 56.18 & 59.22 [58.78, 59.65] \\
+Moderate & 0.60 & Off & 20.59 & 9.72 [9.44, 10.00] & 67.60 & 71.67 [71.24, 72.10] \\
+Moderate & 0.60 & On & 21.68 & 4.18 [3.98, 4.37] & 64.49 & 66.88 [66.46, 67.30] \\
+Strong & 0.90 & Off & 0.00 & 0.00 [0.00, 0.00] & 54.00 & 65.49 [64.95, 66.04] \\
+Strong & 0.90 & On & 0.00 & 0.00 [0.00, 0.00] & 66.11 & 70.80 [70.29, 71.30] \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\raggedright\footnotesize Off is capture per 100 eligible cases without either response. The next three columns show changes from off in percentage points, with paired 95\% Monte Carlo intervals for reallocation and the combined response. Adapt denotes adaptive feedback. Each row uses 600 runs. Low and moderate have 42,656 eligible cases. Strong uses the reform-heavy mix and has 29,407. A zero-width interval means no observed variation in the paired difference.\end{minipage}
+\end{table*}
