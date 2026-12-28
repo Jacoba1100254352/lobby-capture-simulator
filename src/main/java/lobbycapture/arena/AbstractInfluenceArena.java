@@ -45,7 +45,7 @@ abstract class AbstractInfluenceArena implements InfluenceArena
 	}
 	
 	private static double randomNoise(WorldState world, double range) {
-		return (world.random().nextDouble() - 0.5) * 2.0 * range;
+		return (world.resolutionDraw(0) - 0.5) * 2.0 * range;
 	}
 	
 	@Override
@@ -172,7 +172,8 @@ abstract class AbstractInfluenceArena implements InfluenceArena
 				- (0.35 * reformControl * controlLeakage)
 				- (0.18 * publicBacklash)
 				+ randomNoise(world, 0.06);
-		boolean capturedBeforeAudit = capturePressure >= 0.48;
+		boolean capturedBeforeAudit = capturePressure >= world.settings().captureCutoff();
+		world.recordDecision(capturePressure, capturedBeforeAudit);
 		double detectionProbability = Values.clamp(
 				0.025
 						+ (0.45 * reform.auditRate())
@@ -187,20 +188,20 @@ abstract class AbstractInfluenceArena implements InfluenceArena
 						+ (0.06 * world.evasionProfile().legalRisk())
 						+ (0.07 * world.watchdogFocus(contest.issueDomain()))
 						+ (0.05 * world.regulatorAttention(contest.issueDomain()) * (1.0 - (0.35 * world.regulatorQueue(contest.issueDomain()))))
-						- (0.08 * reform.appealsDelay()),
+						- (0.08 * reform.appealsDelay()) + world.settings().detectionShift(),
 				0.0,
 				1.0
 		);
 		double processFlagProbability = detectionProbability * (capturedBeforeAudit ? 1.0 : 0.22);
-		boolean detected = world.random().nextDouble() < processFlagProbability;
+		boolean detected = world.resolutionDraw(1) < processFlagProbability;
 		double sanctionProbability = Values.clamp(
 				(capturedBeforeAudit ? 1.0 : 0.18)
 						* (0.01 + (0.12 * reform.sanctionSeverity() * reform.enforcementStrength())),
 				0.0,
 				1.0
 		);
-		boolean sanctioned = detected && world.random().nextDouble() < sanctionProbability;
-		boolean reversed = sanctioned && world.random().nextDouble() < Values.clamp(reform.sanctionSeverity() * 0.65, 0.0, 1.0);
+		boolean sanctioned = detected && world.resolutionDraw(2) < sanctionProbability;
+		boolean reversed = sanctioned && world.resolutionDraw(3) < Values.clamp(reform.sanctionSeverity() * 0.65, 0.0, 1.0);
 		boolean captured = capturedBeforeAudit && !reversed;
 		double regulatoryDrift = arenaType == ContestArena.RULEMAKING
 				? Values.clamp(drift(contest, captured, 0.82) + (0.20 * rulemakingProcessFriction), 0.0, 1.0)

@@ -37,7 +37,7 @@ public final class LobbyAllocationEngine
 		if (world.singleChannelVisibleLobbying()) {
 			return InfluenceStrategy.DIRECT_ACCESS;
 		}
-		if (!world.substitutionEnabled()) {
+		if (!world.substitutionEnabled() || !world.settings().reroute()) {
 			return memory.currentStrategy();
 		}
 		if (substitution.selectedStrategy() != memory.currentStrategy()) {
@@ -209,17 +209,21 @@ public final class LobbyAllocationEngine
 					? substitutionEngine.evaluate(group, contest, reform, world, memory.currentStrategy())
 					: SubstitutionProfile.none(memory.currentStrategy());
 			InfluenceStrategy strategy = selectStrategy(group, contest, reform, world, memory, substitution);
+			substitution = substitution.scaled(world.settings().scoreWeight());
+			boolean equal = world.settings().freezeFinance();
+			double budgetScale = equal ? 1.0 : memory.budgetMultiplier();
 			double spendIntent = contest.antiCaptureReform()
-					? DefensiveReformStrategy.spendIntent(group, contest) * memory.reformThreat()
+					? DefensiveReformStrategy.spendIntent(group, contest) * (equal ? 1.0 : memory.reformThreat())
 					: supportiveSpendIntent(group, contest, preference);
 			double requestedSpend = spendIntent
 					* world.spendScale()
-					* memory.budgetMultiplier()
-					* memory.issueMultiplier(contest.issueDomain());
+					* budgetScale
+					* (equal ? 1.0 : memory.issueMultiplier(contest.issueDomain()));
 			if (contest.antiCaptureReform()) {
-				requestedSpend = Math.min(requestedSpend, group.totalBudget() * reform.defensiveCapShare() * memory.budgetMultiplier());
+				requestedSpend = Math.min(requestedSpend, group.totalBudget() * reform.defensiveCapShare() * budgetScale);
 			}
-			double spend = world.spendBudget(group.id(), requestedSpend);
+			double spend = world.allocateAfterSetup(world.spendBudget(group.id(), requestedSpend),
+					!contest.antiCaptureReform(), strategy != memory.currentStrategy());
 			if (spend <= 0.000001) {
 				continue;
 			}
@@ -404,7 +408,7 @@ public final class LobbyAllocationEngine
 			memory.recordReturn(record.strategy(), signal, outcome.contest());
 			memory.adapt(outcome.contest(), outcome.captured(), outcome.antiCaptureReformEnacted());
 			if (signal > 0.08) {
-				world.topUpBudget(group.id(), group.totalBudget() * 0.035 * signal * memory.budgetMultiplier());
+				world.performanceTopUp(group.id(), group.totalBudget() * 0.035 * signal * memory.budgetMultiplier());
 			}
 		}
 	}

@@ -124,6 +124,18 @@ public final class ScenarioCatalog
 		);
 	}
 
+	public static Scenario experiment(String family, boolean heavy, double evasion, boolean adaptive, boolean substitute) {
+		ReformRegime regime = switch (family) {
+			case "low" -> ReformRegime.minimalDisclosure();
+			case "moderate" -> ReformRegime.realTimeTransparency();
+			case "strong" -> ReformRegime.fullBundle();
+			default -> throw new IllegalArgumentException("Unknown reform regime");
+		};
+		return scenario("paired-" + family, "Paired " + family, "Multichannel experiment",
+				regime, InfluenceStrategy.BALANCED, evasion, adaptive,
+				heavy ? reformHeavyContests() : standardContests(), substitute, false);
+	}
+
 	public static List<Scenario> mechanismComparison() {
 		return List.of(
 				scenario(

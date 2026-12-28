@@ -38,6 +38,17 @@ public record SubstitutionProfile(
 		Values.requireRange("switchDisclosureCost", switchDisclosureCost, 0.0, 1.0);
 	}
 	
+	/** Attenuate the assigned profile after deciding how actual dollars move. */
+	public SubstitutionProfile scaled(double weight) {
+		if (weight == 1) return this;
+		if (weight == 0) return none(selectedStrategy);
+		return new SubstitutionProfile(selectedStrategy, weight * substitutionPressure, weight * suppressedActivityShare,
+				weight * activatedSubstituteShare, weight * influencePreservationRate, weight * hiddenInfluenceShare,
+				weight * netTransparencyGain, weight * messengerSubstitutionRate, weight * venueSubstitutionRate,
+				weight * switchScoreEqualWeight, weight * switchScoreAnonymityHeavy,
+				weight * switchScoreEnforcementCostHeavy, weight * switchDisclosureCost);
+	}
+
 	public static SubstitutionProfile none(InfluenceStrategy strategy) {
 		return new SubstitutionProfile(strategy, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
 	}

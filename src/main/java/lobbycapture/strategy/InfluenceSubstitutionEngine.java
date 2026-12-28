@@ -254,7 +254,7 @@ public final class InfluenceSubstitutionEngine
 				0.0,
 				1.0
 		);
-		InfluenceStrategy selected = switchScore > 0.31
+		InfluenceStrategy selected = switchScore > world.settings().strategyCutoff()
 				? nearestSubstitute(currentStrategy, contest, accessPressure, campaignPressure, opacityPressure, commentPressure, legalVenuePressure)
 				: currentStrategy;
 		double activated = Values.clamp(

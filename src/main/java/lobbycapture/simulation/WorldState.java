@@ -18,6 +18,11 @@ import java.util.*;
 public final class WorldState
 {
 	private final WorldSpec spec;
+	private final ExperimentSettings settings;
+	private final SpendingAudit spending;
+	private double[] shocks;
+	private double pressure;
+	private boolean beforeAudit;
 	private final Random random;
 	private final SimulationClock clock = new SimulationClock();
 	private final ContributionLedger contributionLedger = new ContributionLedger();
@@ -34,11 +39,18 @@ public final class WorldState
 	private double lastReformDecayPressure;
 	
 	public WorldState(WorldSpec spec, long seed) {
+		this(spec, seed, ExperimentSettings.DEFAULT, null);
+	}
+
+	WorldState(WorldSpec spec, long seed, ExperimentSettings settings, SpendingAudit spending) {
 		this.spec = spec;
+		this.settings = settings;
+		this.spending = spending;
 		this.random = new Random(seed);
 		Set<String> domains = modelDomains();
 		for (LobbyOrganization organization : spec.lobbyOrganizations()) {
 			remainingBudgetByLobby.put(organization.id(), organization.totalBudget());
+			if (spending != null) spending.opening += organization.totalBudget();
 			memoryByLobby.put(organization.id(), new StrategyMemory(organization.initialStrategy()));
 		}
 		for (InterestClient client : spec.clients()) {
@@ -144,7 +156,7 @@ public final class WorldState
 	}
 
 	public double calibratedProcurementBridgeRisk(String issueDomain) {
-		return cachedCalibration("procurementBridgeRisk", issueDomain, spec.calibrationProfile()::procurementBridgeRisk);
+		return cachedCalibration("procurementBridgeRisk", issueDomain, d -> spec.calibrationProfile().procurementBridgeRisk(d, settings.procurement()));
 	}
 
 	public double calibratedIntermediaryOpacity(String issueDomain) {
@@ -219,6 +231,44 @@ public final class WorldState
 		return spec.enforcementAgencies();
 	}
 	
+	public ExperimentSettings settings() { return settings; }
+
+	// Four slots per contest, even if a branch never needs the later enforcement draws.
+	void setShocks(double[] shocks) {
+		if (shocks != null && shocks.length != 4) throw new IllegalArgumentException("Expected four shocks");
+		this.shocks = shocks;
+	}
+
+	public double resolutionDraw(int slot) {
+		return shocks == null ? random.nextDouble() : shocks[slot];
+	}
+
+	public void recordDecision(double pressure, boolean capturedBeforeAudit) {
+		this.pressure = pressure;
+		this.beforeAudit = capturedBeforeAudit;
+	}
+
+	double pressure() { return pressure; }
+	boolean beforeAudit() { return beforeAudit; }
+
+	public double allocateAfterSetup(double paid, boolean ordinary, boolean rerouted) {
+		double fee = rerouted && ordinary ? settings.setupFraction() * paid : 0;
+		if (spending != null) {
+			if (paid <= 0.000001) {
+				spending.residual += paid;
+				return 0;
+			}
+			if (ordinary) spending.ordinaryPayments++;
+			if (ordinary && rerouted) {
+				spending.reroutes++;
+				spending.reroutedGross += paid;
+			}
+			spending.setup += fee;
+			if (paid - fee <= 0.000001) spending.residual += paid - fee;
+		}
+		return paid - fee;
+	}
+
 	public Random random() {
 		return random;
 	}
@@ -239,10 +289,18 @@ public final class WorldState
 		double remaining = remainingBudget(lobbyId);
 		double spent = Math.min(remaining, requested);
 		remainingBudgetByLobby.put(lobbyId, remaining - spent);
+		if (spending != null) spending.payment(clock.tick(), lobbyId, requested, spent);
 		return spent;
 	}
 	
 	public void topUpBudget(String lobbyId, double amount) {
+		if (spending != null) spending.clients += amount;
+		remainingBudgetByLobby.merge(lobbyId, amount, Double::sum);
+	}
+
+	public void performanceTopUp(String lobbyId, double amount) {
+		if (settings.freezeFinance()) return;
+		if (spending != null) spending.performance += amount;
 		remainingBudgetByLobby.merge(lobbyId, amount, Double::sum);
 	}
 	
@@ -324,7 +382,7 @@ public final class WorldState
 		}
 		PolicyContest contest = outcome.contest();
 		double movement = MetricAverage.of(
-				adaptClients(contest, outcome),
+				settings.freezeFinance() ? 0.0 : adaptClients(contest, outcome),
 				adaptRegulators(contest, outcome),
 				adaptWatchdogs(contest, outcome)
 		);

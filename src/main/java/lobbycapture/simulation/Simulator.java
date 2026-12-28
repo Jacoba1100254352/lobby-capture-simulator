@@ -32,7 +32,7 @@ public final class Simulator
 		register(new PublicInformationArena());
 	}
 	
-	private static PolicyContest nextContest(List<PolicyContest> templates, Random random, int run, int index) {
+	static PolicyContest nextContest(List<PolicyContest> templates, Random random, int run, int index) {
 		PolicyContest template = templates.get(random.nextInt(templates.size()));
 		double publicBenefit = jitter(template.truePublicBenefit(), random, 0.08);
 		double perceivedSupport = jitter(template.perceivedPublicSupport(), random, 0.10);
@@ -87,10 +87,7 @@ public final class Simulator
 			WorldState world = new WorldState(scenario.worldSpec(), seed + (run * 10_007L));
 			for (int index = 0; index < contestsPerRun; index++) {
 				PolicyContest contest = nextContest(scenario.worldSpec().contestTemplates(), world.random(), run, index);
-				InfluenceResult influence = lobbying.apply(contest, world);
-				ContestOutcome outcome = arenas.get(influence.contest().arena()).resolve(influence, world);
-				lobbying.observe(outcome, world);
-				world.adaptInstitutions(outcome);
+				ContestOutcome outcome = resolve(contest, world);
 				metrics.add(outcome, world);
 				runMetrics.add(outcome, world);
 				world.clock().advance();
@@ -103,6 +100,14 @@ public final class Simulator
 		return metrics.toReport(scenario.key(), scenario.name());
 	}
 	
+	ContestOutcome resolve(PolicyContest contest, WorldState world) {
+		InfluenceResult influence = lobbying.apply(contest, world);
+		ContestOutcome outcome = arenas.get(influence.contest().arena()).resolve(influence, world);
+		lobbying.observe(outcome, world);
+		world.adaptInstitutions(outcome);
+		return outcome;
+	}
+
 	private void register(InfluenceArena arena) {
 		arenas.put(arena.arenaType(), arena);
 	}
