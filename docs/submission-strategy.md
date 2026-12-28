@@ -1,68 +1,25 @@
 # Submission Strategy
 
-## Primary Target
+## Regulation & Governance
 
-Primary journal target: **Regulation & Governance**.
+The original article is *When Redirecting Lobbying Changes the Apparent Success of Reform*. The claim concerns the distribution of decision margins. The same reallocation can narrow or widen a reform's advantage depending on how many decisions the spending moves across a cutoff and how many are reversed. The contrast between the portfolio and the separate return assigned to it is the primary mechanism test. The public records constrain interpretation and support no causal calibration.
 
-Reason: the paper is strongest as a regulatory-governance mechanism article about how anti-capture reforms interact across transparency, enforcement, rulemaking, procurement, public financing, dark money, and revolving-door constraints. The live Regulation & Governance author page, checked by browser on 2026-06-18 for the r175 review bundle, reported a preferred first-submission length of 8,000-10,000 words, a normal upper limit of 11,000 words, a 6,000-word Research Forum limit, and a 150-word abstract limit, with no superseding instruction requiring package changes. Recheck the live author page again immediately before actual journal submission.
+The named and anonymous Wiley layouts, local article layout and editable manuscript share one argument, reference list and set of generated exhibits. The historical package comparisons appear in supporting information. The [comment sample](../data/replication/comments/README.md) is a separate protocol and data inventory.
 
-Working article frame:
+## Files for review
 
-- Main claim: organized interests preserve influence through strategic channel substitution when reforms constrain one visible route.
-- Main audience: regulation, governance, public policy, public administration, and political economy scholars.
-- Main empirical posture: public administrative data provide distributional anchors and validation moments, not causal estimates.
-- Main results to keep in the article: one campaign snapshot, one sensitivity slice, one ablation table, a channel-mix figure, a substitution-warning map, an evasion-sensitivity figure, a scenario tradeoff figure, and one interaction tradeoff view.
-- Material to move to supplement before submission: full scenario catalog, full calibration queue, parser details, full sensitivity matrices, full ablation matrices, and implementation notes.
+The [journal instructions](https://onlinelibrary.wiley.com/page/journal/17485991/homepage/forauthors.html) were available as indexed text on 28 December 2026 UTC. The site declined direct retrieval. Before live submission, re-check the Regulation & Governance author page and current portal. The indexed instructions allow several formats in different sections. The Word version follows the more specific directions for main text, double spacing, page numbering, front matter, references, tables with notes and a figure legend. The title page and supporting information stay separate.
 
-## Figure Plan
+* The editable main file and reviewer documents are under `dist/journal`. Only the anonymous packet and corresponding anonymized data belong with reviewers. The editorial title page, authorization records and attributed code archive stay separate.
+* The paper has three tables and one figure. The figure source is `paper/exhibits/Figure_1_reform_effects.svg` and the separate line art is the corresponding PDF. The five supporting tables are numbered S1 through S5. The older six diagnostic plots and the full scenario catalog remain project diagnostics.
+* The [inclusive counts](../reports/manuscript-word-counts.csv) include the abstract, main text, references, exhibit contents, captions and notes. Check the separately supplied supporting file as well as the conservative combined total. The preferred article range is 8,000 to 10,000 words and the normal upper limit is 11,000. The abstract limit is 150 words. Include five alphabetized keywords.
+* The author must verify identity, affiliation, correspondence, postal and telephone details, acknowledgments, funding, conflicts, data rights and the [AI disclosure](https://www.wiley.com/publishing/article/ai-guidelines). Keep private details in the editorial workflow. An automated build supplies no human read-through or author certification.
 
-Wiley's figure-preparation guidance treats graphs, flowcharts, diagrams, scatter plots, and other text-based figures as line art and lists EPS/PDF as preferred formats. Wiley's LaTeX guidance also asks authors to provide electronic graphics files and not create figures using LaTeX code. The current manuscript therefore uses separate generated PDF figure files, with SVG sources retained for reproducibility:
+## Builds and distribution
 
-- `paper/figures/Figure_1_model_architecture.pdf` and `.svg`: conceptual model diagram for funders, lobby organizations, channels, arenas, metrics, and reform feedback.
-- `paper/figures/Figure_1_channel_mix.pdf` and `.svg`: stacked channel-allocation bars for selected scenarios.
-- `paper/figures/Figure_2_evasion_sensitivity.pdf` and `.svg`: line chart showing hidden influence rising as evasion freedom increases.
-- `paper/figures/Figure_3_interaction_tradeoffs.pdf` and `.svg`: hidden-influence versus net-transparency interaction scatter.
-- `paper/figures/Figure_4_scenario_tradeoffs.pdf` and `.svg`: capture-rate versus hidden-influence scenario scatter.
-- `paper/figures/Figure_5_substitution_warning_map.pdf` and `.svg`: observed-capture change versus total-distortion change for substitution-warning rows.
-- `paper/figures/model_architecture.tex`, `channel_mix.tex`, `evasion_sensitivity.tex`, `interaction_tradeoffs.tex`, `scenario_tradeoffs.tex`, and `substitution_warning_map.tex`: thin LaTeX wrappers that include the PDF graphics and keep captions/labels in the manuscript.
+Use `make test`, `make paper-artifacts-check` and the [replication instructions](research/replication-README.md). The `paper-wiley`, `submission-package` and `blinded-review-package-check` targets exercise template and source-package builds. The Wiley template is a local dependency. Keep its files separate from the research archive. The legacy submission and blinded ZIPs are internal build packages that also include editorial or administrative files. They are unsuitable for forwarding wholesale.
 
-These are intentionally analytical figures, not illustrative decoration. They make the paper's mechanism legible while keeping the source reproducible from committed report CSVs.
-
-## Template Plan
-
-Wiley provides a generic LaTeX authoring template for Wiley journals. This repo now supports that path without making it the default local build:
-
-- `paper/strategic-channel-substitution-regulatory-capture.tex` is the compile-stable local manuscript used by `make paper`.
-- `paper/regulation-governance-wiley.tex` is the Regulation & Governance/Wiley wrapper that uses Wiley's `USG` class.
-- `make wiley-template` downloads the official `WileyDesign.zip` bundle into ignored `paper/.wiley-template/`.
-- `make wiley-tex-deps` installs the extra Wiley-template packages into the user TeX tree through `tlmgr --usermode`.
-- `make paper-wiley` attempts the Wiley-template build after the official bundle is fetched.
-- `make submission-package` creates `dist/lobby-capture-wiley-submission.zip` with root-level LaTeX source, compiled PDF, generated tables, generated figure files, supporting information files, bibliography, Wiley support files, and patched peer-review class copy.
-- `make blinded-review-package` creates `dist/lobby-capture-wiley-blinded-review.zip` with an anonymous main manuscript, anonymous supplement, separate title page, selected supporting information, generated tables/figures, bibliography, Wiley support files, and a package-member checksum manifest. The checker compiles the extracted package and scans review-facing source/PDF text for identifying author, email, repository, or release-tag tokens.
-- `make wiley-submission-form-readiness-audit` checks generic Wiley Research Exchange upload mechanics after the ZIP is built: 500 MB combined upload size, 256-character file-name limits, root `.tex` and compiled PDF presence, supporting files, unsupported executable/script formats, and manuscript declaration statements. This report stays outside the Wiley ZIP because it audits that ZIP after construction.
-- `make reggov-guidelines-readiness-audit` checks the locally verifiable Regulation & Governance/Wiley guideline surface after the Wiley upload-form and blind-review-package audits: journal target metadata, original-article wrapper, preferred and normal word limits, the 150-word abstract cap, extractable abstract and keywords, separate title-page metadata, double-anonymized package readiness, data/code availability, AI/funding/conflict statements, figures, tables, supporting information, and LaTeX package contents. It remains separate from the ZIPs and records whether the live journal author-page refresh has been completed for the current release.
-- `make doi-deposit-package` builds a single ignored DOI handoff ZIP under `dist/`, a member-level manifest, and a package-level checksum record containing the primary release assets, release-machine checksums, citation metadata, journal-readiness reports, and final human-read-through checklist. `make doi-deposit-readiness-audit` remains outside that package so it can verify the package after construction.
-- `make paper-artifacts` is the normal post-edit refresh path: it reruns report sweeps, source moments, validation, calibration queue, generated tables, generated figures, the local PDF, the Wiley PDF, word count, the full Wiley source package, and the blinded review package.
-- `make paper-artifacts-check` is the PDF/submission guard: it runs the full refresh, verifies the local and Wiley PDFs exist and are newer than their paper inputs, checks both submission ZIPs, compiles the extracted source packages from their roots, and screens the Wiley PDF for generic template placeholder text.
-
-The default build remains `make paper` because it is faster and uses the local article wrapper, but the Wiley wrapper is now reproducible after `make wiley-template wiley-tex-deps`. The build script creates ignored scratch files under `paper/.wiley-build/`, patches only the generated class copy to remove generic template sample journal art and placeholder publication metadata, and exposes Wiley's bundled `wileyNJD-Chicago-lastoo.bst` fallback under the class-required `wileyNJD-Chicago.bst` name; the primary `.bst` bundled in the current Wiley archive emits duplicate-function BibTeX errors on TeX Live 2026. The Wiley page also instructs authors to check the specific journal guidance and to submit both a LaTeX source bundle and a compiled PDF when submitting LaTeX through Wiley Research Exchange. `make figures` requires Inkscape on `PATH` so the generated SVG sources can be converted into Wiley-preferred PDF graphics.
-
-## Submission Formatting Status
-
-Current formatting choices made in the repository:
-
-- author, affiliation, country, and corresponding email are present in the local article, Wiley wrapper, and separate title page;
-- the double-anonymized review package uses anonymous main-manuscript and supplement wrappers with a redacted data/code statement, while the title page remains separate for editorial-office use;
-- the manuscript includes data/code availability, financial disclosure, conflicts of interest, and AI-use disclosure statements;
-- generated graphs are separate numbered PDF figure files, with legends retained in the manuscript through the LaTeX wrappers;
-- the primary local manuscript uses `plainnat` author-year citations and a conventional 1-inch-margin article layout for compile stability;
-- the Wiley-specific wrapper uses the official `USG` class once the downloaded template and full TeX package set are available;
-- generated tables are set as wide table floats without `resizebox` scaling so the Wiley two-column reviewer PDF stays readable;
-- CI runs Java 21 tests and `make paper-artifacts-check`, which rebuilds report snapshots, validation outputs, generated tables, generated figures, the local PDF, the Wiley PDF, word count, the full Wiley submission package, and the blinded review package before checking PDF freshness, package contents, redaction, and standalone package compilation. CI then runs `git diff --exit-code` so regenerated tracked artifacts cannot drift silently.
-
-Generic Wiley submission guidance was rechecked on 2026-06-14. It says LaTeX submissions can use a ZIP archive containing the root `.tex`, compiled PDF, bibliography, class/package files, figures, tables, and other manuscript materials; Wiley also lists 256 characters as the file-name limit, 500 MB as the combined-file upload limit, requires data availability statements for research- and synthesis-based articles, and notes that executable/script upload formats are not supported. Wiley's LaTeX template page also says journal-level instructions should be checked on Wiley Online Library, and Wiley's AI guidance requires disclosure of AI-technology use. The live Regulation & Governance author page records double-anonymized review and separate title-page/main-text expectations. `reports/reggov-guidelines-readiness.md` records the local checks against those requirements and the live Regulation & Governance author-page browser check. Before live submission, re-check the Regulation & Governance author page in Wiley Online Library under Contribute because journal-specific instructions can change.
-
-On this machine, the missing Wiley-template packages have been installed into the user TeX tree with `make wiley-tex-deps`; `make paper-artifacts-check` should be treated as the reproducibility check for the local PDF, Wiley wrapper, generated evidence, full source package, and blinded review package.
+The [claim table](../reports/article-claim-evidence.csv), [literature log](research/literature-comparison-2026-12-28.md) and [design record](research/switching-design.md) accompany the article. The release recorded in CITATION.cff predates the paired experiment. A current source commit supplies the inputs for local replication. Approval for contacting a reviewer, depositing an archive and submitting an article are separate decisions for the author.
 
 ## Backup Target
 

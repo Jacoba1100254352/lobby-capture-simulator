@@ -5893,6 +5893,7 @@ def check_reggov_guidelines_readiness() -> list[str]:
         "word-limit": {"ready"},
         "abstract-and-keywords": {"ready"},
         "title-page-metadata": {"ready"},
+        "editorial-contact-and-declarations": {"manual_required", "ready"},
         "double-anonymized-review-package": {"ready"},
         "data-code-availability": {"ready"},
         "ai-funding-conflict-disclosures": {"ready"},

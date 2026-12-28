@@ -18,7 +18,7 @@ from review_inputs import BASE, minimize, minimize_alias_panel
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ("paired-switching.py switching_design.py verify-switching.py switching_exhibits.py "
            "ThresholdTrace.java check-threshold-trace.py verify-zero-procurement.py rebuild-switching-study.py "
-           "review_inputs.py check-contest-contract.py verify-procurement-bridge.py claim_evidence.py "
+           "review_inputs.py check-contest-contract.py verify-procurement-bridge.py claim_evidence.py check_run_records.py "
            "comment_frame.py comment_availability.py comment_review.py audit-substitution-comparison.py "
            "reconcile-epa.py test-epa-reconciliation.py review-comment-pto.py load-env.sh").split()
 ARCHIVE = ROOT/"dist/reform-replication.zip"

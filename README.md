@@ -2,6 +2,8 @@
 
 The [version 2 outcome contract](docs/research/export-contract-v2.md) separates capture among eligible contests, capture per generated contest and enactment among reform contests. The [paired experiment](docs/research/switching-design.md) tests what the historical package comparisons leave unresolved.
 
+The [mechanism article](paper/sections/reggov-body.tex) separates moving a fixed payment from assigning a return to the switch. In the common-policy experiment, moving money alone eroded the moderate reform's simulated advantage by 7.00 percentage points and widened the strong reform's advantage by 2.72 points. The [estimates and intervals](reports/article-claim-evidence.csv), [replication instructions](docs/research/replication-README.md) and [submission status](docs/submission-strategy.md) cover the same article. The [EPA crosswalk](data/replication/epa/README.md) and [90-submission pilot](data/replication/comments/README.md) document evidence quality separately.
+
 Standalone Java simulation focused on lobbying, money in politics, regulatory capture, and anti-capture reforms.
 
 This repository implements the Lobby Capture Simulator described in `PROJECT_PLAN.md`. It treats lobby organizations as strategic budget allocators across influence channels, then resolves outcomes in legislative, rulemaking, election, procurement, litigation, enforcement, and public-information arenas.
@@ -457,7 +459,12 @@ identification result and the evidence needed to reopen estimation. It accompani
 the submission and DOI handoff packages. A representative SAM export and the
 remaining design requirements are still unfinished.
 
-The primary paper target is now **Regulation & Governance**. The default build, `make paper`, produces a compile-stable local manuscript from `paper/strategic-channel-substitution-regulatory-capture.tex`. `make paper-word-count` estimates the manuscript against the reported 8,000-10,000-word preferred Regulation & Governance range, including generated references when `paper/strategic-channel-substitution-regulatory-capture.bbl` exists.
+The article targets **Regulation & Governance**. `make paper` renders the local layout. `make paper-word-count` compares inclusive extractions of the complete manuscripts and separate supporting files with Poppler. The [journal strategy](docs/submission-strategy.md) explains the review and editorial files.
+
+1. Run `make paired-switching` once to recreate the two local run ledgers from the frozen design if they are missing. `make run-records-check` recomputes ten measures, their contrasts and Monte Carlo intervals independently of the aggregation code. `make threshold-trace` repeats the exploratory replay.
+2. Use `make test` and `make paper-artifacts-check` to rebuild and verify the evidence and PDFs, including the anonymous bibliography. The local Wiley dependencies are described below.
+3. Run `make journal-files` with Python 3.11+ and python-docx 1.2 for the Word files. Set `DOCX_PYTHON` to that interpreter when it differs from the default. This creates `dist/journal/reviewer.zip` with anonymized documents and run evidence. The author template stays in `dist/journal/editorial`. Keep private edits outside generated directories.
+4. Run `make replication-archive` with the committed inputs and ledgers to create the separate, attributed `dist/reform-replication.zip`. Its [offline instructions](docs/research/replication-README.md) distinguish analysis from full simulation. The following internal package targets also include editorial or administrative material.
 
 The Wiley-template path is available but intentionally separate from the default build:
 

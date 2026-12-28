@@ -89,7 +89,18 @@ contest-contract: campaign mechanism-comparison sensitivity ablation interaction
 	chmod 644 "$$ledger" && mv "$$ledger" reports/contest-runs.csv
 	python3 scripts/verify-procurement-bridge.py
 
-.PHONY: replication-archive claim-evidence
+DOCX_PYTHON ?= python3
+.PHONY: review-word journal-files replication-archive claim-evidence run-records-check
+review-word:
+	"$(DOCX_PYTHON)" scripts/build-review-word.py
+
+journal-files: review-word
+	python3 scripts/check-paper-word-count.py
+	python3 scripts/prepare-journal-files.py
+
+run-records-check:
+	python3 scripts/check_run_records.py
+
 claim-evidence: verify-switching
 	python3 scripts/claim_evidence.py
 

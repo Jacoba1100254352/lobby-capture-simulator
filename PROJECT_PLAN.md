@@ -2,6 +2,8 @@
 
 The [version 2 outcome contract](docs/research/export-contract-v2.md) separates capture among eligible contests, capture per generated contest and enactment among reform contests. The [paired experiment](docs/research/switching-design.md) tests what the historical package comparisons leave unresolved.
 
+The [mechanism article](paper/sections/reggov-body.tex) separates moving a fixed payment from assigning a return to the switch. In the common-policy experiment, moving money alone eroded the moderate reform's simulated advantage by 7.00 percentage points and widened the strong reform's advantage by 2.72 points. The [estimates and intervals](reports/article-claim-evidence.csv), [replication instructions](docs/research/replication-README.md) and [submission status](docs/submission-strategy.md) cover the same article. The [EPA crosswalk](data/replication/epa/README.md) and [90-submission pilot](data/replication/comments/README.md) document evidence quality separately.
+
 This project should be a standalone Java simulation of lobbying, money-in-politics, regulatory capture, and anti-capture reforms. The existing congressional simulator is useful as a reference, but the new project should invert the center of gravity: lobby organizations, funders, and influence channels are the primary strategic actors; legislatures, regulators, campaigns, courts, disclosure systems, and enforcement bodies are target environments.
 
 The base simulator already has useful primitives:

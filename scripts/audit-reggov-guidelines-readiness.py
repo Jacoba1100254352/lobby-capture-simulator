@@ -126,7 +126,13 @@ def guideline_rows() -> list[dict[str, str]]:
             "title-page-metadata",
             "ready" if title_metadata_ready(local, wiley) else "blocked",
             title_metadata_evidence(local, wiley),
-            "Keep author name, affiliation, country, correspondence, and email metadata present.",
+            "Keep author, affiliation, country, running title and email present in the editorial files.",
+        ),
+        row(
+            "editorial-contact-and-declarations",
+            "manual_required",
+            "Postal address and telephone are private author fields. Acknowledgments, funding, conflicts and use of AI need author review.",
+            "Confirm these items separately with the author for the version entering the portal.",
         ),
         row(
             "double-anonymized-review-package",
@@ -312,7 +318,7 @@ def local_abstract_word_count(local: str) -> int:
 
 
 def title_metadata_ready(local: str, wiley: str) -> bool:
-    return all(
+    return title_running_head() and all(
         [
             r"\author{Jacob Anderson" in local,
             "Independent Researcher" in local,
@@ -326,8 +332,15 @@ def title_metadata_ready(local: str, wiley: str) -> bool:
     )
 
 
+def title_running_head() -> bool:
+    page = read_text(PAPER / "regulation-governance-title-page.tex")
+    title = re.search(r"\\textbf\{Running title\}\s+([^\n]+)", page)
+    return bool(title and len(title[1].strip()) <= 40)
+
+
 def title_metadata_evidence(local: str, wiley: str) -> str:
     checks = {
+        "running title up to 40 characters": title_running_head(),
         "local author": r"\author{Jacob Anderson" in local,
         "local affiliation": "Independent Researcher" in local,
         "local country": "United States" in local,

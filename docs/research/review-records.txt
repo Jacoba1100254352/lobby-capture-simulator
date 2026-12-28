@@ -1,0 +1,24 @@
+When Redirecting Lobbying Changes the Apparent Success of Reform
+Anonymous data and analysis instructions
+
+Use the fresh block for the article. It contains 600 paired runs of 80 contests per condition. The pilot (40 runs) was used to choose the sample size. The 110 conditions are in design.csv. Each row in runs.csv.gz is a condition within a run. Open the gzip files as UTF-8 CSV. Treat decisions and arenas as 80-character strings, including leading zeros. Pair on run and verify seed. Each block starts at 542 or 20261228 respectively for pilot or fresh runs and increments by 10007. The blocks are separate.
+
+What to compare
+
+For Table 1 select moderate60_a0_off, moderate60_a0_route, moderate60_a0_score and moderate60_a0_full. These compare the original portfolio, a change of expenditure alone, additional influence scores alone and the combination. Placebo invokes the choice with no output. The design records response, extra score weight, adaptation, freedom of evasion, template mix, fiscal feedback, fee fraction, detection shift, cutoff, choice trigger, procurement treatment and random stream. For the figure compare moderate60_a0 and strong60_a0 with low60_a0 for each response. The signed change in capture subtracts low from the other regime. The reduction is its negative. Erosion is the reduction with the response off minus the reduction with it enabled.
+
+Counting and uncertainty
+
+Each decision is 1 for captured, 0 for uncaptured, E for reform enacted or B for reform blocked. Eligible count is the number of 0 and 1 entries. The letter E in a decision string is a reform event, distinct from the symbol E for the eligible count in the paper. The arenas string indexes legislative (0), rulemaking (1), election (2), procurement (3), litigation (4), enforcement (5) and public information (6). A reform event is recognized from its decision code.
+
+For each condition sum captured across runs and divide by the sum of eligible. Repeat with 80 per run as the denominator for frequency. For enactment use enacted divided by reform. A denominator of zero means undefined. Eligible visible spending divides eligibleVisible by eligibleNet, each summed over runs. The public interest and benefit totals are also divided by the sum of eligible. Divide reroutedGross by gross to measure the fraction of all spending reassigned. Consult the supplement for the distinction between amounts and imputed returns.
+
+For any pooled ratio p, compute each run's numerator minus p times that run's denominator, divided by the mean denominator across runs. Apply the signs in contrasts.csv to these contributions within each run. Divide the sample standard deviation of the resulting run sums by the square root of the number of runs. The 95 percent Monte Carlo limits use 1.96 standard errors. Multiply fractions by 100 to obtain percentage points. These limits describe simulation error conditional on the model inputs.
+
+Cross-checks
+
+conditions.csv gives pooled estimates and run dispersion. contrasts.csv gives the signed expressions and limits. pairing.csv counts pairs with matching hashes. In the indexed experiment cases and shocks agree in every pair. Spending can diverge when adaptive feedback affects later budgets. The sequential comparison shares the initial seed but can diverge in later cases and shocks. Its changes cannot be assigned to matched decisions. flips.csv gives paired changes where case identities are shared. composition.csv gives the fresh count denominators. threshold-trace.csv reports the separate exploratory replay on the same seeds.
+
+Each row's opening balance plus client funding and performance feedback equals gross payments plus closing funds. Requested payments equal gross plus blocked. Gross equals net plus setup fees and residuals. A zero of an observed quantity is distinct from a missing quantity. The historical package rows in Table S1 use earlier runs and different seeds. They are separate from this experiment.
+
+The checksum list covers each file except itself. The full, attributed software archive is separate. No personally identifying inputs, contact lists or raw administrative records are needed to recompute these comparisons.

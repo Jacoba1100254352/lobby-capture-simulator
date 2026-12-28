@@ -56,6 +56,7 @@ def verify_originals():
     run([sys.executable, "scripts/check-threshold-trace.py"])
     run([sys.executable, "scripts/switching_exhibits.py", "--check"])
     run([sys.executable, "scripts/claim_evidence.py", "--check"])
+    run([sys.executable, "scripts/check_run_records.py"])
     run([sys.executable, "scripts/comment_review.py"])
     run([sys.executable, "scripts/review-comment-pto.py"])
     run([sys.executable, "scripts/test-epa-reconciliation.py"])
