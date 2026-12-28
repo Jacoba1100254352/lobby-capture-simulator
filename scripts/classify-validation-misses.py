@@ -34,7 +34,7 @@ CATEGORY_BY_METRIC = {
     "procurementBias": ("direct-source-moment", "use USAspending/SAM/FPDS bridge moments for single-bid awards, ex-post modifications, UEI/PIID coverage, and recipient concentration"),
     "procurementAgencyTop1Share": ("direct-source-moment", "use the archived USAspending bulk summary for public agency-concentration diagnostics, then remap the benchmark by agency mix, award type, and fiscal year before treating agency concentration as calibrated"),
     "procurementRecipientTop3Share": ("direct-source-moment", "use the procurement benchmark crosswalk to keep aggregate, agency, award-type, and agency-award-type recipient concentration denominators separate"),
-    "procurementSingleBidShare": ("direct-source-moment", "fill SAM/FPDS competition fields and compare single-bid exposure against the procurement bridge target"),
+    "procurementSingleBidShare": ("direct-source-moment", "measure a change using dated exposure and comparable offer coverage in both periods. Keep the frozen award level and bulk action frequency separate"),
     "procurementExPostModificationShare": ("direct-source-moment", "use the procurement benchmark crosswalk to keep action-row, distinct-award, and amount-weighted modification denominators separate; add SAM/FPDS only for coding reconciliation"),
     "revolvingDoorInfluence": ("direct-source-moment", "replace fixture rows with a documented personnel/export panel and keep headcount share separate from modeled influence intensity"),
     "voucherParticipation": ("metric-split", "split resident voucher participation from regime strength"),

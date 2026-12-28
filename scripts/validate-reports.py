@@ -391,7 +391,13 @@ def validate_source_moments(
         value = source_moments[metric]
         benchmark_min = float(benchmark["min"])
         benchmark_max = float(benchmark["max"])
-        if benchmark_min <= value <= benchmark_max:
+        if benchmark["key"] == "parameter-map:machine_readable_procurement_open_bidding" and metric == "procurementSingleBidShare":
+            # Check comparability on both sides of the numerical range.
+            status = "source_gap"
+            relation = "inside" if benchmark_min <= value <= benchmark_max else "outside"
+            note = (f"single-offer level {relation} benchmark range. Open-bidding improvement needs a "
+                    "pre/post comparison with consistent participation measures. This input has zero weight in the main model.")
+        elif benchmark_min <= value <= benchmark_max:
             status = "fit"
             note = "source moment inside benchmark range"
         else:

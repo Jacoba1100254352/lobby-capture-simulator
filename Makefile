@@ -52,6 +52,7 @@ test: script-checks compile
 	python3 scripts/test-procurement-bulk-frame.py
 	python3 scripts/test-sam-reconciliation.py
 	python3 scripts/test-epa-reconciliation.py
+	python3 scripts/test-benchmark-units.py
 	python3 scripts/test-paired-switching.py
 	python3 scripts/test-sam-exclusions-preflight.py
 	./scripts/test-normalizers.sh

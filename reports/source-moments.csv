@@ -125,7 +125,7 @@ snapshot,usaspending-bulk,procurementAgencyTop1Share,0.6264,observed,largest age
 snapshot,usaspending-bulk,procurementAgencyTop1CountShare,0.6854,diagnostic,largest agency row-count share in USAspending bulk transaction summary
 snapshot,usaspending-bulk,procurementAgencyHerfindahl,0.4133,observed,agency amount Herfindahl in USAspending bulk transaction summary
 snapshot,usaspending-bulk,procurementSingleBidFrequency,0.1098,diagnostic,rows with one known offer per transaction including missing records in the denominator
-snapshot,usaspending-bulk,procurementSingleBidShare,,unavailable,one offer among transaction rows with a reported offer count
+snapshot,usaspending-bulk,procurementBulkSingleBidShare,,unavailable,one offer among transaction rows with a reported offer count
 snapshot,usaspending-bulk,procurementAmountWeightedSingleBidShare,,unavailable,no independent field and denominator in the compact archive
 snapshot,usaspending-bulk,procurementInitialAwardShare,0.8298,observed_proxy,initial-action share in USAspending bulk transaction summary
 snapshot,usaspending-bulk,procurementExPostModificationShare,0.1702,observed_proxy,modified-action share in USAspending bulk transaction summary

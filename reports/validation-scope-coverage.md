@@ -5,7 +5,7 @@ This audit explains validation rows marked `not_applicable`. These rows are expe
 ## Summary
 
 - Validation rows: `358`
-- Fit rows: `336`
+- Fit rows: `335`
 - Not-applicable validations: `21`
 - Covered elsewhere: `16`
 - Partial elsewhere: `5`
