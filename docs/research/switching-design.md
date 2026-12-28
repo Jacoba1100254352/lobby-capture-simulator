@@ -1,0 +1,22 @@
+# Which part of switching changes the decision?
+
+Design recorded on 28 December 2026 UTC before running the new paired experiment. The package comparisons, source code, audits and all v1 results were already visible. This is a prospective revision within an existing project. It is a model experiment, with no external preregistration or human adjudication implied.
+
+## Frozen replication
+
+The archived v1 CSVs and SHA-256 checksums in [legacy-v1](../../data/replication/legacy-v1/) come from dc9fcc00fcc8a751f4db702408df49728122ff1e. A clean checkout of its Java sources, Makefile and frozen inputs regenerated the campaign and mechanism CSVs byte for byte. The 40 runs of 80 draw from the same templates within each family, advancing the starting seed by 1,009 per scenario and 10,007 per run. Branches draw from the contest generator's stream. Both rate columns used all contests.
+
+* Democracy vouchers produced 783 captures among 1,242 eligible cases in 3,200 draws and 1,891 enactments among 1,958 reform cases.
+* The moderate multichannel packages produced 566/2,836 and 2,517/2,827 eligible captures. The difference per draw is 0.6096875. Conditional on eligibility it is 0.6907663. The two packages jointly changed substitution, learning and feedback, evasion freedom (0.45 to 0.60), and random draws.
+
+## Primary contrast and chance variation
+
+For an eligible contest pooled across runs, compare the probability of surviving capture after enforcement under the existing full response versus disabled substitution, holding adaptation off, moderate reform and evasion freedom 0.60. The primary mechanism check compares actual portfolio reassignment alone with substitution off on the same draws, at equal gross outlay and with all substitution-specific score inputs suppressed. A material capture change is two probability points (one more decision per 50 eligible cases), a design convention. A small or opposite reassignment effect alongside a large full-response effect would undermine the interpretation that redirected dollars alone account for the result. Compare public-interest scores, underlying public benefit, visible expenditure shares and decision flips in both directions. Treat changes in explicitly constructed hidden influence and distortion as diagnostics.
+
+Use 40 pilot runs of 80 at seed 542. Use their run-cluster influence-function SDs for the two above differences to size a fresh block at seed 20261228, increment 10,007. Fix the count once as the next multiple of 20 at or above the maximum of 80 and (2.05 times the larger pilot SD divided by 0.005) squared. Report attained precision, including boundary cases. Compute pooled ratios with the sum of counts and paired Monte Carlo errors by linearizing each arm's ratio within run, taking the sample SD of the difference in influences divided by the square root of runs. Interactions use the same procedure on differences of differences. Use two-sided 95% normal intervals for simulation error and separately show run dispersion. Empty denominators are undefined. The other probes are sensitivity analyses without simultaneous inference.
+
+## Controls
+
+Cross switching and adaptive feedback at 0.20 and 0.35 for low reform, 0.45 and 0.60 for moderate reform and 0.90 for strong reform (both historical multichannel settings coincide). Keep all four cells at each level. Use fixed case and independent enforcement draws indexed by run and tick, verify IDs, inputs and shocks after divergent branches. Allow feedback in the adaptive arm, and freeze financial feedback for an equal-outlay control. Track starting balances, client funds, adaptive additions, wanted expenditure, unpaid requests, transaction costs and end balances.
+
+At moderate reform and 0.60, include the score terms without rerouting, a zero-response placebo, switching costs at 25% and 50% of reassigned groups' expenditure, lower and higher detection, capture cutoffs 0.42 and 0.54 around 0.48, a change to the strategy threshold, and case-mix controls including more reform draws and a shared stream with branch-dependent draws. Inspect low-reform ceiling behavior. Report variation with procurement terms omitted, explicit lower and upper assumptions for missing risks and the historical calibration. Main paired results give the procurement bridge zero weight. Compare policy regimes on common templates as an additional check on reform interpretation. Label any departure or additional analysis in the results.
