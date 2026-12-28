@@ -32,6 +32,7 @@ scripts/__pycache__/
 *.pyc
 reports/*.csv
 !reports/manuscript-word-counts.csv
+!reports/article-claim-evidence.csv
 !reports/contest-composition.csv
 !reports/threshold-trace.csv
 !reports/contest-runs.csv

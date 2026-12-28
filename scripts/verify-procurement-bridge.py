@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Trace the frozen proxies and separate accounting from the zero-weight replay."""
 from collections import Counter
+import argparse
 import csv
 import hashlib
 import json
@@ -44,6 +45,9 @@ def compare(family):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
     rows = read(SOURCE)
     if not all((r["exclusionFlag"] == "true") == ("EXCLUSION" in r["competitionType"]) for r in rows):
         raise ValueError("Unexpected exclusion source")
@@ -58,7 +62,22 @@ def main():
            "dateRange": [min(r["actionDate"] for r in rows), max(r["actionDate"] for r in rows)]}
     for family in ("campaign", "mechanism-comparison"):
         out[family] = compare(family)
-    (REPORTS / "procurement-bridge-sensitivity.json").write_text(json.dumps(out, sort_keys=True, indent=2) + "\n")
+    path = REPORTS / "procurement-bridge-sensitivity.json"
+    if args.check:
+        saved = json.loads(path.read_text())
+        provenance = ROOT/"provenance/original-manifest.json"
+        if provenance.exists():
+            # Offline archive replaces labels while preserving groups, dates, flags and counts.
+            with (ROOT/"provenance/input-versions.csv").open(newline="") as f:
+                source, = [r for r in csv.DictReader(f) if r["file"] == SOURCE.name]
+            if source["archiveSHA256"] != out["sha256"] or source["originalSHA256"] != saved["sha256"]:
+                raise ValueError("Unverified input version")
+            out["sha256"] = source["originalSHA256"]
+        if out != saved:
+            raise ValueError("Changed procurement diagnostics or rankings")
+        print("Verified frozen award diagnostics and separate changes in accounting and calibration.")
+    else:
+        path.write_text(json.dumps(out, sort_keys=True, indent=2) + "\n")
 
 
 if __name__ == "__main__":

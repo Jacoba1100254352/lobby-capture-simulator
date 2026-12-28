@@ -54,6 +54,8 @@ test: script-checks compile
 	python3 scripts/test-epa-reconciliation.py
 	python3 scripts/test-benchmark-units.py
 	python3 scripts/test-undefined-outcomes.py
+	python3 scripts/verify-procurement-bridge.py --check
+	python3 scripts/claim_evidence.py --check
 	python3 scripts/test-paired-switching.py
 	python3 scripts/test-sam-exclusions-preflight.py
 	./scripts/test-normalizers.sh
@@ -84,6 +86,13 @@ contest-contract: campaign mechanism-comparison sensitivity ablation interaction
 	$(JAVA) -cp out/classes lobbycapture.reporting.RunAccounting > reports/contest-runs.csv
 	python3 scripts/check-contest-contract.py
 	python3 scripts/verify-procurement-bridge.py
+
+.PHONY: replication-archive claim-evidence
+claim-evidence: verify-switching
+	python3 scripts/claim_evidence.py
+
+replication-archive: switching-exhibits claim-evidence
+	python3 scripts/package-switching-study.py
 
 .PHONY: paired-switching verify-switching threshold-trace switching-exhibits verify-zero-procurement
 verify-zero-procurement: compile
