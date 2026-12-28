@@ -24,7 +24,7 @@ This audit checks whether the release has the metadata, asset list, checksum han
 | claim-boundary | ready | overall submission posture=ready_for_mechanism_review | Keep the DOI record description bounded to mechanism-model review unless policy-calibration gates later clear. |
 | doi-record | manual_required | DOI=not recorded in citation, deposit metadata, or declarations | After minting a Zenodo, OSF, or journal-linked archive DOI, record it in CITATION.cff, .zenodo.json, submission declarations, and the final read-through record. |
 | human-readthrough | manual_required | release=paper-publication-readiness-2026-06-19-r208; status=pending; blocked=0; manual_required=18; checkedChecklistItems=3/17 | Complete the final human scholarly read-through against the exact release tag before final journal submission. |
-| final-journal-submission | manual_required | submission final gate=manual_required; doi=missing; human signoff=pending; live author-page refresh=releaseRecord=ready; same-day freshness checked by external-finalization-checklist | Do not treat the bundle as final-journal-submission ready until DOI, human signoff, and a same-day live author-page refresh are all recorded. |
+| final-journal-submission | manual_required | submission final gate=manual_required; doi=missing; human signoff=pending; live author-page refresh=releaseRecord=manual_required; same-day freshness checked by external-finalization-checklist | Do not treat the bundle as final-journal-submission ready until DOI, human signoff, and a same-day live author-page refresh are all recorded. |
 
 ## Deposit Asset Set
 

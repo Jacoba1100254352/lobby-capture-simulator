@@ -4,10 +4,10 @@ This audit maps each empirical source panel to the manuscript claim boundary it 
 
 ## Validation Status Summary
 
-- Fit: `336`
+- Fit: `335`
 - Partial: `1`
 - Miss: `0`
-- Source gap: `0`
+- Source gap: `1`
 - Unknown: `0`
 - Not applicable: `21`
 

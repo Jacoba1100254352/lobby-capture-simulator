@@ -43,7 +43,7 @@ text { font-family: Helvetica, Arial, sans-serif; font-size: 34px; fill: #111; }
 <text x="1545" y="387" text-anchor="middle" class="small">procurement</text>
 <rect x="1360" y="535" width="370" height="170" fill="#f7f7f7" class="arch-box"/>
 <text x="1545" y="582" text-anchor="middle" class="arch-title">Outcomes and metrics</text>
-<text x="1545" y="623" text-anchor="middle" class="small">Observed capture,</text>
+<text x="1545" y="623" text-anchor="middle" class="small">Eligible capture,</text>
 <text x="1545" y="655" text-anchor="middle" class="small">hidden capture,</text>
 <text x="1545" y="687" text-anchor="middle" class="small">total distortion</text>
 <line x1="440" y1="320" x2="500" y2="320" class="axis"/>

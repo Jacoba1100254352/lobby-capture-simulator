@@ -1,7 +1,8 @@
 # Substitution Audit
 
-This audit treats lower observed capture as insufficient when hidden influence, hidden capture, total distortion, or substitution risk rises. It distinguishes total-distortion failures from hidden-influence warnings and channel-shift tradeoffs, so reforms are not called failures merely because one hidden metric rises while total modeled distortion falls. It is a diagnostic over synthetic simulation reports, not an empirical causal claim.
+Capture is the pooled fraction among eligible contests (C/E). This audit treats lower observed capture as insufficient when hidden influence, hidden capture, total distortion, or substitution risk rises. It distinguishes total-distortion failures from hidden-influence warnings and channel-shift tradeoffs, so reforms are not called failures merely because one hidden metric rises while total modeled distortion falls. It is a diagnostic over synthetic simulation reports, not an empirical causal claim.
 
+- Undefined comparisons excluded from rankings: `0`
 - Distortion failure: `1`
 - Worse total distortion: `25`
 - Hidden-capture warning: `0`

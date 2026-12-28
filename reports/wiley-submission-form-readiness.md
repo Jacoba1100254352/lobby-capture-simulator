@@ -22,7 +22,7 @@ This audit checks Wiley Research Exchange upload mechanics for the generated LaT
 | root-latex-and-pdf | ready | missing root files=none | Keep the main .tex file and compiled peer-review PDF at the ZIP root. |
 | supporting-files | ready | missing support files=none; missing directories=none | Retain bibliography, class/style files, figures, tables, declarations, and supporting-information manifests. |
 | unsupported-upload-formats | ready | unsupported upload files=none; unsupported ZIP members=none | Remove executable or script-format files before upload. |
-| data-and-ai-statements | ready | data availability=yes; license=yes; private/raw exclusion=yes; AI disclosure=yes; AI no data fabrication=yes; funding=yes; conflicts=yes | Keep data/code availability, excluded-credentials language, AI use disclosure, funding, and conflict statements in the manuscript. |
+| data-and-ai-statements | ready | data availability=yes; license=yes; private/raw exclusion=yes; AI disclosure=yes; outcome provenance=yes; funding=yes; conflicts=yes | Keep data/code availability, excluded-credentials language, AI use disclosure, funding, and conflict statements in the manuscript. |
 | journal-specific-author-guidelines | manual_required | strategy reminder=yes; DOI checklist reminder=yes; manual journal-specific author-guidelines refresh required | Before live submission, re-check the Regulation & Governance author page because Wiley says journal-specific instructions override generic Wiley guidance. |
 
 ## Upload Notes

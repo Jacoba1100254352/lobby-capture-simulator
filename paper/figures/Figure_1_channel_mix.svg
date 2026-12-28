@@ -67,10 +67,10 @@ text { font-family: Helvetica, Arial, sans-serif; font-size: 34px; fill: #111; }
 <rect x="1408.1" y="720" width="72.0" height="38" fill="#000000" class="segment"/>
 <text x="70" y="831" text-anchor="start">Full bundle</text>
 <rect x="440" y="802" width="146.5" height="38" fill="#d0d0d0" class="segment"/>
-<rect x="586.5" y="802" width="335.8" height="38" fill="#9e9e9e" class="segment"/>
-<rect x="922.4" y="802" width="201.6" height="38" fill="#595959" class="segment"/>
-<rect x="1123.9" y="802" width="293.3" height="38" fill="#1f4e79" class="segment"/>
-<rect x="1417.2" y="802" width="62.8" height="38" fill="#000000" class="segment"/>
+<rect x="586.5" y="802" width="335.6" height="38" fill="#9e9e9e" class="segment"/>
+<rect x="922.1" y="802" width="201.6" height="38" fill="#595959" class="segment"/>
+<rect x="1123.7" y="802" width="293.3" height="38" fill="#1f4e79" class="segment"/>
+<rect x="1417.0" y="802" width="62.9" height="38" fill="#000000" class="segment"/>
 <text x="70" y="913" text-anchor="start">Bundle+evasion</text>
 <rect x="440" y="884" width="144.2" height="38" fill="#d0d0d0" class="segment"/>
 <rect x="584.2" y="884" width="348.1" height="38" fill="#9e9e9e" class="segment"/>

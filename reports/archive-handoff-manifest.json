@@ -83,33 +83,33 @@
     },
     {
       "archiveNote": "Generated gate summary distinguishing mechanism-review readiness from DOI and human signoff.",
-      "bytes": "5408",
+      "bytes": "5029",
       "checksumStatus": "tracked-source-verified",
       "includeInDoiDeposit": "source-archive",
       "path": "reports/submission-readiness.md",
       "releaseAssetName": "",
       "role": "submission-readiness-audit",
-      "sha256": "7b83ff9a606a188da15ebae79683be99fff05a36de60040ea67d5cf5d3011ca3"
+      "sha256": "4ba6d1affbe22891c7139bac29640e7e6c263896dd16ae084ebcb45396171703"
     },
     {
       "archiveNote": "Machine-readable reviewer-risk register mapping likely objections to evidence boundaries and next actions.",
-      "bytes": "7926",
+      "bytes": "7890",
       "checksumStatus": "tracked-source-verified",
       "includeInDoiDeposit": "source-archive",
       "path": "reports/reviewer-risk-register.csv",
       "releaseAssetName": "",
       "role": "reviewer-risk-register",
-      "sha256": "30b6785b46e59c691c75129f49c6a9c538382f7f3b2430a110eafbccc27152fd"
+      "sha256": "72e1d5b51471d1bd968503fad6d67fbc6b9e2936ebb43f56e6d9b4babdb3201d"
     },
     {
       "archiveNote": "Human-readable reviewer-risk register mapping likely objections to evidence boundaries and next actions.",
-      "bytes": "8393",
+      "bytes": "8357",
       "checksumStatus": "tracked-source-verified",
       "includeInDoiDeposit": "source-archive",
       "path": "reports/reviewer-risk-register.md",
       "releaseAssetName": "",
       "role": "reviewer-risk-register",
-      "sha256": "7e1b083fb272f79b92c12a3e8c76d935765677ccec26994dfc1488d19b64b3ec"
+      "sha256": "2e741f163463a90b7e7ed3bb6852a5243d0c6c421ca45f208af32c27c1c72cc1"
     },
     {
       "archiveNote": "Manual final-submission read-through checklist; remains pending until signed for the release.",

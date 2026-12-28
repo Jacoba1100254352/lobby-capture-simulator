@@ -127,6 +127,8 @@ reports/*.md
 !reports/blinded-review-package-readiness.md
 !reports/reggov-guidelines-readiness.csv
 !reports/reggov-guidelines-readiness.md
+!reports/mechanism-review-circulation-readiness.csv
+!reports/mechanism-review-circulation-readiness.md
 !reports/paper-layout-audit.md
 !reports/paper-structure-audit.csv
 !reports/paper-structure-audit.md
