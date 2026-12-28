@@ -379,6 +379,7 @@ def data_code_evidence(declarations: str) -> str:
 def disclosure_ready(declarations: str, wiley: str) -> bool:
     required = [
         "AI Use Disclosure",
+        "This assistance shaped the distinction",
         "The author is responsible for checking all sources, analyses and conclusions before submission",
         "The analysis scripts derive the tables and figure from the recorded runs",
         "Funding",
@@ -392,6 +393,7 @@ def disclosure_ready(declarations: str, wiley: str) -> bool:
 def disclosure_evidence(declarations: str, wiley: str) -> str:
     checks = {
         "AI disclosure": "AI Use Disclosure" in declarations,
+        "role in interpretation": "This assistance shaped the distinction" in declarations,
         "human responsibility": "The author is responsible for checking all sources, analyses and conclusions before submission" in declarations,
         "outcome provenance": "The analysis scripts derive the tables and figure from the recorded runs" in declarations,
         "funding statement": "No external funding is reported" in declarations,
