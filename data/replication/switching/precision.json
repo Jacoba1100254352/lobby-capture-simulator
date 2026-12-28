@@ -1,0 +1,25 @@
+{
+  "pilot": {
+    "full": {
+      "difference": 0.7266993693062368,
+      "influenceSD": 0.059075260024817375,
+      "mcse": 0.009340618752255904,
+      "lower95": 0.7083917565518152,
+      "upper95": 0.7450069820606584
+    },
+    "route": {
+      "difference": 0.09950946040644709,
+      "influenceSD": 0.0350183955390201,
+      "mcse": 0.005536894495399164,
+      "lower95": 0.08865714719546473,
+      "upper95": 0.11036177361742945
+    }
+  },
+  "pilotRuns": 40,
+  "pilotSeed": 542,
+  "freshRuns": 600,
+  "freshSeed": 20261228,
+  "targetHalfWidth": 0.005,
+  "materialContrast": 0.02,
+  "sizingMultiplier": 2.05
+}
