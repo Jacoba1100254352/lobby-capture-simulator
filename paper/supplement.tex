@@ -10,6 +10,12 @@
 \usepackage{url}
 \setlength{\emergencystretch}{3em}
 
+% Keep the estimator in S3 readable in PDF text on older pdfLaTeX formats.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{summationtext}{2211 FE01}
+  \pdfglyphtounicode{hatwide}{02C6 FE01}
+\fi
+
 \title{Supporting Information for\\When Redirecting Lobbying Changes the Apparent Success of Reform}
 \author{Jacob Anderson}
 \date{December 28, 2026}

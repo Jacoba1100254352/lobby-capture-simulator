@@ -24,6 +24,11 @@ def count(path):
     compact = b"".join(text.split()).lower()
     if path.name.startswith("supplement"):
         required = [b"tableS"+str(i).encode() for i in range(1, 6)] + [b"58,800", b"20261228"]
+        # The S3 summation and wide hat previously extracted as P and b on
+        # TeX Live 2025, without changing either word count.
+        for extraction in (text, linear):
+            if extraction.count("∑".encode()) < 5 or extraction.count("ˆ".encode()) < 3:
+                raise ValueError(f"{path.name}: incomplete math glyph mapping in S3")
     else:
         required = [b"abstract", b"references", b"68.27", b"91.58", b"85.32", b"39353",
                     b"percent", b"42,656", b"trigger0.55", b"2024", b"0.47286"]
