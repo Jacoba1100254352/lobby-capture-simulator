@@ -1,0 +1,282 @@
+{
+  "comparison": {
+    "fields": {
+      "amount": {
+        "bothMissing": 0,
+        "differentKnown": 0,
+        "equalKnown": 13381,
+        "samMissing": 0,
+        "usaMissing": 0
+      },
+      "competition": {
+        "bothMissing": 67,
+        "differentKnown": 0,
+        "equalKnown": 13314,
+        "samMissing": 0,
+        "usaMissing": 0
+      },
+      "family": {
+        "bothMissing": 0,
+        "differentKnown": 0,
+        "equalKnown": 13381,
+        "samMissing": 0,
+        "usaMissing": 0
+      },
+      "offers": {
+        "bothMissing": 5769,
+        "differentKnown": 0,
+        "equalKnown": 7612,
+        "samMissing": 0,
+        "usaMissing": 0
+      },
+      "recipientUEI": {
+        "bothMissing": 0,
+        "differentKnown": 0,
+        "equalKnown": 13381,
+        "samMissing": 0,
+        "usaMissing": 0
+      },
+      "signed": {
+        "bothMissing": 0,
+        "differentKnown": 0,
+        "equalKnown": 13381,
+        "samMissing": 0,
+        "usaMissing": 0
+      },
+      "solicitation": {
+        "bothMissing": 6755,
+        "differentKnown": 0,
+        "equalKnown": 6626,
+        "samMissing": 0,
+        "usaMissing": 0
+      },
+      "type": {
+        "bothMissing": 0,
+        "differentKnown": 0,
+        "equalKnown": 13381,
+        "samMissing": 0,
+        "usaMissing": 0
+      }
+    },
+    "matched": 13381,
+    "samOnly": 0,
+    "updatedAfterUSASnapshot": 125,
+    "updatedDayDifferent": 130,
+    "usaOnly": 0
+  },
+  "sam": {
+    "actions": 13381,
+    "agency": {
+      "6800/6800": 13381
+    },
+    "blankTransaction": 668,
+    "competitionMissing": 67,
+    "coreVersion": {
+      "1.5": 13381
+    },
+    "distinctKeys": 13381,
+    "families": {
+      "AWARD": {
+        "actions": 12713,
+        "blankTransaction": 0,
+        "competitionMissing": 16,
+        "distinctKeys": 12713,
+        "modifications": 10359,
+        "negative": 2156,
+        "netUSD": "2212865855.25",
+        "offersMissing": 5718,
+        "originals": 2354,
+        "positive": 6718,
+        "signedRange": [
+          "2023-10-02",
+          "2024-09-30"
+        ],
+        "singleOffer": 3792,
+        "updatedRange": [
+          "2023-10-02",
+          "2026-12-21"
+        ],
+        "zero": 3839,
+        "zeroOffers": 0
+      },
+      "IDV": {
+        "actions": 668,
+        "blankTransaction": 668,
+        "competitionMissing": 51,
+        "distinctKeys": 668,
+        "modifications": 595,
+        "negative": 41,
+        "netUSD": "6100615.45",
+        "offersMissing": 51,
+        "originals": 73,
+        "positive": 38,
+        "signedRange": [
+          "2023-10-03",
+          "2024-09-30"
+        ],
+        "singleOffer": 194,
+        "updatedRange": [
+          "2023-10-03",
+          "2026-05-19"
+        ],
+        "zero": 589,
+        "zeroOffers": 0
+      }
+    },
+    "members": [
+      {
+        "bytes": 134378818,
+        "reported": 13381,
+        "rows": 13381,
+        "sha256": "7505fd362279d71199734780c1dfe0ad71733a2f95f7c759de887be7c4a7d4ec"
+      }
+    ],
+    "missingOffersSource": {
+      "B": 4521,
+      "E": 1197,
+      "missing": 51
+    },
+    "modifications": 10954,
+    "negative": 2197,
+    "netUSD": "2218966470.70",
+    "offersMissing": 5769,
+    "offersMissingByAction": {
+      "AWARD modification": 4790,
+      "AWARD original": 928,
+      "IDV modification": 41,
+      "IDV original": 10
+    },
+    "originals": 2427,
+    "owner": {
+      "4732": 5,
+      "6800": 13376
+    },
+    "parentOfferAvailableWhenActionMissing": 5718,
+    "positive": 6756,
+    "searchCount": 13381,
+    "selection": {
+      "LPTA": 1957,
+      "O": 3933,
+      "TO": 3972,
+      "missing": 3519
+    },
+    "sha256": "8eb22791ba47e865b78ea1a0cd8793696cd58a0e95f5906c5a7f013f574ad8b5",
+    "signedRange": [
+      "2023-10-02",
+      "2024-09-30"
+    ],
+    "singleOffer": 3986,
+    "singleOfferSelection": {
+      "LPTA": 463,
+      "O": 2468,
+      "TO": 521,
+      "missing": 534
+    },
+    "status": {
+      "F": 13381
+    },
+    "updatedRange": [
+      "2023-10-02",
+      "2026-12-21"
+    ],
+    "version": {
+      "1.5": 13381
+    },
+    "zero": 4428,
+    "zeroOffers": 0
+  },
+  "usa": {
+    "actions": 13381,
+    "agency": {
+      "068/6800": 13381
+    },
+    "blankTransaction": 668,
+    "competitionMissing": 67,
+    "distinctKeys": 13381,
+    "families": {
+      "AWARD": {
+        "actions": 12713,
+        "blankTransaction": 0,
+        "competitionMissing": 16,
+        "distinctKeys": 12713,
+        "modifications": 10359,
+        "negative": 2156,
+        "netUSD": "2212865855.25",
+        "offersMissing": 5718,
+        "originals": 2354,
+        "positive": 6718,
+        "signedRange": [
+          "2023-10-02",
+          "2024-09-30"
+        ],
+        "singleOffer": 3792,
+        "updatedRange": [
+          "2023-10-02",
+          "2026-11-04"
+        ],
+        "zero": 3839,
+        "zeroOffers": 0
+      },
+      "IDV": {
+        "actions": 668,
+        "blankTransaction": 668,
+        "competitionMissing": 51,
+        "distinctKeys": 668,
+        "modifications": 595,
+        "negative": 41,
+        "netUSD": "6100615.45",
+        "offersMissing": 51,
+        "originals": 73,
+        "positive": 38,
+        "signedRange": [
+          "2023-10-03",
+          "2024-09-30"
+        ],
+        "singleOffer": 194,
+        "updatedRange": [
+          "2023-10-03",
+          "2026-05-19"
+        ],
+        "zero": 589,
+        "zeroOffers": 0
+      }
+    },
+    "members": [
+      {
+        "bytes": 34737412,
+        "columns": 297,
+        "rows": 13381,
+        "sha256": "bfa5d15ff1cc8ae3ace23dd2198851e3a135f04bf6b0c4db8713441dacdeb687"
+      }
+    ],
+    "modifications": 10954,
+    "negative": 2197,
+    "netUSD": "2218966470.70",
+    "offersMissing": 5769,
+    "offersMissingByAction": {
+      "AWARD modification": 4790,
+      "AWARD original": 928,
+      "IDV modification": 41,
+      "IDV original": 10
+    },
+    "originals": 2427,
+    "positive": 6756,
+    "searchCounts": {
+      "contracts": 12713,
+      "idvs": 668
+    },
+    "sha256": "5b27fd3ca74420947cda582008d2cb91595381ffed1b4f27e2d98e5d998b1725",
+    "signedRange": [
+      "2023-10-02",
+      "2024-09-30"
+    ],
+    "singleOffer": 3986,
+    "uniqueAwardKeys": 6724,
+    "updatedRange": [
+      "2023-10-02",
+      "2026-11-04"
+    ],
+    "zero": 4428,
+    "zeroOffers": 0
+  }
+}
